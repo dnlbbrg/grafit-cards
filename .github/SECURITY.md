@@ -22,7 +22,7 @@ In scope, for example:
 - a card calling a service the user did not trigger,
 - data from Home Assistant leaking into URLs, logs or anything stored outside Home Assistant.
 
-Out of scope: vulnerabilities in Home Assistant, HACS, the companion apps or the browser. Please report those to their projects.
+Out of scope: vulnerabilities in Home Assistant (including its Marketplace), HACS, the companion apps or the browser. Please report those to their projects.
 
 ## Conduct reports
 

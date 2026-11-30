@@ -77,7 +77,7 @@ function strategyRegister(win) {
   if (win.customStrategies.some(s => s.type === 'grafit' && s.strategyType === 'dashboard')) return true;
   const lng = uiLang();
   const entry = { type: 'grafit', strategyType: 'dashboard', name: t('picker.strategy.name', undefined, lng),
-    description: t('picker.strategy.description', undefined, lng), documentationURL: 'https://github.com/dnlbbrg/grafit-card' };
+    description: t('picker.strategy.description', undefined, lng), documentationURL: 'https://github.com/dnlbbrg/grafit-cards' };
   if (STRATEGY_IMAGES) entry.images = STRATEGY_IMAGES;
   win.customStrategies.push(entry);
   return true;

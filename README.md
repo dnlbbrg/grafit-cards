@@ -7,7 +7,7 @@
 <p align="center">
 <a href="https://github.com/dnlbbrg/grafit-cards/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/dnlbbrg/grafit-cards?style=flat-square"></a>
 <a href="https://github.com/dnlbbrg/grafit-cards/actions/workflows/validate.yml"><img alt="Validate" src="https://img.shields.io/github/actions/workflow/status/dnlbbrg/grafit-cards/validate.yml?branch=main&style=flat-square&label=validate"></a>
-<a href="https://hacs.xyz"><img alt="HACS custom repository" src="https://img.shields.io/badge/HACS-custom-41BDF5?style=flat-square"></a>
+<a href="#install"><img alt="Marketplace and HACS: custom repository" src="https://img.shields.io/badge/Marketplace%20%C2%B7%20HACS-custom-41BDF5?style=flat-square"></a>
 <img alt="Home Assistant 2025.7 or newer" src="https://img.shields.io/badge/Home%20Assistant-2025.7%2B-41BDF5?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/dnlbbrg/grafit-cards?style=flat-square"></a>
 <img alt="Languages: German and English" src="https://img.shields.io/badge/languages-DE%20%C2%B7%20EN-555?style=flat-square">
@@ -70,15 +70,33 @@ The demo homes have no devices without a room, so the **No room** shot adds two 
 
 ## Install
 
-Grafit Cards is not in the default HACS catalog yet. Until it is, add it as a custom repository.
+Grafit Cards is not in the community catalog yet. Until it is, add it from its GitHub link as a custom repository.
+
+### Marketplace (Home Assistant 2026.11 and newer)
+
+Home Assistant 2026.11 brings the Marketplace, which replaces HACS. It is an entry under **Settings** (after **Apps**), not in the sidebar, and only administrators see it.
+
+1. Open **Settings**, then **Marketplace**. On the first visit, tick **I understand the risks and agree** and choose **Continue**.
+2. Choose **Add from link** at the top right (on a narrow screen it is the plus icon).
+3. Enter `https://github.com/dnlbbrg/grafit-cards` as the **GitHub link** and choose **Add**. Without a GitHub connection, the Marketplace asks you to connect GitHub first. If a **Type** field appears, pick **Dashboard** and choose **Add** again.
+4. Open **Grafit Cards** (it is also listed under the three dots, **Custom repositories**), choose **Install**, then **Install** in the dialog.
+5. Choose **Reload** when the Marketplace asks you to reload the browser.
+
+The button below does steps 1 to 3 in your Home Assistant: it asks to connect GitHub if needed (then open the link again), asks **Add custom repository** and opens the repository page.
+
+[![Open the repository in the Marketplace of your Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=dnlbbrg&repository=grafit-cards&category=plugin)
+
+The Marketplace installs `grafit-card.js` and adds it to your dashboard resources on UI-managed dashboards; no restart is needed.
 
 ### HACS (custom repository)
+
+For Home Assistant before 2026.11 with HACS.
 
 1. Open HACS, then the three dots at the top right, then **Custom repositories**.
 2. Add `https://github.com/dnlbbrg/grafit-cards` with the type **Dashboard**.
 3. Search for **Grafit Cards**, open it and choose **Download**, then reload the browser.
 
-The button below opens the repository in your Home Assistant:
+The button below opens the repository in HACS:
 
 [![Open the repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dnlbbrg&repository=grafit-cards&category=plugin)
 
@@ -458,7 +476,7 @@ The bundle is one file of about 1.3 MB (about 430 KB gzipped, `gzip -9`) with th
 
 ## Honest limits
 
-- Not in the default HACS catalog yet, so it is a custom repository. This README changes when that happens.
+- Not in the community catalog of the Marketplace or HACS yet, so it is added as a custom repository. This README changes when that happens.
 - Tested against the demo homes in headless Chromium. Real houses are different: very long names, many entities and unusual setups can still break a layout. Please open an issue with a screenshot (hide private names).
 - Not tried on a real e-ink display or a real TV (see Screens). The login of an e-ink screenshot server is untested.
 - Cameras stay off unless you turn them on. Arrange mode and the wizard need an administrator.
@@ -468,7 +486,7 @@ The bundle is one file of about 1.3 MB (about 430 KB gzipped, `gzip -9`) with th
 ## Uninstall
 
 1. Remove the dashboard, or change `strategy: type: custom:grafit` and any `custom:grafit-*` cards back to what you want.
-2. In HACS open **Grafit Cards**, choose **Remove** and reload the browser. For a manual install, delete `/config/www/grafit-card.js` and its resource under Settings, Dashboards, Resources.
+2. Uninstall **Grafit Cards** in the Marketplace (tab **Installed**, **Uninstall**) or remove it in HACS (**Remove**), then reload the browser. For a manual install, delete `/config/www/grafit-card.js` and its resource under Settings, Dashboards, Resources.
 
 Grafit stores nothing outside the dashboard configuration, so nothing else is left behind.
 

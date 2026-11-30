@@ -1,6 +1,6 @@
 // The only file that defines elements and writes window.customCards / window.customStrategies. Each tag is defined
 // once (guarded), the picker entries are added once and in the language of the page.
-const REGISTER_URL = 'https://github.com/dnlbbrg/grafit-card';
+const REGISTER_URL = 'https://github.com/dnlbbrg/grafit-cards';
 const REGISTER_ELEMENTS = [
   ['grafit-card', GrafitCard], ['grafit-room', GrafitRoom], ['grafit-key', GrafitKey],
   ['grafit-glance', GrafitGlance], ['grafit-media', GrafitMedia], ['grafit-columns', GrafitColumns], ['grafit-strategy-editor', GrafitStrategyEditor], ['grafit-form-editor', GrafitFormEditor],

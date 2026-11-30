@@ -4,6 +4,16 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-30
+
+### Fixed
+
+- The documentation link of the Grafit dashboard and of the cards in the Home Assistant pickers opened a missing page. It now opens https://github.com/dnlbbrg/grafit-cards.
+
+### Changed
+
+- The install instructions start with the Marketplace of Home Assistant 2026.11 and newer. HACS stays for older versions, and the manual install is unchanged.
+
 ## [0.1.0] - 2026-11-30
 
 First public release.
@@ -16,5 +26,6 @@ First public release.
 - Four day phases and a night view, light and dark, German and English.
 - Layouts for phone, tablet and wall tablet, and a demo home (`?grafit-demo`).
 
-[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dnlbbrg/grafit-cards/releases/tag/v0.1.0
