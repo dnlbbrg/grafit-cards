@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { deflateSync, crc32 } from 'node:zlib';
-import { hacsProblems, notesOf, versionProblems } from '../tools/release.mjs';
+import { hacsProblems, notesOf, releaseCalls, versionProblems } from '../tools/release.mjs';
 import { previewProblems, stripTextChunks, TITLE, SUBLINE } from '../tools/social-preview.mjs';
 
 const changelog = '# Changelog\n\n## [Unreleased]\n\n## [0.1.0] - 2026-11-28\n\nFirst public release.\n\n- A line.\n\n[Unreleased]: https://example.org/compare\n[0.1.0]: https://example.org/tag\n';
@@ -33,6 +33,12 @@ test('release: the notes are the body of the version section, missing or empty g
 test('release: hacs.json keys outside the schema are reported', () => {
   assert.deepEqual(hacsProblems({ name: 'x', filename: 'x.js', homeassistant: '2025.7.0', hide_default_branch: true }), []);
   assert.deepEqual(hacsProblems({ name: 'x', colour: 'red' }), ['hacs.json key colour is not in the schema']);
+});
+
+test('release: the draft carries no discussion category, publishing the draft starts the announcement', () => {
+  const [create, edit] = releaseCalls('v0.1.0', 'abc', 'Grafit Cards v0.1.0', '/tmp/notes.md');
+  assert.ok(create.includes('--draft') && !create.includes('--discussion-category'));
+  assert.deepEqual(edit.slice(edit.indexOf('--discussion-category')), ['--discussion-category', 'Announcements']);
 });
 
 test('release: the script without a version prints its usage and exits 2', () => {

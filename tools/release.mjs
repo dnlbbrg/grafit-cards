@@ -131,10 +131,7 @@ function main(argv) {
   const notesFile = join(tmp, 'notes.md');
   writeFileSync(notesFile, notes + '\n');
   const title = `Grafit Cards ${tag}`;
-  const calls = [
-    ['release', 'create', tag, 'dist/grafit-card.js', '--draft', '--target', sha, '--title', title, '--notes-file', notesFile, '--discussion-category', 'Announcements'],
-    ['release', 'edit', tag, '--draft=false', '--latest'],
-  ];
+  const calls = releaseCalls(tag, sha, title, notesFile);
   if (!publish) {
     console.log(`\nrelease notes of ${tag}:\n${notes}\n\nwith --publish these gh calls run:`);
     for (const c of calls) console.log(`  gh ${c.join(' ')}`);
@@ -166,6 +163,15 @@ function main(argv) {
   console.log(`validate run: ${event.url} (${event.conclusion})`);
   if (event.conclusion !== 'success') stop(10, `the Validate run of the release event concluded ${event.conclusion}`);
   ok(10, 'done');
+}
+
+// The gh calls of steps 7 and 9. GitHub refuses a discussion category on a draft, so the announcement discussion
+// starts when the draft is published.
+export function releaseCalls(tag, sha, title, notesFile) {
+  return [
+    ['release', 'create', tag, 'dist/grafit-card.js', '--draft', '--target', sha, '--title', title, '--notes-file', notesFile],
+    ['release', 'edit', tag, '--draft=false', '--latest', '--discussion-category', 'Announcements'],
+  ];
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));
