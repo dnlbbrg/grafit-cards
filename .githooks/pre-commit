@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rebuild the bundle so dist/grafit-card.js always matches the sources, then run the unit tests.
+# Activate once per clone: git config core.hooksPath .githooks
+# keep the index git hands the hook (commit -a and commit <paths> use a temporary one), drop the other repo variables
+idx=${GIT_INDEX_FILE:-}
+unset $(git rev-parse --local-env-vars)
+set -e
+python3 tools/build-card.py
+if [ -n "$idx" ]; then GIT_INDEX_FILE=$idx git add dist/grafit-card.js; else git add dist/grafit-card.js; fi
+node --test --test-timeout=180000 tests/*.test.mjs

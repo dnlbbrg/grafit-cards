@@ -1,0 +1,63 @@
+name: Feature request
+description: A concrete proposal for Grafit Cards. Loose ideas fit better in Discussions.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grafit aims to work without configuration: a good proposal says what Grafit could find out by itself.
+        Early ideas and questions go to [Ideas](https://github.com/dnlbbrg/grafit-cards/discussions/categories/ideas).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you want solved?
+      description: Describe the situation in your home, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should Grafit do?
+      description: Sketches and screenshots are welcome. Remove private names and URLs first.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      multiple: true
+      options:
+        - Grafit dashboard (custom:grafit strategy)
+        - Setup wizard
+        - Arrange mode
+        - Visual editor
+        - grafit-card (Home)
+        - grafit-room
+        - grafit-key
+        - grafit-glance
+        - grafit-media
+        - Something new
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Screen
+      multiple: true
+      options:
+        - Phone
+        - Tablet
+        - Wall tablet or kiosk browser
+        - Desktop browser
+        - TV
+        - E-ink display
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
+      description: Another card, an automation, a workaround.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues and discussions.
+          required: true

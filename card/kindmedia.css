@@ -1,0 +1,6 @@
+/* icon buttons of a command group (media transport and modes): same key-style button as .word, an icon instead of text */
+.word.ic{display:grid;place-items:center;padding:8px}
+.word.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* a wrapped option (a long source name) keeps even air above and below and a tight line height */
+.sheet .opt{padding-block:12px;line-height:1.25}
+.sheet .opt-t{line-height:1.25}

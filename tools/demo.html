@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Headless demo page for tools/shot.mjs --demo: the built bundle with a real hass whose methods all throw.
+     The page URL carries ?grafit-demo, which switches the card's demo world on. -->
+<meta charset="utf-8">
+<title>Grafit demo</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script type="module">
+  import '/grafit-card.js'
+  const boom = name => () => { throw new Error(`demo must never call hass.${name}`) }
+  const card = document.createElement('grafit-card')
+  card.layout = 'panel'
+  card.setConfig({ type: 'custom:grafit-card', demo: true })
+  document.body.appendChild(card)
+  card.hass = {
+    language: 'de', states: {}, callService: boom('callService'), callApi: boom('callApi'), callWS: boom('callWS'),
+    connection: { subscribeMessage: boom('connection.subscribeMessage') },
+  }
+  document.documentElement.dataset.grafitDemoReady = ''
+</script>

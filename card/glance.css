@@ -1,0 +1,125 @@
+/* grafit-glance (spec 2.1, 4.2): one topic as a fluid block. Selects inside .glance only; sizes come from the --body and --key-h tokens.
+   Widths are the container width of the screen element (never the viewport): micro 84 to 140, narrow 141 to 259, normal 260 to 599, wide 600 and up. */
+.screen:has(> .rg > .glance){display:block;height:auto;min-height:0;padding:0;container:glance/inline-size;overflow:visible}   /* a lone topic is not a v1 screen: no 72px head row and no height:100% (the card sizes to its content); the block pads itself, the container is the screen so the block can query its own width */
+.glance{box-sizing:border-box;padding:16px;color:var(--ink);font-size:var(--body,17px)}   /* the shared card padding: 16 px from 300, 12 px from 141, 8 px at 140 and below */
+.glance .gh{margin:0 0 8px;min-block-size:32px;overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance;
+  font-size:1.2em;font-weight:650;font-variation-settings:"wdth" 92;line-height:1.2}
+.glance .gh[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.glance .gl{margin:0 0 10px;overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:pretty;color:var(--gr);line-height:1.35}
+.glance .gl[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.glance .gs{margin:12px 0 0;overflow-wrap:normal;word-break:normal;hyphens:manual;font-size:.92em;font-weight:600;color:var(--gr)}
+.glance .gs[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.glance .ge{margin:0;color:var(--gr);text-wrap:pretty}
+/* rows: 48 px high at least, 10 px above and below, centred; the hairline sits between the rows only (the first one is clipped by the list) */
+.glance .gr{display:grid;grid-template-columns:minmax(0,1fr);list-style:none;margin:0;padding:0;overflow:clip}   /* the row text starts on the left edge of the title and the hairline starts there too: one inset for text and divider */
+.glance .gr li{padding-block:4px;margin-block-start:-1px;border-block-start:1px solid var(--line-s)}   /* 4 px above and below: two tap rows are 8 px apart, the hairline runs through that gap; it is the top edge of every row, so a rule always has a row above it and the first row's one is clipped by the list (a grid whose last row is short leaves no rule under a column end) */
+.glance .gi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;inline-size:100%;box-sizing:border-box;
+  min-block-size:48px;padding:10px 0;margin:0;font:inherit;color:inherit;text-align:start;background:none;border:0;
+  -webkit-tap-highlight-color:transparent}
+.glance button.gi{cursor:pointer;touch-action:manipulation}
+.glance button.gi:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* the label takes the width that is left and wraps on words; the value never breaks inside (a figure and its unit are joined, segments are nowrap spans) */
+.glance .gn{flex:1 1 0;min-inline-size:min(100%,4.5em);overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance;font-weight:600;line-height:1.25;font-variation-settings:"wdth" var(--wd,92)}
+.glance:is(.g-agenda,.g-security) .gn{text-wrap:wrap;line-height:1.25}
+.glance.g-agenda .gn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}   /* a long title stops after two lines with an ellipsis and never stretches its row; wrapped lines as tight as key and tile names */
+.glance.g-agenda .gi{align-items:baseline}   /* title and time share the first line's baseline in every row, a taller neighbour never moves them */
+/* one row layout everywhere: the time stays right of the first title line where title (6em at least) and time fit side by side; otherwise the time goes under the title, left aligned (space-between puts a lone item on its line at the start), whole and never cut. Under 200 px the shared label over value rule applies. */
+@container glance (min-width:200px){
+  .glance.g-agenda .gn{flex:1 1 6em;min-inline-size:0}
+  .glance.g-agenda .gv{flex:0 0 auto;margin-inline-start:0;max-inline-size:100%}
+}
+.glance.g-agenda .gr{align-items:start}   /* a cell is as high as its content: a long neighbour leaves no band under a short one, the hairline is the top edge of the row */
+.glance .gn[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.glance .gv{flex:0 0 auto;max-inline-size:100%;margin-inline-start:auto;overflow-wrap:normal;word-break:normal;text-align:end;color:var(--gr);font-size:.92em;font-variant-numeric:tabular-nums}
+.glance .gv .sg{white-space:nowrap}
+.glance .gv-alarm{color:var(--alarm);font-weight:650}
+/* a status mark: the signal LED for open, the alarm colour for a fault, the warn colour for a warning */
+.glance .gd{display:inline-block;inline-size:8px;block-size:8px;margin-inline-end:8px;border-radius:50%;vertical-align:middle;background:var(--signal)}
+.glance .gd-alarm{background:var(--alarm)}
+.glance .gd-warn{background:var(--warn)}
+/* "On now": a room title over its sentence, the sentence left aligned body text */
+.glance.g-now .gi{display:block}
+.glance.g-now .gn{display:block}
+.glance.g-now .gv{display:block;hyphens:manual;max-inline-size:none;margin-top:2px;text-align:start;text-wrap:wrap}   /* wrap, not pretty: pretty pulled a word down to the last line and the sentence broke at 80 % of the row */
+.glance.g-now .gv[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+/* energy: a plant or battery under its total row is indented and lighter, as high as every tap row */
+.glance .gr li.gsub .gi{padding-inline-start:1.2em}
+.glance .gr li.gsub .gn{font-weight:500;color:var(--gr)}
+.glance .gcols>*+*{border-block-start:1px solid var(--line-s)}
+.glance .gblock .gs{margin-block-start:20px}   /* the head sits closer to its own list (the row adds 14 px) than to the section above */
+/* the weather days: a row each (name, then condition and temperatures); the temperature part follows the condition */
+.glance .gdc::after{content:" ·"}
+.glance .gdt{white-space:nowrap}   /* "9 °C / 4 °C" is one unit: the low never sits alone on a line */
+/* the +N row, one pattern for every list and grid: a key-like row (44 px, the keys' 1 px hairline, no heavier edge) with a trailing chevron */
+.glance .gm,.glance .gi.gm{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;inline-size:100%;min-block-size:44px;margin-block-start:8px;padding:0 12px;color:var(--ink);font-weight:600;background:var(--cap);border:1px solid var(--line);border-radius:8px}
+.glance .gm::after{content:"";flex:none;inline-size:7px;block-size:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:2px}
+.glance .gr li.gmore{padding-block:0}
+/* bottom padding equals top padding: the last tap row carries about 18 px of its own below its text (4 px, 10 px and the centring of a 48 px row), the card padding gives 16 of that back */
+.glance>.gr:last-child:not(:has(>li.gmore:last-child)),.glance>.gcols:last-child>.gr:last-child,.glance>.gcols:last-child>.gblock:last-child .gr{margin-block-end:-16px}
+/* keys: one column below two keys' width; from 432 px the columns come from the key count (data-ok lists the columns that leave
+   no single key in the last row), at most one column per 200 px (a key under 200 px stacks its words and cuts a long state; the spec's 160 px is widened), keys of a row as high as the tallest, never wider than 280 px, the grid starts on the title edge (centred, it hung 200 px in from the title on a wall) */
+.glance .gk{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:stretch;justify-content:start;margin-block-start:8px;container:gkey/inline-size}
+.glance .gk>.key,.glance .gk>.keyin{min-inline-size:0}
+@container glance (min-width:432px){.glance .gk[data-ok~="2"]{grid-template-columns:repeat(2,minmax(0,280px))}}
+@container glance (min-width:632px){.glance .gk[data-ok~="3"]{grid-template-columns:repeat(3,minmax(0,280px))}}
+@container glance (min-width:832px){.glance .gk[data-ok~="4"]{grid-template-columns:repeat(4,minmax(0,280px))}}
+@container glance (min-width:1032px){.glance .gk[data-ok~="5"]{grid-template-columns:repeat(5,minmax(0,280px))}}
+@container glance (min-width:1232px){.glance .gk[data-ok~="6"]{grid-template-columns:repeat(6,minmax(0,280px))}}
+@container glance (min-width:1432px){.glance .gk[data-ok~="7"]{grid-template-columns:repeat(7,minmax(0,280px))}}
+@container glance (min-width:1632px){.glance .gk[data-ok~="8"]{grid-template-columns:repeat(8,minmax(0,280px))}}
+/* narrow, 200 px and under (the row is 176 px of text or less): label over value, the value left aligned under its label, in every row of every list */
+@container glance (max-width:299px){.glance{padding:12px}}
+@container glance (max-width:199px){
+  .glance .gi{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;row-gap:2px}
+  .glance .gn{flex:none;min-inline-size:0;max-inline-size:100%}
+  .glance .gr li.gsub .gi{padding-inline-start:.25em}   /* a sub row keeps a small indent: at 84 px a 1.2em one cut a six letter name */
+  .glance .gv{flex:none;margin-inline-start:0;text-align:start;hyphens:manual}
+  .glance .gv[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+  .glance .gv .sg{white-space:normal}   /* shortcut: below 200 px a segment wider than the row may break inside, upgrade when a segment must stay whole at 84 px */
+}
+/* micro, 140 px and under: 8 px padding, a heading of body size, no sentence line */
+@container glance (max-width:140px){
+  .glance{padding:8px}
+  .glance .gk .ks .sg{display:none}   /* a key keeps its state word; the relative time ("· gerade eben") does not fit 62 px and would be cut */
+  .glance .gh{font-size:1em}
+  .glance .gl{display:none}
+  .glance.g-now .gv{font-size:.84em}   /* a glued pair of the sentence ("Ein Rollo") is 64 px at the normal size and the row is 62 px: a word is never cut mid-word, the sentence steps down a size instead */
+  .glance .gm,.glance .gi.gm{padding-inline:6px;gap:4px;font-size:.84em}   /* the +N row steps down with the sentence and tiles and keeps room to its border: at 84 px the label wraps on its two words */
+  .glance .gm::after{margin-inline-end:0}
+}
+@container glance (max-width:100px){.glance .gk .key[data-a=key]{padding-inline:2px}}   /* a key of an 84 px glance keeps 54 px of text for a state word; a 120 px one has room for its padding */
+/* wide, 600 px and up: lists become columns of at least 260 px (the row stays a label and its value), type keeps its size */
+@container glance (min-width:600px){
+  .glance.g-agenda .gn{-webkit-line-clamp:3;line-clamp:3}   /* the grid has room below its rows: a long title shows three lines before the ellipsis */
+  .glance .gr{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));column-gap:24px}
+  .glance .gr li.gmore{grid-column:1/-1}
+  .glance.g-lights .gi{justify-content:flex-start}
+  .glance.g-lights .gn{flex:0 1 auto;min-inline-size:0}   /* name and count sit together: at the far edge of a wide cell the count of one room abutted the next room's name */
+  .glance.g-lights .gv{margin-inline-start:0}
+  .glance .gm,.glance .gi.gm{justify-content:center}   /* a full width bar keeps its chevron beside the label */
+  .glance.g-now .gr{grid-template-columns:repeat(auto-fill,minmax(max(260px,calc((100% - 48px)/3)),1fr))}   /* the sentences fill whole rows: three columns at most, so the six rows of a house are 3 + 3 and no row is left half empty */
+  .glance.g-now .gr:not(.gshort) li{border-block-start-color:transparent}   /* columns: as for the lights, the row gap tells the cells apart, a hairline would stop under the first cells of a short last row */
+  .glance.g-lights .gr li{border-block-start-color:transparent}   /* columns: a hairline would sit under the first cells only when the last row is short, so the cells are told apart by the row gap; the transparent edge keeps the row pitch */
+  .glance:not(.g-lights)>.gr.gshort{grid-template-columns:minmax(0,1fr)}   /* a short list is one column over the full card width (the lights summary flows into columns like a long one, a room and its count stay close on a wall): its hairlines and values end at the card padding */
+  .glance .gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:24px;row-gap:16px;align-items:start}
+  .glance .gcols>*+*{border-block-start:0}
+  .glance>.gcols:last-child .gr{margin-block-end:-16px}   /* side by side every list ends the card */
+  /* sources beside consumers: one grid of two columns and two rows (both heads, then both lists), so the heads share one line and the rows of both lists start on one line and share one height */
+  .glance .gcols:has(>.gblock+.gblock){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;row-gap:0}
+  .glance .gcols:has(>.gblock+.gblock)>.gblock{display:contents}
+  .glance .gcols:has(>.gblock+.gblock) .gs{grid-row:1;margin:0 0 4px;align-self:end}
+  .glance .gcols:has(>.gblock+.gblock) .gr{grid-row:2}
+  .glance .gcols:has(>.gblock+.gblock)>.gblock:first-child :is(.gs,.gr){grid-column:1}
+  .glance .gcols:has(>.gblock+.gblock)>.gblock+.gblock :is(.gs,.gr){grid-column:2}
+  .glance .gcols .gr{grid-template-columns:minmax(0,1fr)}
+  .glance .gblock .gs{margin-block-start:0}
+  /* the days of a forecast: one row of cells, day name over condition over temperatures */
+  .glance .gdays{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));column-gap:8px;border-block-start:1px solid var(--line-s);margin-block-start:4px}   /* a hairline sets the days off from the rows above (the cells' own top edges are clipped) */
+  .glance>.gr.gdays:last-child:not(:has(>li.gmore:last-child)){margin-block-end:-8px}   /* the days end the card with 14 px of own spacing under the text, not the 2 px the -16 px of a plain row would leave */
+  .glance .gdays .gi{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;row-gap:2px;text-align:center}
+  .glance .gdays .gn{flex:none;text-align:center}
+  .glance .gdays .gv{flex:none;margin-inline-start:0;text-align:center}
+  .glance .gdc,.glance .gdt{display:block}
+  .glance .gdc::after{content:none}
+}
+@media (forced-colors:active){.glance .gr li,.glance .gm,.glance .gcols>*+*{border-color:CanvasText}.glance .gd{background:CanvasText}}

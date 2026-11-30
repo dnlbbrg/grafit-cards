@@ -1,0 +1,572 @@
+{
+ "controllable": false,
+ "counts": {
+  "byKind": {
+   "air": 1,
+   "battery": 1,
+   "contact": 3,
+   "humidity": 3,
+   "meter": 2,
+   "person": 2,
+   "temp": 3
+  },
+  "calendars": 0,
+  "floors": 1,
+  "hidden": 0,
+  "never": 15,
+  "rooms": 3,
+  "unassignedDevices": 0,
+  "weather": 0
+ },
+ "degraded": [],
+ "entities": {
+  "binary_sensor.front_door": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.front_door",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.living_window": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "binary_sensor.living_window",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.office_window": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "binary_sensor.office_window",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "person.jonas": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "person.jonas",
+   "kind": "person",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "person.mia": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "person.mia",
+   "kind": "person",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.cellar_humidity": {
+   "area_id": "cellar",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.cellar_humidity",
+   "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.cellar_temperature": {
+   "area_id": "cellar",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.cellar_temperature",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.cellar_window_battery": {
+   "area_id": "cellar",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.cellar_window_battery",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.grid_import": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.grid_import",
+   "kind": "meter",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.living_co2": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.living_co2",
+   "kind": "air",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.living_humidity": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.living_humidity",
+   "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.living_temperature": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.living_temperature",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.office_humidity": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.office_humidity",
+   "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.office_temperature": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.office_temperature",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.solar_yield": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.solar_yield",
+   "kind": "meter",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  }
+ },
+ "floors": [
+  {
+   "floor_id": "main",
+   "level": 0,
+   "name": "Erdgeschoss",
+   "rooms": [
+    "living",
+    "office",
+    "cellar"
+   ]
+  },
+  {
+   "floor_id": null,
+   "level": null,
+   "name": "",
+   "rooms": [
+    "_unassigned"
+   ]
+  }
+ ],
+ "hidden": [],
+ "home": {
+  "arranged": false,
+  "calendars": [],
+  "energy": {
+   "batteries": [],
+   "battery": null,
+   "batteryParts": null,
+   "consumers": [],
+   "grid": "sensor.grid_import",
+   "gridParts": null,
+   "home": null,
+   "invBatt": false,
+   "invGrid": false,
+   "soc": null,
+   "solar": [
+    {
+     "id": "sensor.solar_yield",
+     "name": "Solarertrag"
+    }
+   ],
+   "solarTotal": null,
+   "src": "prefs"
+  },
+  "holiday": null,
+  "indoor": {
+   "attr": null,
+   "entity": "sensor.living_temperature"
+  },
+  "keys": [
+   {
+    "entity": "sensor.living_temperature",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.living_humidity",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.living_co2",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.office_temperature",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.office_humidity",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.cellar_temperature",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.cellar_humidity",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.grid_import",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "sensor.solar_yield",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "person.mia",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   },
+   {
+    "entity": "person.jonas",
+    "icon": null,
+    "phases": null,
+    "src": "reading"
+   }
+  ],
+  "media": {
+   "main": null,
+   "players": []
+  },
+  "night": {
+   "checks": [
+    "binary_sensor.living_window",
+    "binary_sensor.office_window"
+   ],
+   "scene": null
+  },
+  "outdoor": [],
+  "persons": [
+   "person.mia",
+   "person.jonas"
+  ],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 1020,
+    "morning": 300,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": null
+ },
+ "key": "e30.d3.a3.f1.s30.fc591505",
+ "provisional": [],
+ "roomOrder": [
+  "living",
+  "office",
+  "cellar",
+  "_unassigned"
+ ],
+ "rooms": {
+  "_unassigned": {
+   "air": [],
+   "area_id": "_unassigned",
+   "arranged": false,
+   "attention": [
+    "binary_sensor.front_door"
+   ],
+   "automations": [],
+   "contacts": [
+    "binary_sensor.front_door"
+   ],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [],
+   "merged": [],
+   "name": "",
+   "presence": [],
+   "primary": [],
+   "reading": true,
+   "secondary": [],
+   "temp": null
+  },
+  "cellar": {
+   "air": [],
+   "area_id": "cellar",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": "main",
+   "humidity": {
+    "attr": null,
+    "entity": "sensor.cellar_humidity"
+   },
+   "icon": null,
+   "keys": [],
+   "merged": [],
+   "name": "Keller",
+   "presence": [],
+   "primary": [],
+   "reading": true,
+   "secondary": [],
+   "temp": {
+    "attr": null,
+    "entity": "sensor.cellar_temperature"
+   }
+  },
+  "living": {
+   "air": [
+    "sensor.living_co2"
+   ],
+   "area_id": "living",
+   "arranged": false,
+   "attention": [
+    "binary_sensor.living_window"
+   ],
+   "automations": [],
+   "contacts": [
+    "binary_sensor.living_window"
+   ],
+   "floor_id": "main",
+   "humidity": {
+    "attr": null,
+    "entity": "sensor.living_humidity"
+   },
+   "icon": null,
+   "keys": [],
+   "merged": [],
+   "name": "Wohnzimmer",
+   "presence": [],
+   "primary": [],
+   "reading": true,
+   "secondary": [],
+   "temp": {
+    "attr": null,
+    "entity": "sensor.living_temperature"
+   }
+  },
+  "office": {
+   "air": [],
+   "area_id": "office",
+   "arranged": false,
+   "attention": [
+    "binary_sensor.office_window"
+   ],
+   "automations": [],
+   "contacts": [
+    "binary_sensor.office_window"
+   ],
+   "floor_id": "main",
+   "humidity": {
+    "attr": null,
+    "entity": "sensor.office_humidity"
+   },
+   "icon": null,
+   "keys": [],
+   "merged": [],
+   "name": "Arbeitszimmer",
+   "presence": [],
+   "primary": [],
+   "reading": true,
+   "secondary": [],
+   "temp": {
+    "attr": null,
+    "entity": "sensor.office_temperature"
+   }
+  }
+ },
+ "synthetic": false,
+ "system": {
+  "lowBattery": [
+   "sensor.cellar_window_battery"
+  ],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {},
+  "updates": [
+   "update.sensor_firmware_1",
+   "update.sensor_firmware_2",
+   "update.sensor_firmware_3",
+   "update.sensor_firmware_4"
+  ]
+ },
+ "tier": "small",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "rooms",
+   "path": "rooms",
+   "subview": false,
+   "summary": [],
+   "title": "view.rooms",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "climate",
+   "path": "climate",
+   "subview": false,
+   "summary": [],
+   "title": "view.climate",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "security",
+   "path": "security",
+   "subview": false,
+   "summary": [],
+   "title": "view.security",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "energy",
+   "path": "energy",
+   "subview": false,
+   "summary": [],
+   "title": "view.energy",
+   "type": "sections"
+  },
+  {
+   "adminOnly": true,
+   "folded": false,
+   "id": "system",
+   "path": "system",
+   "subview": false,
+   "summary": [],
+   "title": "view.system",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

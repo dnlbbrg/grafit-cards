@@ -1,0 +1,1154 @@
+{
+ "controllable": true,
+ "counts": {
+  "byKind": {
+   "air": 1,
+   "alarm-sensor": 1,
+   "cover": 1,
+   "gate": 1,
+   "generic": 1,
+   "humidity": 1,
+   "light": 5,
+   "lock": 1,
+   "measure": 5,
+   "outlet": 11,
+   "power": 1,
+   "switch": 30,
+   "temp": 1
+  },
+  "calendars": 0,
+  "floors": 2,
+  "hidden": 11,
+  "never": 0,
+  "rooms": 4,
+  "unassignedDevices": 0,
+  "weather": 0
+ },
+ "degraded": [],
+ "entities": {
+  "binary_sensor.galley_leak_probe": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "binary_sensor.galley_leak_probe",
+   "kind": "alarm-sensor",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "cover.loft_gate": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": null,
+   "id": "cover.loft_gate",
+   "kind": "gate",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 9,
+   "secondaryOf": null
+  },
+  "cover.loft_shutter": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": null,
+   "id": "cover.loft_shutter",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "group.downstairs_lights": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "group.downstairs_lights",
+   "kind": "generic",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "light.counter_glow": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "light.counter_glow",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.galley_bulb": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "light.galley_bulb",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.garden_string": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": [
+    "switch.patio_string_a",
+    "switch.patio_string_b"
+   ],
+   "id": "light.garden_string",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 1,
+   "secondaryOf": null
+  },
+  "light.lounge_all": {
+   "area_id": "lounge",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": [
+    "light.lounge_bulb",
+    "light.reading_lamp",
+    "light.spot_table"
+   ],
+   "id": "light.lounge_all",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 1,
+   "secondaryOf": null
+  },
+  "light.spot_table": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "light.spot_table",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "lock.loft_door": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": null,
+   "id": "lock.loft_door",
+   "kind": "lock",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 7,
+   "secondaryOf": null
+  },
+  "sensor.galley_humidity": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "sensor.galley_humidity",
+   "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.galley_mood": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "sensor.galley_mood",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.galley_plug_power": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "sensor.galley_plug_power",
+   "kind": "power",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.loft_dust": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": null,
+   "id": "sensor.loft_dust",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.loft_irradiance": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": null,
+   "id": "sensor.loft_irradiance",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.loft_temperature": {
+   "area_id": "loft",
+   "cfg": null,
+   "floor_id": "upper",
+   "group": null,
+   "id": "sensor.loft_temperature",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.lounge_co2": {
+   "area_id": "lounge",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "sensor.lounge_co2",
+   "kind": "air",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.workshop_flow": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "sensor.workshop_flow",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.workshop_noise": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "sensor.workshop_noise",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "switch.galley_plug": {
+   "area_id": "galley",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.galley_plug",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_01": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_01",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_02": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_02",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_03": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_03",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_04": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_04",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_05": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_05",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_06": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_06",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_07": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_07",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_08": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_08",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_09": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_09",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_10": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_10",
+   "kind": "outlet",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "switch.workshop_socket_11": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_11",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_12": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_12",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_13": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_13",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_14": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_14",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_15": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_15",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_16": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_16",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_17": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_17",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_18": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_18",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_19": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_19",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_20": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_20",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_21": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_21",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_22": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_22",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_23": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_23",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_24": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_24",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_25": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_25",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_26": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_26",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_27": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_27",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_28": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_28",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_29": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_29",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_30": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_30",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_31": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_31",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_32": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_32",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_33": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_33",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_34": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_34",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_35": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_35",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_36": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_36",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_37": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_37",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_38": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_38",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_39": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_39",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  },
+  "switch.workshop_socket_40": {
+   "area_id": "workshop",
+   "cfg": null,
+   "floor_id": "ground",
+   "group": null,
+   "id": "switch.workshop_socket_40",
+   "kind": "switch",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": "switch.workshop_socket_01"
+  }
+ },
+ "floors": [
+  {
+   "floor_id": "ground",
+   "level": 0,
+   "name": "Ground",
+   "rooms": [
+    "lounge",
+    "galley",
+    "workshop"
+   ]
+  },
+  {
+   "floor_id": "upper",
+   "level": 1,
+   "name": "Upper",
+   "rooms": [
+    "loft"
+   ]
+  }
+ ],
+ "hidden": [
+  {
+   "entity_id": "number.lounge_relay_delay",
+   "reason": "category"
+  },
+  {
+   "entity_id": "sensor.loft_sensor_signal",
+   "reason": "category"
+  },
+  {
+   "entity_id": "sensor.lounge_relay_uptime",
+   "reason": "category"
+  },
+  {
+   "entity_id": "light.lounge_bulb",
+   "reason": "group_member"
+  },
+  {
+   "entity_id": "light.reading_lamp",
+   "reason": "group_member"
+  },
+  {
+   "entity_id": "sensor.loft_probe_raw",
+   "reason": "ha_hidden"
+  },
+  {
+   "entity_id": "light.strip_test",
+   "reason": "label"
+  },
+  {
+   "entity_id": "switch.galley_relay",
+   "reason": "switch_rule"
+  },
+  {
+   "entity_id": "switch.lounge_relay",
+   "reason": "switch_rule"
+  },
+  {
+   "entity_id": "switch.patio_string_a",
+   "reason": "switch_rule"
+  },
+  {
+   "entity_id": "switch.patio_string_b",
+   "reason": "switch_rule"
+  }
+ ],
+ "home": {
+  "arranged": false,
+  "calendars": [],
+  "energy": null,
+  "holiday": null,
+  "indoor": null,
+  "keys": [
+   {
+    "entity": "light.galley_bulb",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   },
+   {
+    "entity": "light.spot_table",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   },
+   {
+    "entity": "light.counter_glow",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   }
+  ],
+  "media": {
+   "main": null,
+   "players": []
+  },
+  "night": {
+   "checks": [
+    "lock.loft_door",
+    "cover.loft_gate",
+    "cover.loft_shutter",
+    "light.galley_bulb",
+    "light.lounge_all",
+    "light.spot_table",
+    "light.counter_glow",
+    "light.garden_string"
+   ],
+   "scene": null
+  },
+  "outdoor": [],
+  "persons": [],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 1020,
+    "morning": 300,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": null
+ },
+ "key": "e71.d7.a4.f2.s71.9faa5550",
+ "provisional": [
+  "cover.loft_shutter"
+ ],
+ "roomOrder": [
+  "lounge",
+  "galley",
+  "workshop",
+  "loft"
+ ],
+ "rooms": {
+  "galley": {
+   "air": [],
+   "area_id": "galley",
+   "arranged": false,
+   "attention": [
+    "binary_sensor.galley_leak_probe"
+   ],
+   "automations": [],
+   "contacts": [],
+   "floor_id": "ground",
+   "humidity": {
+    "attr": null,
+    "entity": "sensor.galley_humidity"
+   },
+   "icon": null,
+   "keys": [
+    "light.spot_table",
+    "light.counter_glow",
+    "switch.galley_plug",
+    "light.galley_bulb"
+   ],
+   "merged": [],
+   "name": "Galley",
+   "presence": [],
+   "primary": [
+    "light.spot_table",
+    "light.counter_glow",
+    "light.galley_bulb"
+   ],
+   "reading": false,
+   "secondary": [
+    "switch.galley_plug"
+   ],
+   "temp": null
+  },
+  "loft": {
+   "air": [],
+   "area_id": "loft",
+   "arranged": false,
+   "attention": [
+    "lock.loft_door",
+    "cover.loft_gate"
+   ],
+   "automations": [],
+   "contacts": [],
+   "floor_id": "upper",
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.garden_string",
+    "lock.loft_door",
+    "cover.loft_gate",
+    "cover.loft_shutter"
+   ],
+   "merged": [],
+   "name": "Loft",
+   "presence": [],
+   "primary": [
+    "light.garden_string",
+    "cover.loft_shutter"
+   ],
+   "reading": false,
+   "secondary": [
+    "lock.loft_door",
+    "cover.loft_gate"
+   ],
+   "temp": {
+    "attr": null,
+    "entity": "sensor.loft_temperature"
+   }
+  },
+  "lounge": {
+   "air": [
+    "sensor.lounge_co2"
+   ],
+   "area_id": "lounge",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": "ground",
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.lounge_all"
+   ],
+   "merged": [],
+   "name": "Lounge",
+   "presence": [],
+   "primary": [
+    "light.lounge_all"
+   ],
+   "reading": false,
+   "secondary": [],
+   "temp": null
+  },
+  "workshop": {
+   "air": [],
+   "area_id": "workshop",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": "ground",
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "switch.workshop_socket_01",
+    "switch.workshop_socket_02",
+    "switch.workshop_socket_03",
+    "switch.workshop_socket_04",
+    "switch.workshop_socket_05",
+    "switch.workshop_socket_06",
+    "switch.workshop_socket_07",
+    "switch.workshop_socket_08",
+    "switch.workshop_socket_09",
+    "switch.workshop_socket_10"
+   ],
+   "merged": [],
+   "name": "Workshop",
+   "presence": [],
+   "primary": [],
+   "reading": false,
+   "secondary": [
+    "switch.workshop_socket_01",
+    "switch.workshop_socket_02",
+    "switch.workshop_socket_03",
+    "switch.workshop_socket_04",
+    "switch.workshop_socket_05",
+    "switch.workshop_socket_06",
+    "switch.workshop_socket_07",
+    "switch.workshop_socket_08",
+    "switch.workshop_socket_09",
+    "switch.workshop_socket_10"
+   ],
+   "temp": null
+  }
+ },
+ "synthetic": false,
+ "system": {
+  "lowBattery": [],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {
+   "demo": 2
+  },
+  "updates": []
+ },
+ "tier": "small",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "rooms",
+   "path": "rooms",
+   "subview": false,
+   "summary": [],
+   "title": "view.rooms",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "security",
+   "path": "security",
+   "subview": false,
+   "summary": [],
+   "title": "view.security",
+   "type": "sections"
+  },
+  {
+   "adminOnly": true,
+   "folded": false,
+   "id": "system",
+   "path": "system",
+   "subview": false,
+   "summary": [],
+   "title": "view.system",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# Regexes for lines that may match a pattern of tools/private-scan.mjs. One per line, # starts a comment.
+# The copyright line and the GitHub owner.
+Copyright \(c\) 2026 Daniel B[o]berg
+dnlbbrg
+# The embedded font in dist/grafit-card.js is base64 (one line per subset); short words appear in it by chance.
+^const FONT_DATA[A-Z_]* = 'data:font/woff2;base64,[A-Za-z0-9+/=]+';$
+# tests/fixtures/household/estate.json stores a sha256 digest of the demo household's estate plan.
+^ "sha256": "[0-9a-f]{64}",$
+# .github/workflows/validate.yml pins the HACS action to a commit sha.
+^\ \ \ \ \ \ - uses: hacs/action@[0-9a-f]{40} # main, 2026-06-08$
+# The README footer names the author and links the author's site.
+^<p align="center"><sub>Made by Daniel B[o]berg · <a href="https://alles-automatisch\.de">alles-automatisch\.de</a> · <a href="https://alles-automatisch\.de/impressum">Imprint</a></sub></p>$
+# tools/shot.mjs logs in to the demo Home Assistant of the e-ink check with a token from the environment (no token in the file).
+^\ +localStorage\.setItem\('hass[T]okens', JSON\.stringify\(\{ access_[t]oken: t, 

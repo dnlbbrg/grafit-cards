@@ -1,0 +1,22 @@
+{
+  "name": "grafit-cards",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 tools/build-card.py",
+    "test": "node --test --test-timeout=180000 tests/*.test.mjs",
+    "layout": "node tests/layout.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "browser": "node tests/browser.mjs",
+    "scan": "node tools/private-scan.mjs",
+    "perf": "node tests/perf.mjs",
+    "sweep": "node tools/width-sweep.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "jsdom": "29.1.1",
+    "playwright-core": "1.65.0"
+  }
+}

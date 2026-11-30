@@ -1,0 +1,311 @@
+/* ---------- Wetter: sibling of Wohnzimmer, same tokens; colour only for warnings, strong gusts and the now marker ---------- */
+.v-wetter .wt{display:grid;grid-template-columns:max(320px,30%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:26px 0 24px;min-height:0}
+.v-wetter .blk{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);min-width:0;min-height:0}
+.v-wetter .sx{grid-area:1/1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.v-wetter .b-now,.v-wetter .b-day{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.v-wetter .b-notes,.v-wetter .b-week{padding-top:20px}
+.v-wetter .b-notes{align-self:start}
+.v-wetter .b-now,.v-wetter .b-notes{padding-right:24px}
+.v-wetter .b-day,.v-wetter .b-week{padding-left:24px;border-left:1px solid var(--line)}
+.v-wetter .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;min-height:16px;margin-bottom:18px;flex:none}
+.v-wetter .hd .cap{line-height:1.25;display:flex;align-items:center;gap:10px;white-space:nowrap;max-width:100%}
+/* a side caption that does not fit beside its title wraps to its own line, left under it (space-between puts a lone item at the start) */
+/* a status text (DWD nicht erreichbar, N Warnungen) is a sentence, not tracked capitals */
+.v-wetter .hd .cap.wst{text-transform:none;letter-spacing:0;font-weight:500;margin-left:auto;white-space:normal;text-align:right}
+/* a unit inside a tracked-caps caption keeps its case: km/h, mm, °C are never "KM/H" */
+.v-wetter .un{text-transform:none;letter-spacing:0;font-variation-settings:normal;font-weight:inherit}
+.v-wetter .gt.g1 .cap{text-transform:none;letter-spacing:0}
+.v-wetter .wcap{display:none}
+.v-wetter .wi{display:block;overflow:visible;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.v-wetter .wi .cb{fill:var(--bg)}
+.v-wetter .wi .moon,.v-wetter .wi .ray,.v-wetter .wi .cl,.v-wetter .wi .dr,.v-wetter .wi .fl,.v-wetter .wi .bolt,.v-wetter .wi .fg,.v-wetter .wi .wl{transform-box:fill-box;transform-origin:center}
+
+/* the night band: a see-through tint of the ink, so it stands out from the surface it lies on (the HA card, the sheet) by the same
+   lightness step in light and dark; a tint mixed with --bg vanished on the lighter HA card and sheet surfaces of dark */
+.v-wetter,.wdy{--night:color-mix(in srgb,var(--ink) 10%,transparent)}
+
+/* ----- now ----- */
+.v-wetter .nw{display:flex;align-items:center;justify-content:space-between}
+.v-wetter .tmp{font-size:var(--wt-tmp,124px);font-weight:290;line-height:.8;letter-spacing:-.035em;margin:2px 0 0 -4px;font-variation-settings:"wdth" 96;white-space:nowrap}
+.v-wetter .icw{display:grid;width:92px;height:92px;flex:none}
+.v-wetter .ico{grid-area:1/1}
+.v-wetter .ico .wi{width:92px;height:92px}
+.v-wetter .wd{display:flex;align-items:baseline;justify-content:space-between;margin-top:8px}
+.v-wetter .cw{display:grid}
+.v-wetter .cw span{grid-area:1/1;font-size:27px;font-weight:500;letter-spacing:-.005em;white-space:nowrap}
+.v-wetter .fe{font-size:17px;color:var(--gr)}
+.v-wetter .fe b{font-weight:550;color:var(--ink)}
+.v-wetter .sm{font-size:19px;line-height:1.3;color:var(--gr);margin-top:6px;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* equal tracks with a real gutter: 150 px is the widest value (über 10 km). Never more than three columns (the 3x2 layout), three only where each track keeps 150 px with 24 px between, else two (a track may shrink to fit two) */
+.v-wetter .fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(calc((100% - 48px) / 3),min(150px,calc((100% - 24px) / 2))),1fr));gap:8px 24px;margin-top:auto;padding-top:20px}
+.v-wetter .f{animation:wt-rise .45s var(--ease) calc(350ms + var(--i) * 50ms) backwards}
+.v-wetter .f .cap{display:block;font-size:13px;margin-bottom:6px;white-space:nowrap}
+.v-wetter .f .v{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.v-wetter .f b{font-size:22px;font-weight:500}
+.v-wetter .f b.g1{font-weight:650}
+.v-wetter .f b.g2{font-weight:650;color:var(--signal)}
+.v-wetter .f .sb{display:block;margin-top:4px;line-height:1}
+.v-wetter .f u,.v-wetter .f em{text-decoration:none;font-style:normal;font-size:14px;color:var(--gr)}
+.v-wetter .ar{align-self:center;flex:none;width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .9s var(--spring)}
+
+/* the big icon is the only thing that loops, apart from a live warning's LED */
+.v-wetter .wi.big .ray{animation:wt-spin 24s linear infinite}
+.v-wetter .wi.big .cl{animation:wt-drift 7s ease-in-out infinite alternate}
+.v-wetter .wi.big .dr{animation:wt-fall 1.2s ease-in infinite}
+.v-wetter .wi.big .d1{animation-delay:-.4s}.v-wetter .wi.big .d2{animation-delay:-.8s}.v-wetter .wi.big .d3{animation-delay:-.2s}.v-wetter .wi.big .d4{animation-delay:-.6s}
+.v-wetter .wi.big .fl{animation:wt-sway 3.6s ease-in-out infinite}
+.v-wetter .wi.big .f1{animation-delay:-1.2s}.v-wetter .wi.big .f2{animation-delay:-2.4s}
+.v-wetter .wi.big .bolt{animation:wt-flash 5s linear infinite}
+.v-wetter .wi.big .fg{animation:wt-slide 5s ease-in-out infinite alternate}
+.v-wetter .wi.big .g1{animation-duration:6.5s;animation-direction:alternate-reverse}.v-wetter .wi.big .g2{animation-duration:4.2s}
+.v-wetter .wi.big .wl{stroke-dasharray:22 7;animation:wt-flow 2.6s linear infinite}
+.v-wetter .wi.big .w1{animation-duration:3.4s}.v-wetter .wi.big .w2{animation-duration:2.1s}
+.v-wetter .wi.big .moon{animation:wt-rock 6s ease-in-out infinite alternate}
+@keyframes wt-spin{to{transform:rotate(360deg)}}
+@keyframes wt-drift{to{transform:translateX(1.4px)}}
+@keyframes wt-fall{0%{transform:translateY(-2.2px);opacity:0}25%{opacity:1}100%{transform:translateY(2.4px);opacity:0}}
+@keyframes wt-sway{0%{transform:translate(-.8px,-1.6px);opacity:0}25%{opacity:1}50%{transform:translate(.8px,.2px)}100%{transform:translate(-.4px,2.2px);opacity:0}}
+@keyframes wt-flash{0%,84%,90%,100%{opacity:1}86%{opacity:.1}88%{opacity:1}92%{opacity:.15}95%{opacity:1}}
+@keyframes wt-slide{to{transform:translateX(1.8px)}}
+@keyframes wt-flow{to{stroke-dashoffset:-29}}
+@keyframes wt-rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes wt-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes wt-grow-y{from{transform:scaleY(0)}}
+@keyframes wt-draw{from{stroke-dashoffset:1.02}}
+@keyframes wt-pulse{50%{opacity:.45}}
+
+/* ----- next 24 hours ----- */
+.v-wetter .cht{display:grid;grid-template-columns:var(--gut,52px) var(--pw,736px);grid-template-rows:var(--ph,252px) 24px var(--wr,34px);flex:none;margin-left:auto;margin-right:auto;max-width:100%}
+.v-wetter .gt{position:relative}
+.v-wetter .gt .cap{position:absolute;left:0;font-size:13px}
+.v-wetter .gt.g3 .cap{top:9px}
+.v-wetter .plot{position:relative;width:var(--pw,736px);height:var(--ph,252px)}
+.v-wetter .plot > *{position:absolute}
+.v-wetter .pl{left:0;top:0;overflow:visible}
+.v-wetter .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.1;
+  transition:d 1s var(--ease);animation:wt-draw 1.2s var(--ease) .25s backwards}
+.v-wetter .nl{left:0;top:0;width:1px;height:var(--ph,252px);background:var(--line)}
+/* an hour tapped on Jetzt: an ink rule through it and a ring on the curve, its values in the block head */
+.v-wetter .fo{left:0;top:0;height:var(--ph,252px);pointer-events:none}
+.v-wetter .fo i{position:absolute;left:-1px;top:0;width:2px;height:var(--ph,252px);background:var(--ink);transform-origin:50% 100%;animation:wt-grow-y .6s var(--ease) both}
+.v-wetter .fo em{position:absolute;left:-8px;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.v-wetter .nd2{left:0;top:0;transition:transform 1s var(--ease)}
+/* the now dot: one size and one halo in every theme and screen, never mid animation (a shot or a render caught it half grown) */
+.v-wetter .nd2 i{display:block;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px color-mix(in srgb,var(--signal) 24%,transparent)}
+.v-wetter .nb{left:0;top:0;height:var(--ph,252px)}
+.v-wetter .nb i{display:block;width:100%;height:100%;background:var(--night);transform-origin:0 0;animation:sweep .8s var(--ease) .3s backwards}
+.v-wetter .nbl{left:0;top:calc(var(--ph,252px) * .683);width:100%;height:16px;pointer-events:none}
+.v-wetter .sl{position:absolute;top:0;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:560;letter-spacing:.1em;color:var(--gr);font-variation-settings:"wdth" 110;line-height:1;animation:wt-rise .5s var(--ease) 1s backwards}
+.v-wetter .sl svg{width:15px;height:15px;stroke:var(--gr);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.v-wetter .wb{top:0;height:22px}
+.v-wetter .wb i{display:block;height:4px;background:var(--gr);transform-origin:0 0;animation:sweep .8s var(--ease) .45s backwards}
+.v-wetter .wb.hi i{background:var(--signal)}
+.v-wetter .wb .cap{display:block;margin-top:calc(3px - .3em);padding-top:.3em;padding-left:8px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;animation:wt-rise .45s var(--ease) .9s backwards}
+.v-wetter .wb.hi .cap{color:var(--ink)}
+.v-wetter .rb{left:0;top:calc(var(--ph,252px) - var(--rain,50px));width:12px;height:var(--rain,50px);transition:transform 1s var(--ease)}
+.v-wetter .rb i{display:block;width:100%;height:100%;background:var(--gr);border-radius:1px 1px 0 0;transform-origin:50% 100%;
+  transition:transform .8s var(--ease),opacity .8s var(--ease);animation:wt-grow-y .5s var(--ease) calc(var(--d,0ms) + 350ms) backwards}
+.v-wetter .rb i.s{background:var(--ink)}
+.v-wetter .rl,.v-wetter .vl{left:0;top:0;text-align:center;transition:transform 1s var(--ease)}
+.v-wetter .rl{width:70px;margin-left:-35px}
+.v-wetter .rl span{display:inline-block;font-size:12px;font-weight:600;line-height:1;animation:wt-rise .45s var(--ease) 1s backwards}
+.v-wetter .vl{width:46px;margin-left:-23px}
+.v-wetter .vl span{display:inline-block;font-size:17px;font-weight:500;line-height:1;color:var(--gr);animation:wt-rise .45s var(--ease) var(--d,0ms) backwards}
+.v-wetter .vl span.ex{color:var(--ink);font-weight:650}
+.v-wetter .axr,.v-wetter .wrow{position:relative}
+.v-wetter .tk{position:absolute;left:0;top:0;width:0;transition:transform 1s var(--ease)}
+.v-wetter .tk i{position:absolute;left:0;top:0;width:1px;height:6px;background:var(--tick)}
+.v-wetter .tk span{position:absolute;left:0;top:9px;transform:translateX(-50%);font-size:14px;font-weight:500;line-height:1;color:var(--gr)}
+.v-wetter .tk.now span{color:var(--ink);font-weight:650}
+.v-wetter .tk.clr span{top:5px;padding:4px 6px;border-radius:6px;background:var(--bg)}
+.v-wetter .tk.day span{color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.v-wetter .wk{position:absolute;left:0;top:0;width:36px;margin-left:-18px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform 1s var(--ease)}
+.v-wetter .wk .ar{width:15px;height:15px}
+.v-wetter .wk b{font-size:15px;font-weight:500;line-height:1;color:var(--gr)}
+.v-wetter .wk b.g1{color:var(--ink);font-weight:650}
+.v-wetter .wk b.g2{color:var(--signal);font-weight:650}
+
+/* ----- size classes: one column below l, the chart plot width comes from wtGeo() through --pw ----- */
+.screen.v-wetter[data-w=xs] .wt,.screen.v-wetter[data-w=s] .wt,.screen.v-wetter[data-w=m] .wt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;overflow-y:auto;padding:16px 0}
+.screen.v-wetter[data-w=xs],.screen.v-wetter[data-w=s],.screen.v-wetter[data-w=m]{--wt-tmp:88px}
+.screen.v-wetter[data-w=xl]{--wt-tmp:150px}
+.screen.v-wetter[data-w=xs] .b-now,.screen.v-wetter[data-w=s] .b-now,.screen.v-wetter[data-w=m] .b-now,
+.screen.v-wetter[data-w=xs] .b-day,.screen.v-wetter[data-w=s] .b-day,.screen.v-wetter[data-w=m] .b-day,
+.screen.v-wetter[data-w=xs] .b-notes,.screen.v-wetter[data-w=s] .b-notes,.screen.v-wetter[data-w=m] .b-notes{padding-left:16px;padding-right:16px;border-left:0}
+.screen.v-wetter[data-w=xs] .b-week,.screen.v-wetter[data-w=s] .b-week,.screen.v-wetter[data-w=m] .b-week{padding-left:16px;padding-right:16px;border-left:0;border-top:1px solid var(--line)}
+/* one hairline between hints and the days, and every head keeps 20 px under its top rule: the last hint row has no rule of its own, the week block draws none above */
+.screen.v-wetter[data-w=xs] .b-notes,.screen.v-wetter[data-w=s] .b-notes,.screen.v-wetter[data-w=m] .b-notes{border-bottom:1px solid var(--line);padding-bottom:0}
+.screen.v-wetter[data-w=xs] .b-notes .nr:last-child,.screen.v-wetter[data-w=s] .b-notes .nr:last-child,.screen.v-wetter[data-w=m] .b-notes .nr:last-child{border-bottom:0}
+.screen.v-wetter[data-w=xs] .b-week,.screen.v-wetter[data-w=s] .b-week,.screen.v-wetter[data-w=m] .b-week{border-top:0}
+.screen.v-wetter[data-w=xs] .b-day,.screen.v-wetter[data-w=s] .b-day,.screen.v-wetter[data-w=m] .b-day{padding-top:20px}
+/* the screen already pads a phone by 32 px: the blocks use that width as it is */
+.screen.v-wetter[data-w=xs] .b-now,.screen.v-wetter[data-w=s] .b-now,.screen.v-wetter[data-w=xs] .b-day,.screen.v-wetter[data-w=s] .b-day,.screen.v-wetter[data-w=xs] .b-notes,.screen.v-wetter[data-w=s] .b-notes,.screen.v-wetter[data-w=xs] .b-week,.screen.v-wetter[data-w=s] .b-week{padding-left:0;padding-right:0}
+.screen.v-wetter[data-w=xs] .gt,.screen.v-wetter[data-w=s] .gt{display:none}
+/* no gutter on a phone: the gust row carries its own caption and unit on a line above the values */
+.screen.v-wetter[data-w=xs] .cht,.screen.v-wetter[data-w=s] .cht{--wr:56px}
+.screen.v-wetter[data-w=xs] .wcap,.screen.v-wetter[data-w=s] .wcap{display:block;position:absolute;left:var(--pad,18px);top:2px;font-size:12px;white-space:nowrap}
+.screen.v-wetter[data-w=xs] .wk,.screen.v-wetter[data-w=s] .wk{top:22px}
+.screen.v-wetter[data-w=xs] .fx,.screen.v-wetter[data-w=s] .fx{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.screen.v-wetter[data-w=xs] .nr b,.screen.v-wetter[data-w=s] .nr b{white-space:normal}
+
+/* ----- hints ----- */
+.v-wetter .nrows{border-top:1px solid var(--line-s)}
+.v-wetter .nr{display:grid;position:relative;grid-template-columns:26px minmax(0,1fr);gap:0 14px;align-items:center;min-height:62px;padding:7px 2px;border-bottom:1px solid var(--line-s)}
+.v-wetter .nr.w{cursor:pointer;grid-template-columns:26px minmax(0,1fr) auto}
+.v-wetter .nr .tx{min-width:0}
+.v-wetter .nr b{display:block;font-size:21px;font-weight:600;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-wetter .nr small{display:block;font-size:16px;color:var(--gr);margin-top:4px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-wetter .nr .ic .wi{width:26px;height:26px}
+.v-wetter .nr .chev{grid-area:1/3;align-self:start;margin-top:5px;width:20px;height:20px;fill:var(--tick)}
+.v-wetter .nr .cap.now{grid-area:1/3;align-self:start;margin-top:8px;display:flex;align-items:center;font-size:13px;color:var(--ink);gap:12px}
+.v-wetter .lm{display:flex;align-items:flex-end;gap:3px;height:18px}
+.v-wetter .lm i{display:block;width:4px;height:18px;background:var(--line-s)}
+.v-wetter .lm i.on{background:var(--gr);transform-origin:50% 100%;animation:wt-grow-y .4s var(--ease) calc(500ms + var(--i) * 90ms) backwards}
+.v-wetter .lm i.on.hi{background:var(--signal)}
+.v-wetter .calm{display:flex;align-items:center;gap:16px;height:84px;padding:0 2px}
+.v-wetter .calm .chk{width:34px;height:34px;stroke-width:2}
+.v-wetter .calm .chk path{stroke-dasharray:1 1.1;animation:wt-draw .7s var(--ease) .3s backwards}
+.v-wetter .calm b{font-size:23px;font-weight:600;animation:wt-rise .45s var(--ease) .8s backwards}
+
+/* ----- week ----- */
+.v-wetter .cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:1;min-height:0}
+.v-wetter .dc{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:inherit;position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0}
+.v-wetter .dc .dn{font-size:14px}
+.v-wetter .dc.td .dn{color:var(--ink)}
+.v-wetter .dt{font-size:13px;color:var(--gr);margin-top:6px;line-height:1}
+.v-wetter .ci{display:block;margin-top:7px}
+.v-wetter .ci .wi{width:30px;height:30px}
+.v-wetter .dc .hi{font-size:19px;font-weight:500;margin-top:10px;line-height:1}
+.v-wetter .dc .lo{font-size:19px;font-weight:400;color:var(--gr);line-height:1}
+.v-wetter .cpw{position:relative;flex:1;min-height:40px;width:8px;margin:6px 0;border-radius:4px;background:var(--line-s)}
+.v-wetter .cp{position:absolute;left:0;top:var(--t);height:var(--h);width:8px;min-height:14px;border-radius:4px;background:var(--gr);
+  transition:top 1s var(--ease),height 1s var(--ease);animation:wt-grow-y .6s var(--ease) calc(500ms + var(--i) * 40ms) backwards}
+.v-wetter .td .cp{background:var(--ink)}
+.v-wetter .cd{position:absolute;left:-1px;top:var(--f);width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--signal);
+  transition:top 1s var(--ease);animation:ignite .55s var(--spring) 1.2s backwards}
+.v-wetter .bl{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:6px;height:36px;font-size:14px;color:var(--gr);line-height:1}
+.v-wetter .rn{display:flex;align-items:center;gap:4px}
+.v-wetter .dp{width:12px;height:12px;stroke:var(--gr);stroke-width:1.8}
+.v-wetter .mm{font-size:13px;min-height:13px}
+.v-wetter .wm{margin-left:4px}
+.v-wetter .wm .wi{width:17px;height:17px;stroke-width:1.9}
+
+/* the next days on a phone: one row per day (name and date, sky, rain, low, range bar, high), the bar runs left to right */
+.screen.v-wetter[data-w=xs] .cols,.screen.v-wetter[data-w=s] .cols{grid-template-columns:minmax(0,1fr);flex:none}
+.screen.v-wetter[data-w=xs] .dc,.screen.v-wetter[data-w=s] .dc{display:grid;grid-template-columns:74px 24px 52px 30px minmax(40px,1fr) 30px;column-gap:5px;align-items:center;min-height:56px;padding:6px 0;border-top:1px solid var(--line-s)}
+.screen.v-wetter[data-w=xs] .dc .dn,.screen.v-wetter[data-w=s] .dc .dn{grid-area:1/1;justify-self:start;font-size:12px;letter-spacing:.06em}
+.screen.v-wetter[data-w=xs] .dc .dt,.screen.v-wetter[data-w=s] .dc .dt{grid-area:2/1;justify-self:start;margin-top:3px}
+.screen.v-wetter[data-w=xs] .dc .ci,.screen.v-wetter[data-w=s] .dc .ci{grid-area:1/2/3/3;margin:0}
+.screen.v-wetter[data-w=xs] .dc .ci .wi,.screen.v-wetter[data-w=s] .dc .ci .wi{width:24px;height:24px}
+.screen.v-wetter[data-w=xs] .dc .rn,.screen.v-wetter[data-w=s] .dc .rn{white-space:nowrap;gap:2px}
+.screen.v-wetter[data-w=xs] .dc .bl,.screen.v-wetter[data-w=s] .dc .bl{align-self:center;align-items:flex-start;font-variant-numeric:tabular-nums}
+.screen.v-wetter[data-w=xs] .dc .mm:empty,.screen.v-wetter[data-w=s] .dc .mm:empty{display:none}
+.screen.v-wetter[data-w=xs] .dc .wm,.screen.v-wetter[data-w=s] .dc .wm{display:none}
+.screen.v-wetter[data-w=xs] .dc .bl,.screen.v-wetter[data-w=s] .dc .bl{grid-area:1/3/3/4;margin:0;height:auto;gap:3px;font-size:13px;white-space:nowrap}
+.screen.v-wetter[data-w=xs] .dc .lo,.screen.v-wetter[data-w=s] .dc .lo{grid-area:1/4/3/5;justify-self:end;font-size:17px}
+.screen.v-wetter[data-w=xs] .dc .hi,.screen.v-wetter[data-w=s] .dc .hi{grid-area:1/6/3/7;justify-self:end;margin:0;font-size:17px}
+.screen.v-wetter[data-w=xs] .dc .cpw,.screen.v-wetter[data-w=s] .dc .cpw{grid-area:1/5/3/6;flex:none;min-height:0;width:auto;height:8px;margin:0;border-radius:4px;background:var(--line-s)}
+.screen.v-wetter[data-w=xs] .dc .cp,.screen.v-wetter[data-w=s] .dc .cp{top:0;height:8px;min-height:0;min-width:10px;left:calc(100% - var(--t) - var(--h));width:var(--h);transform-origin:0 50%;animation-name:wt-grow-x}
+.screen.v-wetter[data-w=xs] .dc .cd,.screen.v-wetter[data-w=s] .dc .cd{top:-1px;margin-top:0;margin-left:-5px;left:clamp(5px,calc(100% - var(--f)),calc(100% - 5px))}
+@keyframes wt-grow-x{from{transform:scaleX(0)}}
+
+/* ----- no data yet: a quiet skeleton ----- */
+.v-wetter .skb{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+.v-wetter .skb i{display:block;background:var(--well);border-radius:3px;animation:wt-pulse 2s ease-in-out infinite}
+.v-wetter .skb .s1{height:112px;width:58%}.v-wetter .skb .s2{height:28px;width:44%}.v-wetter .skb .s3{height:16px;width:86%}.v-wetter .skb .s4{height:64px;margin-top:auto}
+.v-wetter .skb .s5{flex:1}.v-wetter .skb .s6{height:44px}
+.v-wetter .b-week .skb{flex-direction:row}.v-wetter .skb .s7{flex:1}
+.v-wetter .skm{flex:none;font-size:17px;color:var(--gr);margin-top:14px}
+
+/* ----- header: sunrise and sunset ----- */
+.status .su{display:inline-flex;align-items:baseline;gap:7px}
+.status .su svg{align-self:center}
+.status .su svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ----- the warning overlay ----- */
+.dlg .sub{color:var(--ink);font-weight:600}
+.dlg ul{list-style:none;margin-top:14px}
+.dlg li{font-size:19px;line-height:1.3;padding:10px 0;border-top:1px solid var(--line-s)}
+
+/* ----- day popup (tap a day of the week block) ----- */
+.wdy{margin-top:18px}
+.wdy .wdh{display:grid;grid-template-columns:96px auto minmax(0,1fr);align-items:center;gap:0 28px;padding-bottom:16px;border-bottom:1px solid var(--line-s)}
+.wdy .wdi .wi{width:96px;height:96px}
+.wdy .wdt{display:flex;flex-direction:column;gap:6px}
+.wdy .wdt b{display:block;line-height:.9;font-variation-settings:"wdth" 96;letter-spacing:-.03em;animation:wt-rise .5s var(--ease) .15s backwards}
+.wdy .wdt .hi{font-size:76px;font-weight:300}
+.wdy .wdt .lo{font-size:34px;font-weight:400;color:var(--gr);animation-delay:.25s}
+.wdy .wdf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:0 18px}
+.wdy .f{animation:wt-rise .45s var(--ease) calc(250ms + var(--i,0) * 50ms) backwards}
+.wdy .f:nth-child(2){--i:1}.wdy .f:nth-child(3){--i:2}.wdy .f:nth-child(4){--i:3}.wdy .f:nth-child(5){--i:4}
+.wdy .f{min-width:0}
+.wdy .f .cap{display:block;font-size:13px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:.3em;margin-top:-.3em}
+.wdy .f .v{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.wdy .f b{font-size:28px;font-weight:500;color:var(--ink)}
+.wdy .f u,.wdy .f em{text-decoration:none;font-style:normal;font-size:15px;color:var(--gr)}
+.wdy .f .sb{display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wdy .wdc{display:block;width:100%;height:auto;margin-top:10px;overflow:visible;font-variant-numeric:tabular-nums}
+.wdy .wdc .wi{overflow:visible;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wdy .wdc .wi .cb{fill:var(--bg)}
+.wdy .nbd{fill:var(--night)}
+.wdy .bl{stroke:var(--line);stroke-width:1}
+.wdy .rbar{fill:var(--gr)}
+.wdy .wda{fill:url(#wda-g);stroke:none}
+.wdy .wda-g stop{stop-color:var(--ink)}
+.wdy .ln{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wdy .pt{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.wdy .tl{font-size:19px;font-weight:600;fill:var(--ink);stroke:none;animation:wt-rise .5s var(--ease) 1.1s backwards}
+.wdy .hl{font-size:14px;fill:var(--gr)}
+.wdy .nl{stroke:var(--signal);stroke-width:1.5;stroke-dasharray:3 4}
+.wdy .nd{fill:var(--signal)}
+.wdy .hl.nt{fill:var(--signal)}
+.wdy .wdq{font-size:17px;color:var(--gr);padding:24px 0 14px}
+.wdy .wdl{margin-top:10px}
+.wdy .wdw{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:0 14px;padding:10px 0;border-top:1px solid var(--line-s);animation:wt-rise .45s var(--ease) calc(500ms + var(--i) * 80ms) backwards}
+.wdy .wdw b{font-size:19px;font-weight:600;white-space:nowrap}
+.wdy .wdw small{font-size:16px;color:var(--gr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-wetter .dc[data-a]{cursor:pointer}
+.v-wetter .wt:focus-visible,.v-wetter .dc:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (forced-colors:active){.v-wetter .wt:focus-visible,.v-wetter .dc:focus-visible{outline-color:CanvasText}}
+
+/* the day popup on narrow screens: icon and temperatures above, the facts in two columns */
+.screen[data-w=xs] .wdy .wdh,.screen[data-w=s] .wdy .wdh{grid-template-columns:64px auto;gap:12px 20px}
+.screen[data-w=xs] .wdy .wdi .wi,.screen[data-w=s] .wdy .wdi .wi{width:64px;height:64px}
+.screen[data-w=xs] .wdy .wdf,.screen[data-w=s] .wdy .wdf{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.screen[data-w=xs] .wdy .wdt .hi,.screen[data-w=s] .wdy .wdt .hi{font-size:56px}
+
+/* the day detail in the sheet frame: header, facts and chart use the sheet's width, the paging row never overflows */
+.sheet .wdy{margin-top:0}
+.sheet .sh-body .wdy .wdh{grid-template-columns:minmax(0,1fr);gap:8px 20px;align-items:center}
+.sheet .sh-body .wdy .wdt{flex-direction:row;align-items:baseline;gap:14px;line-height:1}   /* tight line box: the height pays for the row gaps and the key distance at 1280x800 */
+.sheet .sh-body .wdy .wdt .hi{font-size:48px}
+.sheet .sh-body .wdy .wdt .lo{font-size:28px}
+.sheet .sh-body .wdy .wdf{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}   /* one row gap at every width: 16 px between a sub-line and the next label */
+@media (max-width:599px){.sheet .sh-body .wdy .f:last-child:nth-child(odd){grid-column:1/-1}}
+.sheet .sh-body .wdy .f b{font-size:22px}
+/* sunrise and sunset take part in the facts grid and fill its second row in order: columns 1 and 2, at every width */
+.wdy .sunf{display:contents}
+@media (min-width:600px){   /* four facts in one row, sunrise and sunset in the next: the whole chart fits a 1280x800 window */
+  .sheet .sh-body .wdy .wdf{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px}
+}
+.sheet .sh-body .wdy .f .v,.sheet .sh-body .wdy .f .sb{line-height:1.2}
+.sheet .sh-body .wdy .f .sb{margin-top:3px}
+.wdy .f .sb:empty::before{content:"\00a0"}   /* the reserved sub-line keeps its height */
+.sheet .sh-body .wdy .wdc{margin-top:4px;margin-bottom:0}   /* the labels sit about 12 px above the svg edge and the key row pads 5 px above its keys: with the sheet's gap this is 32 px (+-4) from the hour labels to the key at every width */
+.sheet .sh-body .wdy .tl{font-size:18px}
+.sheet .sh-body .wdy .hl{font-size:16px}
+/* the day icon in the sheet head is a plain weather glyph, not a tile that looks like a button */
+.sheet[data-sheet="wt-day"] .sh-tile{border:0;background:none}
+.sheet[data-sheet="wt-day"] .sh-tile svg{width:40px;height:40px}
+/* the paging keys stay whole at the foot of the scrolling body: sticky, with air below so the bottom edge of the keys is never cut */
+.sheet .wdn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:sticky;bottom:-4px;z-index:1;background:var(--bg);padding:5px 0 6px}
+.screen:is([data-palette=grafit-dark],[data-palette=grafit-night]) .sheet .wdn{background:color-mix(in srgb,var(--bg) 92%,#fff)}   /* the sheet surface of sheet.css */
+.sheet .wdn > .wdb:only-child{grid-column:1/-1}   /* a lone paging key spans its row */
+/* the paging keys are quiet navigation: a flat outline, no tactile edge (the sheet header's X closes) */
+.sheet .wdb{background:none;border:1px solid var(--line);border-bottom-width:1px;color:var(--gr)}
+.sheet .wdb span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .wdb i{flex:none;font-style:normal;font-size:22px;line-height:1}
+
+/* the next days head: the caption is a block so its chevron follows the last word, and the range moves under it when both do not fit one line (the head wraps) */
+.v-wetter .b-week .hd .cap:first-child{display:block;white-space:normal;min-width:0}
+.v-wetter .b-week .hd .cap:last-child{flex:none}

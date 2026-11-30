@@ -1,0 +1,75 @@
+/* Sheet (contracts 10.3): below 600 px a bottom sheet with a handle (max 85 % high, body scrolls), from 600 px a centred
+   dialog min(560px, 92vw), no handle. Fixed to the viewport (HA dialogs do the same), so the page behind keeps its scroll. */
+.sheet-scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.42)}
+.sheet{box-sizing:border-box;width:100%;max-width:640px;max-height:85dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:8px 20px 0;
+  outline:none;animation:sheet-up .24s var(--ease,ease-out) backwards}
+.sheet:has(.sh-foot){--sh-pb:6px}   /* the link row centres its text in 48 px: its own air plus this one equals the top padding */
+.sheet .sh-head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;column-gap:12px;padding:16px 0 10px;touch-action:none;cursor:grab}
+.sheet .sh-head:not(:has(.sh-tile)){grid-template-columns:minmax(0,1fr) auto}
+.sheet .sh-grip{position:absolute;top:0;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--line)}
+.sheet .sh-tile{display:flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--cap);color:var(--ink)}
+.sheet .sh-tile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sheet .sh-tx{min-width:0;min-height:44px;display:flex;flex-direction:column;justify-content:center}   /* tile and close button stand at the top of the title; a short title is centred on the 44 px tile row */
+.sheet h2{font-size:1.35rem;line-height:1.2;font-weight:650;overflow-wrap:anywhere;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}   /* three lines at most; sheetFullTitle shows a clamped title in full in the body */
+.sheet .sh-full{margin:0;font-size:1.1rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.sheet .sh-cap{margin:2px 0 0;font-size:15px;color:var(--gr);overflow-wrap:anywhere}
+.sheet .sh-x{width:48px;margin-inline-start:-12px;height:48px;margin-block:-2px;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;padding:0}   /* 48 px tap target; the negative block margin keeps the head as tall as the title block (the weather fit at 1280x800) */
+.sheet .sh-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sheet .sh-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:16px;align-content:start;padding:4px 0 calc(var(--sh-pb,16px) + env(safe-area-inset-bottom,0px))}   /* the scroll area runs to the dialog edge and ends with the dialog's bottom air, so a cut is never flat inside it */
+.sheet .sh-row{display:grid;grid-template-columns:fit-content(60%) minmax(0,1fr);gap:4px 12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line-s);font-size:16px}
+.sheet .sh-row>a:only-child{grid-column:1/-1}   /* a row that is one link (the more sheet) is tappable across its whole width */
+.sheet .sh-row:first-child{border-top:0}
+.sheet .sh-row:last-child{padding-bottom:0}
+.sheet .sh-body>.sh-rows+.sh-foot{margin-top:-4px}
+.sheet .sh-text{color:var(--gr);font-size:15px;overflow-wrap:anywhere}
+.sheet .sh-fig{text-align:end;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.sheet .sh-row.sh-stack{grid-template-columns:minmax(0,1fr);gap:2px}   /* a value that needs a second line goes under its label, left-aligned */
+.sheet .sh-stack .sh-fig{text-align:start;line-height:1.35}
+.sheet .sh-row.has-glyph{grid-template-columns:auto fit-content(60%) minmax(0,1fr);align-items:center}
+.sheet .sh-row.has-glyph.has-mark{grid-template-columns:auto fit-content(60%) minmax(0,1fr) auto}
+.sheet .sh-rg{display:flex;color:var(--ink)}
+.sheet .sh-rg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sheet .sh-tile ha-icon{--mdc-icon-size:24px}
+.sheet .sh-row.has-mark{grid-template-columns:fit-content(60%) minmax(0,1fr) auto}
+.sheet .sh-mark{color:var(--gr)}
+.sheet .sh-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.sheet .sh-off .word{color:var(--gr)}   /* unselected shows by outline only; the muted ink keeps 4.5:1 on the key surface */
+.sheet .sh-dot{display:inline-block;width:8px;height:8px;margin-inline-end:8px;border-radius:50%;background:var(--accent)}
+.sheet .sh-foot{border-top:1px solid var(--line-s)}
+.sheet .sh-more{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:12px 0;min-height:48px;font:inherit;font-size:15px;font-weight:400;color:var(--gr);text-align:start;cursor:pointer}
+.sheet .sh-more svg{flex:none;width:24px;height:24px;fill:currentColor;margin-inline-end:-4px}   /* the HA chevron */
+.sheet .sh-tile.warn{color:var(--signal);border-color:var(--signal)}
+.sheet button:focus-visible,.sheet [tabindex]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* the option list shows a whole number of rows (5 rows of 48 px plus 4 rules), a soft fade at the bottom edge says more rows follow and is gone at the end */
+.sheet .opt-list{max-height:calc(5 * 49px - 1px);grid-auto-rows:max-content;scroll-snap-type:y mandatory}   /* sheetShowCurrent sets the exact height of five whole rows; snapping keeps a scrolled list on whole rows too */
+.sheet .opt{scroll-snap-align:start}   /* a wrapped option grows its row instead of being squeezed into 48 px */
+@supports (animation-timeline:scroll()){
+  .sheet .opt-list::after{content:'';position:sticky;bottom:0;display:block;height:28px;margin-top:-28px;pointer-events:none;opacity:0;
+    background:linear-gradient(transparent,var(--cap));animation:opt-more linear both;animation-timeline:scroll(nearest block);animation-range:calc(100% - 40px) 100%}
+  @keyframes opt-more{from{opacity:1}to{opacity:0}}
+}
+@keyframes sheet-up{from{transform:translateY(24px);opacity:0}}
+@media (min-width:600px){
+  .sheet-scrim{align-items:center}
+  .sheet .sh-body{padding-bottom:var(--sh-pb,24px)}
+  .sheet{width:min(560px,92vw);max-width:none;max-height:85dvh;border:1px solid var(--line);border-radius:14px;padding:8px 24px 0;box-shadow:0 12px 40px rgba(0,0,0,.28);animation-name:sheet-pop}
+  .sheet .sh-grip{display:none}
+  .sheet .sh-head{cursor:default}
+}
+@keyframes sheet-pop{from{transform:scale(.97);opacity:0}}
+/* a dark dialog is a step lighter than the page behind it (HA's dialogs do the same), so it lifts off the dimmed page */
+.screen:is([data-palette=grafit-dark],[data-palette=grafit-night]) .sheet{background:color-mix(in srgb,var(--bg) 92%,#fff);--line-s:var(--line)}   /* the lifted surface eats the soft rule (1.07:1); the row rules take the hairline token, as visible as in light */
+/* the agenda detail's close button (pages.css sets a 3 px key edge): one even border, so no strip ignores the corner radius */
+.sheet .sh-btn{border-bottom:1px solid var(--gr)}
+/* the event sheet's close button stands as far below the last row as the first row stands below the head: the body gap of 16 px plus 11 */
+.sheet .sh-body>.sh-btn{margin-top:11px}
+/* an Auf/Zu pair: the button of the current state is selected the way every selected word is (solid ink fill, a check), the other is the plain action */
+.sheet .word.on:disabled{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}
+.sheet .word.on:disabled::after{content:"";flex:none;inline-size:5px;block-size:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);margin-inline-start:2px}
+.sheet .word.wi.on:disabled{position:relative}
+.sheet .word.wi.on:disabled::after{position:absolute;inset-block-start:9px;inset-inline-end:10px;margin:0;transform:rotate(45deg) scale(.8)}   /* a labelled button: the check sits in the corner and takes no layout space */
+/* a scene's member list says it is what the scene sets */
+.sheet .sh-rh{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-variation-settings:"wdth" 110;color:var(--gr)}   /* the caption style of base.css .cap, sized for a dialog */
+.sheet .sh-rh+.sh-row{border-top:0}
+.sheet .sh-target .sh-fig{font-weight:500}

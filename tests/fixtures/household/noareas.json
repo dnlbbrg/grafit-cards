@@ -1,0 +1,946 @@
+{
+ "controllable": true,
+ "counts": {
+  "byKind": {
+   "air": 1,
+   "alarm": 1,
+   "alarm-sensor": 2,
+   "automation": 2,
+   "battery": 2,
+   "climate": 1,
+   "contact": 3,
+   "cover": 3,
+   "fan": 1,
+   "humidity": 2,
+   "light": 12,
+   "lock": 1,
+   "measure": 1,
+   "meter": 1,
+   "person": 2,
+   "player": 1,
+   "power": 1,
+   "presence": 1,
+   "robot": 1,
+   "scene": 2,
+   "temp": 4,
+   "weather": 1
+  },
+  "calendars": 0,
+  "floors": 0,
+  "hidden": 4,
+  "never": 3,
+  "rooms": 1,
+  "unassignedDevices": 3,
+  "weather": 1
+ },
+ "degraded": [],
+ "entities": {
+  "alarm_control_panel.house_alarm": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "alarm_control_panel.house_alarm",
+   "kind": "alarm",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "automation.lights_off": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "automation.lights_off",
+   "kind": "automation",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "automation.shutters_evening": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "automation.shutters_evening",
+   "kind": "automation",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.door_front": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.door_front",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.leak_cellar": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.leak_cellar",
+   "kind": "alarm-sensor",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.motion_hall": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.motion_hall",
+   "kind": "presence",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.smoke_hall": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.smoke_hall",
+   "kind": "alarm-sensor",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.window_bedroom": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.window_bedroom",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.window_living": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.window_living",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "climate.thermostat_main": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "climate.thermostat_main",
+   "kind": "climate",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 4,
+   "secondaryOf": null
+  },
+  "cover.awning": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.awning",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "cover.shutter_back": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.shutter_back",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "cover.shutter_front": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.shutter_front",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "fan.ceiling_fan": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "fan.ceiling_fan",
+   "kind": "fan",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 6,
+   "secondaryOf": null
+  },
+  "light.bedside_left": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.bedside_left",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.bedside_right": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.bedside_right",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.ceiling_main": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.ceiling_main",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.cellar": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.cellar",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.desk_lamp": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.desk_lamp",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.floor_lamp": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.floor_lamp",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.hallway": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.hallway",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.kitchen_spots": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.kitchen_spots",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.mirror_light": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.mirror_light",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.reading_lamp": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.reading_lamp",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.shelf_strip": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.shelf_strip",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.terrace": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.terrace",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "lock.front_door_lock": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "lock.front_door_lock",
+   "kind": "lock",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 7,
+   "secondaryOf": null
+  },
+  "media_player.speaker_one": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "media_player.speaker_one",
+   "kind": "player",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 5,
+   "secondaryOf": null
+  },
+  "person.person_one": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "person.person_one",
+   "kind": "person",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "person.person_two": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "person.person_two",
+   "kind": "person",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "scene.evening": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "scene.evening",
+   "kind": "scene",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "scene.morning": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "scene.morning",
+   "kind": "scene",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.battery_remote": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.battery_remote",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.battery_sensor": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.battery_sensor",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.co2_living": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.co2_living",
+   "kind": "air",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.energy_total": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.energy_total",
+   "kind": "meter",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.humidity_cellar": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.humidity_cellar",
+   "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.humidity_living": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.humidity_living",
+   "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.illuminance_hall": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.illuminance_hall",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.power_total": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.power_total",
+   "kind": "power",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.temp_bedroom": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.temp_bedroom",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.temp_cellar": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.temp_cellar",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.temp_living": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.temp_living",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.temp_outdoor": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.temp_outdoor",
+   "kind": "temp",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "vacuum.robot": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "vacuum.robot",
+   "kind": "robot",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 8,
+   "secondaryOf": null
+  },
+  "weather.home_demo": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "weather.home_demo",
+   "kind": "weather",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  }
+ },
+ "floors": [
+  {
+   "floor_id": null,
+   "level": null,
+   "name": "",
+   "rooms": [
+    "home"
+   ]
+  }
+ ],
+ "hidden": [
+  {
+   "entity_id": "switch.coffee_plug",
+   "reason": "switch_rule"
+  },
+  {
+   "entity_id": "switch.fan_plug",
+   "reason": "switch_rule"
+  },
+  {
+   "entity_id": "switch.garden_pump",
+   "reason": "switch_rule"
+  },
+  {
+   "entity_id": "switch.tv_plug",
+   "reason": "switch_rule"
+  }
+ ],
+ "home": {
+  "arranged": false,
+  "calendars": [],
+  "energy": {
+   "batteries": [],
+   "battery": null,
+   "consumers": [],
+   "grid": null,
+   "home": "sensor.power_total",
+   "invBatt": false,
+   "invGrid": false,
+   "soc": null,
+   "solar": [],
+   "solarTotal": null,
+   "src": "words"
+  },
+  "holiday": null,
+  "indoor": {
+   "attr": "current_temperature",
+   "entity": "climate.thermostat_main"
+  },
+  "keys": [
+   {
+    "entity": "scene.evening",
+    "icon": "evening",
+    "phases": [
+     "evening"
+    ],
+    "src": "house_scene"
+   },
+   {
+    "entity": "scene.morning",
+    "icon": "morning",
+    "phases": [
+     "morning"
+    ],
+    "src": "house_scene"
+   }
+  ],
+  "media": {
+   "main": "media_player.speaker_one",
+   "players": [
+    "media_player.speaker_one"
+   ]
+  },
+  "night": {
+   "checks": [
+    "lock.front_door_lock",
+    "binary_sensor.door_front",
+    "binary_sensor.window_bedroom",
+    "binary_sensor.window_living",
+    "cover.shutter_front",
+    "cover.shutter_back",
+    "cover.awning",
+    "light.floor_lamp",
+    "light.reading_lamp",
+    "light.ceiling_main",
+    "light.bedside_left",
+    "light.bedside_right",
+    "light.hallway",
+    "light.kitchen_spots",
+    "light.desk_lamp",
+    "light.shelf_strip",
+    "light.terrace",
+    "light.cellar",
+    "light.mirror_light"
+   ],
+   "scene": null
+  },
+  "outdoor": [
+   {
+    "attr": "temperature",
+    "entity": "weather.home_demo"
+   }
+  ],
+  "persons": [
+   "person.person_one",
+   "person.person_two"
+  ],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 1020,
+    "morning": 300,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": "weather.home_demo"
+ },
+ "key": "e60.d3.a0.f0.s60.50408c16",
+ "provisional": [],
+ "roomOrder": [
+  "home"
+ ],
+ "rooms": {
+  "home": {
+   "air": [
+    "sensor.co2_living"
+   ],
+   "area_id": "home",
+   "arranged": false,
+   "attention": [
+    "lock.front_door_lock",
+    "binary_sensor.door_front",
+    "binary_sensor.window_bedroom",
+    "binary_sensor.window_living",
+    "binary_sensor.smoke_hall",
+    "binary_sensor.leak_cellar",
+    "vacuum.robot",
+    "alarm_control_panel.house_alarm"
+   ],
+   "automations": [
+    "automation.lights_off",
+    "automation.shutters_evening"
+   ],
+   "contacts": [
+    "binary_sensor.door_front",
+    "binary_sensor.window_bedroom",
+    "binary_sensor.window_living"
+   ],
+   "floor_id": null,
+   "humidity": {
+    "attr": null,
+    "entity": "sensor.humidity_living"
+   },
+   "icon": null,
+   "keys": [
+    "light.floor_lamp",
+    "light.reading_lamp",
+    "light.ceiling_main",
+    "light.bedside_left",
+    "light.bedside_right",
+    "light.hallway",
+    "light.kitchen_spots",
+    "light.desk_lamp",
+    "light.shelf_strip",
+    "light.terrace",
+    "light.cellar",
+    "light.mirror_light",
+    "cover.shutter_front",
+    "cover.shutter_back",
+    "cover.awning",
+    "climate.thermostat_main",
+    "media_player.speaker_one",
+    "fan.ceiling_fan",
+    "lock.front_door_lock",
+    "vacuum.robot"
+   ],
+   "merged": [],
+   "name": "",
+   "presence": [
+    "binary_sensor.motion_hall"
+   ],
+   "primary": [
+    "light.floor_lamp",
+    "light.reading_lamp",
+    "light.ceiling_main",
+    "light.bedside_left",
+    "light.bedside_right",
+    "light.hallway",
+    "light.kitchen_spots",
+    "light.desk_lamp",
+    "light.shelf_strip",
+    "light.terrace",
+    "light.cellar",
+    "light.mirror_light",
+    "cover.shutter_front",
+    "cover.shutter_back",
+    "cover.awning",
+    "climate.thermostat_main"
+   ],
+   "reading": false,
+   "secondary": [
+    "media_player.speaker_one",
+    "fan.ceiling_fan",
+    "lock.front_door_lock",
+    "vacuum.robot"
+   ],
+   "temp": {
+    "attr": "current_temperature",
+    "entity": "climate.thermostat_main"
+   }
+  }
+ },
+ "synthetic": true,
+ "system": {
+  "lowBattery": [],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {},
+  "updates": [
+   "update.lamp_firmware"
+  ]
+ },
+ "tier": "small",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "lights",
+   "path": "lights",
+   "subview": false,
+   "summary": [],
+   "title": "view.lights",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "climate",
+   "path": "climate",
+   "subview": false,
+   "summary": [],
+   "title": "view.climate",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "security",
+   "path": "security",
+   "subview": false,
+   "summary": [],
+   "title": "view.security",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "media",
+   "path": "media",
+   "subview": false,
+   "summary": [],
+   "title": "view.media",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "weather",
+   "path": "weather",
+   "subview": false,
+   "summary": [],
+   "title": "view.weather",
+   "type": "panel"
+  },
+  {
+   "adminOnly": true,
+   "folded": false,
+   "id": "system",
+   "path": "system",
+   "subview": false,
+   "summary": [],
+   "title": "view.system",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

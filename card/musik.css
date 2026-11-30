@@ -1,0 +1,271 @@
+/* Music: the Musik view, the radio dial and the now-playing block on Jetzt. */
+/* from base.css */
+.tuner .dial{position:relative;height:34px;margin:0 2px 10px}   /* the radio dial only: a bare .dial also hit the climate sheet's dial and shrank it to 34 px */
+.tuner .dial .m{position:absolute;top:4px;width:1.5px;height:20px;background:var(--gr);transform:translateX(-50%)}
+.needle{position:absolute;top:0;width:3px;height:30px;background:var(--ink);transform:translateX(-50%);border-radius:1px}
+.stations{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 12px}
+.st{height:84px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 16px;
+  font-size:19px;font-weight:550;color:var(--ink);white-space:nowrap}
+.st > .tx{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.st.on{-webkit-text-stroke:.6px currentColor}
+/* from pages.css */
+.v-jetzt .np{display:grid;grid-template-columns:136px minmax(0,1fr);gap:0 20px;height:136px}
+.v-jetzt .np .art{position:relative;width:136px;height:136px;overflow:hidden}
+.v-jetzt .np .art svg{width:40px;height:40px}
+.v-jetzt .np .meta{display:flex;flex-direction:column;min-width:0}
+.v-jetzt .np h4{font-size:22px;font-weight:650;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-jetzt .np .by{font-size:17px;color:var(--gr);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-jetzt .np .bot{display:flex;align-items:flex-end;gap:12px;margin-top:auto}
+.v-jetzt .np .btn{width:64px;height:60px;display:flex;align-items:center;justify-content:center}
+.v-jetzt .np .btn svg{width:26px;height:26px;fill:var(--ink)}
+.v-jetzt .np .next{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;margin-left:8px;padding-bottom:4px}
+.v-jetzt .np .next .cap{font-size:13px;margin-bottom:7px}
+.v-jetzt .np .next span:last-child{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-jetzt .st{cursor:pointer}
+.v-musik .stage .art.wm b{font-size:calc(38px * var(--fit, 1))}
+.v-musik .stage .art{position:relative}
+.v-musik .stage .art .live{left:12px;top:12px;height:24px;font-size:12px;padding:0 9px 0 8px}
+.v-musik .stage .art.logo img{padding:16%}
+.screen.v-musik{grid-template-rows:72px 1fr}
+/* fluid: as many columns of at least 300px as the box holds (no fixed canvas) */
+.v-musik .mu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 0;padding:26px 0 24px;min-height:0}
+.v-musik .mu > section{display:flex;flex-direction:column;min-width:0;min-height:0}
+.v-musik:not(.v-media) .mu > section + section{border-left:1px solid var(--line);padding-left:24px}
+.v-musik:not(.v-media) .mu > section:not(:last-child){padding-right:24px}
+.v-media .mu{gap:32px}
+.v-musik .hd{display:flex;justify-content:space-between;align-items:center;height:16px;margin-bottom:18px}
+.v-musik .hd .cap{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.v-musik .np .hd{gap:16px}
+.v-musik .np .hd .cap:first-child{flex:none}
+.v-musik .np .hd .cap:last-child{min-width:0}
+.v-musik .np .hd .cap > b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;padding-top:.3em;margin-top:-.3em}
+.v-musik .stage .art{width:min(100%,290px);height:auto;aspect-ratio:1;margin:0 auto;overflow:hidden}
+.v-musik .stage .art svg{width:56px;height:56px}
+.screen.a-43.v-musik .stage .art{width:min(100%,340px)}
+.v-musik .stage .art img{object-fit:contain}
+.v-musik .tr{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:20px}
+.v-musik .tr .key{height:64px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:620}
+.v-musik .tr svg{width:28px;height:28px;fill:var(--ink)}
+/* play and pause is the primary transport key: filled like a selected key */
+.v-musik .key.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.v-musik .tr .key.pri svg,.v-musik .keys .key.pri svg{fill:var(--bg)}
+.v-musik .np h2{font-size:34px;font-weight:650;letter-spacing:-.02em;line-height:1.1;margin-top:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-musik .np .by{font-size:20px;color:var(--gr);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:26px}
+.v-musik .prog{margin-top:18px}
+.v-musik .prog .bar{height:4px;background:var(--well);border-radius:2px;overflow:hidden}
+.v-musik .prog .bar i{display:block;height:4px;background:var(--ink)}
+.v-musik .prog .t{display:flex;justify-content:space-between;font-size:15px;color:var(--gr);margin-top:8px;min-height:18px}
+.v-musik .after{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-s)}
+.v-musik .after span:last-child{font-size:18px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-musik .after b{font-weight:620}
+.v-musik .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line-s)}
+.v-musik .mode{height:64px;display:flex;align-items:center;gap:8px;padding:0 12px;min-width:0;font-size:18px;font-weight:600}
+.v-musik .mode svg{width:22px;height:22px;fill:var(--ink);flex:none}
+.v-musik .mode.on{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}   /* the on ring of the key style, no LED */
+.v-musik .mode .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-musik .list{border-top:1px solid var(--line-s)}
+.v-musik .it{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 18px;align-items:center;height:62px;
+  border-bottom:1px solid var(--line-s);padding:0;cursor:pointer}
+.v-musik .it b{font-size:21px;font-weight:520;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-musik .it.on b{font-weight:680}
+.v-musik .it .cap{font-size:13px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:.3em;margin-top:-.3em}
+.v-musik .it.on .cap{color:var(--ink)}
+.v-musik .grp{margin-top:28px}
+.v-musik .room{padding-bottom:36px}
+.v-musik .room + .room{border-top:1px solid var(--line-s);padding-top:36px}
+.v-musik .rh{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0 16px;align-items:center}
+.v-musik .rh h3{font-size:26px;font-weight:650;letter-spacing:-.01em;line-height:1.1}
+.v-musik .rh .cap{display:block;font-size:13px;margin-top:8px}
+.v-musik .join{height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:18px;font-weight:620}
+.v-musik .vol{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 14px;align-items:center;margin-top:28px}
+.v-musik .vol.out{opacity:.4}
+.v-musik .vol .n{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+.v-musik .vol .n b{font-size:40px;font-weight:350;letter-spacing:-.02em;line-height:1}
+.v-musik .vol .n u{text-decoration:none;font-size:17px;color:var(--gr)}
+.v-musik .slider{position:relative;height:48px;margin:0 10px;touch-action:none;cursor:pointer}   /* one slider: 6 px well track, ink fill, 20 px round thumb, 48 px hit area; the thumb edge reaches the column edge */
+.v-musik .slider .trk{position:absolute;left:0;right:0;top:21px;height:6px;background:var(--well);box-shadow:inset 0 0 0 1px var(--line-s);border-radius:3px}
+.v-musik .slider .fill{position:absolute;left:0;top:21px;height:6px;background:var(--ink);border-radius:3px}
+.v-musik .slider .th{position:absolute;top:14px;width:20px;height:20px;transform:translateX(-50%);border:0;border-radius:50%;background:var(--ink)}
+.v-musik .slider .th:active{transform:translateX(-50%)}
+.slider:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (forced-colors:active){.slider:focus-visible{outline-color:CanvasText}}
+.v-musik .both{margin-top:0;padding-top:40px;border-top:1px solid var(--line-s)}
+.v-musik .both .hd{margin-bottom:16px}
+.v-musik .both{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:0 12px}   /* the step group (Leiser, Lauter) under its own heading and the power key beside it, outside that group: power is not a step */
+.v-musik .both .stp{min-width:0;grid-column:span 2}
+.v-musik .both .k2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.v-musik .both .key{height:64px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:18px;font-weight:620}
+.v-musik .both svg{width:24px;height:24px;fill:var(--ink)}
+.v-musik svg.pw{fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.v-musik .off{display:flex;align-items:center;justify-content:center;gap:14px;height:64px;font-size:18px;font-weight:620}
+
+/* v1 Musik view and grafit-card in a dashboard card keep their pre-v2 rules, grafit-media has its own block below */
+.screen.v-media{width:auto;height:auto;display:block;grid-template-rows:none;overflow:visible}
+/* a fixed host (grid_options rows): the card keeps its box and sheds what ends below it (Host.hostPrune), never taller than the rows the grid gave */
+:host(grafit-media[data-fixed]){height:100%}
+:host(grafit-media[data-fixed]) .screen.v-media{height:100%;overflow:hidden}
+.pruned{display:none!important}
+.v-musik .pl{margin-bottom:20px}
+/* a player row is a button that looks like a list row: name left, level right, no box */
+.v-musik button.it{font:inherit;color:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--line-s);width:100%;min-height:62px}
+.v-musik button.it:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* '+N more' closes the player list as one more row: ink, weight 600, a hairline on top, at least 48 px */
+.v-musik .pmore{display:flex;align-items:center;font:inherit;font-weight:600;color:var(--ink);background:none;border:0;border-top:1px solid var(--line-s);margin-top:-1px;width:100%;min-height:48px;padding:0;text-align:left;cursor:pointer}
+.v-musik .pmore:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+/* keys of the music view are real buttons: inherit the card type, keep the key look */
+:where(button.key){font:inherit;color:inherit;text-align:inherit;cursor:pointer;touch-action:manipulation}
+.v-musik button.key:focus-visible,button.key.btn:focus-visible,button.key[data-a=mp]:focus-visible,button.key[data-a=music-off]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* a key still waiting for the player: full ink contrast (opacity .55 gave 4.05:1 on the label) */
+.v-musik .busy{opacity:1;color:var(--gr)}
+.v-musik .busy svg{fill:var(--gr)}
+.v-musik .keys{display:contents}
+:host(grafit-media){display:block;min-width:0;container:gmedia/inline-size}
+.v-media,.v-media .mu{min-width:0}
+/* reflow (WCAG 1.4.10) for grafit-card in a dashboard card */
+.v-musik[data-host=card]:not(.v-media) :is(.np .by,.hd .cap,.hd .cap > b,.it .cap,.rh .cap,.prog .t){white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.v-musik[data-host=card]:not(.v-media) :is(.tr,.modes,.vol,.k2){grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));row-gap:8px}
+.v-musik[data-host=card]:not(.v-media) .vol{overflow-x:clip}
+.v-musik .rh h3{min-width:0;font-size:clamp(14px,calc(100cqi / (var(--lw,8) * .6)),26px);overflow-wrap:normal;hyphens:manual}   /* the title wraps between words and shrinks to its longest word, never breaks inside one */
+.v-musik .mu > section{container:gcol/inline-size}
+.v-musik:not(.v-media) .np h2{font-size:clamp(12px,calc(100cqi / (var(--lw,8) * .56)),min(48px,6.5cqi + 14px));overflow-wrap:break-word;white-space:normal;text-overflow:clip}
+.v-musik:not(.v-media) .np .by{font-size:clamp(12px,calc(100cqi / (var(--lw,8) * .52)),20px);overflow-wrap:break-word}
+.v-musik .np .calm{font-size:clamp(14px,4.5cqi,20px);line-height:1.35;color:var(--gr);margin:4px 0 0;overflow-wrap:break-word}
+.v-musik .np .calm b{color:var(--ink);font-weight:620}
+/* the bare line is the first line of the left column: no top margin, so it starts where the PLAYER heading starts */
+.v-media .np .calm{margin:0;line-height:1.1}
+.v-musik .np.bare .prog{display:none}
+.v-musik .mu > section:empty{display:none}   /* no favourites: no empty block and no gap for it */
+@container gcol (min-width:420px){
+  .v-musik:not(.v-media) .tr{grid-template-columns:repeat(2,max-content);justify-content:start;gap:0 12px}
+  .v-musik:not(.v-media) .tr .key{height:48px;min-height:48px;padding:0 20px;font-size:16px}
+  .v-musik:not(.v-media) .tr svg{width:22px;height:22px}
+}
+
+/* ===== grafit-media: fluid from 84 to 1600 px, container queries on the host (gmedia) and on the column (gcol) ===== */
+.screen.v-media{box-sizing:border-box;padding:16px;font-size:var(--body,17px);color:var(--ink)}
+@container gmedia (max-width:299px){.screen.v-media{padding:12px}}
+@container gmedia (max-width:140px){.screen.v-media{padding:8px}}
+.v-media .mu{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0;align-items:start}
+.v-media .mu > section{display:flex;flex-direction:column;min-width:0}
+/* one rhythm for the section heads: a hairline above every block under another one, 12 px of air on both sides, 12 px from the head to its content */
+.v-media :is(.pcol,.vcol){border-top:1px solid var(--line-s);padding-top:12px}
+/* wide: left now playing (and favourites), right volume and players, both top aligned */
+/* the volume names its player and sits under the transport, the players are the other column (columns of similar height);
+   without a switcher the volume is the right column. The last row is the flexible one, so a tall right block adds no gap on the left */
+@container gmedia (min-width:600px){
+  .v-media .mu{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr);gap:12px 32px}
+  .v-media .mu > section{grid-column:1}
+  .v-media .mu > section:last-child{display:contents}
+  .v-media .mu > section:nth-child(2){grid-row:3}
+  .v-media .pcol{grid-column:2;grid-row:1 / -1}
+  .v-media .vcol{grid-column:1;grid-row:2}
+  .v-media .mu:not(.sw) .vcol{grid-column:2;grid-row:1 / -1}
+  .v-media .pcol.fill{align-self:stretch;display:flex;flex-direction:column}   /* the list ends with the left column: its rows share what the whole rows leave over */
+  .v-media .pcol.fill .pl{flex:1}
+  .v-media .pcol,.v-media .mu:not(.sw) .vcol{border-top:0;padding-top:0}   /* the head of the right column has no hairline above it */
+}
+.v-media .pcol,.v-media .vcol{min-width:0}
+.v-media .vcol .hd .cap:nth-child(2){letter-spacing:.02em;text-transform:none;font-size:.92em;color:var(--ink)}   /* the player name beside the title: one calm line, not a block of capitals */
+/* words: whole words, hyphens by the screen language, balanced lines for names */
+.v-media :is(.cap,h2,h3,b,.by,.lv,.lb,.pmore){overflow-wrap:normal;word-break:normal;hyphens:manual}
+.v-media :is(.cap,h2,h3,b,.by,.lv,.lb,.pmore)[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+/* shortcut: whole words, not letter by letter: fitWords splits a compound once, and 68 px of content (a 84 px card) is narrower than the longer part at 14 px or more, so at this width captions lose their tracking and a word that needed the split steps down to the 12 px floor and the narrow width of the face (wdth 75). Upgrade to a measured size when a word of 16 letters or more must show at 84 px */
+@container gmedia (max-width:110px){
+  .v-media .cap{letter-spacing:0;font-size:12px}
+  .v-media :is(h2,h3,b,.by,.lv,.lb,.pmore)[data-hy]{font-size:12px;font-variation-settings:"wdth" 75}
+}
+.v-media .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;height:auto;min-height:16px;margin-bottom:12px}
+.v-media .np .hd .cap:first-child,.v-media .np .hd .cap,.v-media .hd .cap{display:flex;flex:0 1 auto;align-items:center;gap:8px;min-width:0;white-space:normal}
+.v-media .np .hd .cap > b{display:block;overflow:visible;white-space:normal;padding:0;margin:0}
+@container gmedia (max-width:259px){.v-media .cap{letter-spacing:.04em}}
+.v-media .np h2{margin:12px 0 0;font-size:clamp(1.2em,4.5cqi,1.7em);font-weight:650;letter-spacing:-.01em;line-height:1.15;white-space:normal;text-overflow:clip;text-wrap:balance;padding-bottom:.1em}   /* the whole title, as many lines as the column needs: a clamp cut it to '…' in a 84 to 170 px column */
+.v-media .np .by{margin-top:4px;min-height:0;font-size:.92em;color:var(--gr);white-space:normal;text-wrap:pretty;overflow:visible}
+.v-media .np .by:empty{display:none}
+.v-media .np .prog{margin-top:14px}
+.v-media .prog .bar{background:color-mix(in srgb,var(--gr) 60%,transparent)}   /* the unfilled track shows in dark as in light, like the slider track */
+.v-media .np .prog .t{font-size:.92em;white-space:nowrap}
+/* transport and modes: one grid of equal tracks: 4 in a row from 250 px, 2 x 2 from 141 px, play and next only below */
+.v-media .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px;padding:0;border:0}
+.v-media .keys > :is(.tr,.modes){display:contents}
+@container gmedia (min-width:250px){.v-media .keys{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container gmedia (max-width:140px){.v-media .keys{grid-template-columns:minmax(0,1fr)}.v-media .keys > .modes{display:none}}
+.v-media :is(.keys,.both) .key{border-bottom-width:1px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;height:auto;margin:0;padding:4px;font-size:.92em;font-weight:600;text-align:center}   /* flat with the 1 px hairline of the tiles and the +N rows, not the v1 3 px keycap edge */
+.v-media :is(.keys,.both) .key svg{width:24px;height:24px;flex:none;margin:0}
+/* the labels of the transport row: one rule for the row, never one ellipsis. The four keys are equal tracks and each
+   measures itself, so they all show their label or none does. The threshold is the longest label (Wiederholen, 5.9em, rounded up) plus icon and gap (a container query measures the content box). */
+.v-media :is(.keys,.both) .key > :not(svg){display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* the buttons carry aria-label */
+.v-media .keys .key{container:gkey/inline-size;padding:4px 2px}
+@container gkey (min-width:6em){
+  .v-media .keys .key > :not(svg){display:block}
+}
+@container gcol (min-width:640px){
+  .v-media .keys .key{flex-direction:row;gap:8px;padding:4px 8px}
+  .v-media .keys .key > :not(svg){display:none}
+  @container gkey (min-width:calc(6em + 32px)){
+    .v-media .keys .key > :not(svg){display:block}
+  }
+}
+.v-media .mode.on{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
+/* volume: the players, one row of percent and slider, then the steps */
+.v-media .pl{margin-bottom:0}
+.v-media .rh{display:block;margin:0 0 4px}
+.v-media .rh h3{font-size:1.2em;font-weight:650;line-height:1.2;text-wrap:balance}
+.v-media .rh .cap{margin-top:4px}
+.v-media .room{padding:0 0 12px}
+.v-media .slider .trk{background:var(--gr);opacity:.6;box-shadow:none}   /* the unfilled track needs 3:1 against the card, also in dark */
+.v-media .vol{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-top:0;overflow:visible}
+.v-media .vol .n{display:flex;align-items:baseline;gap:0;white-space:nowrap}
+.v-media .vol .n b{font-size:1em;font-weight:600;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.v-media .vol .n u{text-decoration:none;font-size:1em;color:inherit}
+.v-media .it,.v-media button.it{position:relative;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:0 12px;align-items:center;height:auto;min-height:48px;margin:0;padding:6px 0;border-bottom:0}
+.v-media .list{display:grid;row-gap:8px;padding:4px 0}
+.v-media .it::after{content:"";position:absolute;left:0;right:0;bottom:-4.5px;height:1px;background:var(--line-s)}   /* boxes stay 8 px apart, the hairline sits in the gap: the last one closes the list, '+N' adds none */
+.v-media .it b{font-size:1em;font-weight:520;white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance;min-width:0}
+.v-media .it.on b{font-weight:680}
+.v-media .it .lv{font-size:.92em;color:var(--gr);white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
+.v-media .it.on .lv{color:var(--ink)}
+.v-media .it .cap{max-width:none;white-space:nowrap;padding:0;margin:0;overflow:visible}
+@container gcol (max-width:150px){
+  .v-media .it,.v-media button.it{grid-template-columns:minmax(0,1fr);gap:0;padding-left:6px}
+  .v-media .it .led{display:none}
+  .v-media .it.on{box-shadow:inset 3px 0 0 var(--ink)}   /* no room for the LED: a bar marks the selected row */
+  .v-media .hd .cap{display:block}
+}
+.v-media .pmore{position:relative;font-size:1em;border-top:0;margin:0;padding:0;justify-content:space-between;font-variant-numeric:tabular-nums}   /* no inset: the label starts on the heading edge */
+.v-media .pmore[aria-label]::after{content:"";flex:none;inline-size:7px;block-size:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:4px}   /* the expand row reads as an action: a chevron at the end (the "fewer" row has none) */   /* the +N row of room and glance: ink, 600, one more row of the list rhythm */
+.v-media .both{margin:0;padding:12px 0 0;border-top:1px solid var(--line-s)}
+.v-media .both .hd{margin-bottom:12px}   /* beats .v-musik .both .hd (16 px) of the v1 block: the same head gap as every section */
+.v-media .both{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:8px}   /* Aus is one track, the step group two: Aus is as wide as one step key */
+.v-media .both .k2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v-media .both > .key{min-width:0}
+.v-media .both .key{overflow:hidden}
+/* one line: the caption may run on over the empty space above Aus (at 1024 px it took two lines and the card grew over 900 px); below 270 px the caption (about 265 px) has no such space and wraps, so the card never scrolls sideways */
+@container gcol (min-width:270px){
+  .v-media .both .stp .hd .cap{white-space:nowrap}
+}
+@container gcol (max-width:269.98px){
+  .v-media .both .stp .hd .cap{line-height:1.3}   /* the caption wraps here: two lines of the 1.0 caption line height touched each other and the keys */
+}
+@container gmedia (min-width:600px) and (max-width:859.98px){
+  .v-media .both .stp .hd .cap{line-height:1.3}   /* two columns: the section is display:contents there, so gcol above does not measure; the step group is two thirds of a column and the caption wraps up to about 850 px */
+}
+@container gmedia (max-width:259px){
+  .v-media .both .hd{display:none}
+}
+@container gmedia (min-width:200px){
+  .v-media .both .key > :not(svg){display:block}
+}
+@container gcol (min-width:360px){
+  .v-media .both .key{flex-direction:row;gap:8px;padding:4px 12px}
+}
+@container gcol (max-width:159px){
+  .v-media .both{grid-template-columns:minmax(0,1fr)}
+  .v-media .both .stp{grid-column:auto}   /* the power key goes under the group, not beside it */
+  .v-media .both .k2{grid-template-columns:minmax(0,1fr)}   /* two keys of 48 px do not fit side by side */
+}
+.v-media .led{border-color:var(--gr)}   /* the ring needs 3:1 against the card */
+.v-media .led.on{border-color:var(--ink)}
+@container gcol (max-width:189px){
+  .v-media .vol{grid-template-columns:minmax(0,1fr)}   /* percent over the slider: a slider needs 48 px */
+  .v-media .slider{margin:0 4px}   /* the 10 px margins would leave a 46 px hit area in the narrowest column */
+}

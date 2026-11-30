@@ -1,0 +1,132 @@
+/* ---------- motion: transitions the morph renderer lets run (elements now live across renders) ----------
+   Compositor-friendly only (transform, opacity, plus small colour changes); no blur, no shadow animation on big areas. */
+.screen{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.45,.45,1)}
+
+/* LED: lights up with a short swell, goes out softly */
+.led{transition:background-color .3s ease,border-color .3s ease,box-shadow .4s ease}
+.led.on{animation:ignite .55s var(--spring)}
+@keyframes ignite{0%{transform:scale(.5);box-shadow:0 0 0 0 var(--signal-halo)}55%{box-shadow:0 0 0 8px var(--signal-halo)}}
+.led.alert{border-color:var(--signal);background:var(--signal);animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 6px var(--signal-halo)}}
+
+/* keys: pressed at once, released with a little spring */
+.key{transition:transform .45s var(--spring),background-color .3s ease,border-color .3s ease,opacity .35s ease}
+.vol{transition:opacity .35s ease}
+.key:active{transition-duration:.05s}
+.scene,.it,.act{transition:opacity .35s ease}
+.scene:active,.it:active,.act:active{transition-duration:0s}
+.sw .cap,.sw .name,.scene p,.it b,.it .cap,.nav a{transition:color .3s ease}
+
+/* radio: the needle swings to the station and wobbles while Sonos tunes in */
+.v-jetzt .needle{transition:left .8s var(--spring),opacity .4s ease}
+.needle.seek{animation:seek 1.3s ease-in-out infinite}
+@keyframes seek{25%{transform:translateX(calc(-50% - 3px))}75%{transform:translateX(calc(-50% + 3px))}}
+
+/* on air: the dot in the live mark sends a ring out, like a signal, every two seconds */
+.art .live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--signal);animation:onair 2s ease-out infinite}
+@keyframes onair{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.2);opacity:0}}
+/* a station's logo breathes very slowly while it plays, so the picture is alive without moving about */
+.art.logo img{animation:breath 6s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(.965)}}
+
+/* energy: the mix bar and the battery gauges glide to new values */
+.split i{transition:width 1s var(--ease),margin-right 1s var(--ease)}
+.bt .gauge i{transition:width 1.2s var(--ease)}
+
+/* music: the progress bar runs continuously between the one-second ticks; a new track starts again at once */
+.v-musik [data-prog]{transition:width 1s linear}
+.v-musik [data-prog].snap{transition:none}
+
+/* sliders: fill and thumb glide to a value that changed elsewhere (Sonos, another device), but follow the finger without lag */
+.slider .fill{transition:width .4s var(--ease)}
+.slider .th{transition:left .4s var(--ease),transform .45s var(--spring),background-color .3s ease,border-color .3s ease,opacity .35s ease}
+.slider.drag .fill,.slider.drag .th,.slider:active .fill,.slider:active .th{transition:none}
+
+/* clock digits: each number is its own node so the changed one can rise in and out */
+.dg{display:inline-block}
+
+/* Nacht rows: the LED slot is reserved in every row (names share one left edge) and only fades in when the row opens */
+.v-nacht .state .r .led{margin-right:12px;transition:opacity .3s ease,background-color .3s ease,border-color .3s ease,box-shadow .4s ease}
+.v-nacht .state .r .led:not(.on){opacity:0;box-shadow:none}
+.v-nacht .state .r{transition:color .3s ease,opacity .3s ease}
+
+@keyframes sweep{from{transform:scaleX(0)}}
+
+/* a phase change (Morgen, Tag, Abend, Nacht) fades every colour instead of cutting */
+.phasing,.phasing *{transition:background-color 1.4s ease,color 1.4s ease,border-color 1.4s ease,fill 1.4s ease,stroke 1.4s ease!important}
+
+/* popups: the dialog springs up (MOTION.ov), its parts follow one by one */
+.dlg .bd > *,.dlg > .k{animation:dlg-in .46s var(--ease) backwards}
+.dlg .bd > :nth-child(2){animation-delay:60ms} .dlg .bd > :nth-child(3){animation-delay:110ms}
+.dlg .bd > :nth-child(4){animation-delay:160ms} .dlg .bd > :nth-child(5){animation-delay:210ms}
+.dlg .bd > :nth-child(n+6){animation-delay:260ms} .dlg > .k{animation-delay:300ms}
+@keyframes dlg-in{from{opacity:0;transform:translateY(10px)}}
+/* charts in popups: a path with pathLength="1" and class draw writes itself, bars (.gy) grow from the baseline */
+.draw{stroke-dasharray:1 1;animation:draw 1.3s var(--ease) .25s backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.gy{transform-box:fill-box;transform-origin:50% 100%;animation:gy .7s var(--spring) calc(.3s + var(--i,0) * 28ms) backwards}
+@keyframes gy{from{transform:scaleY(0)}}
+.wipe{animation:wipe 1.4s var(--ease) .2s backwards}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
+
+/* ---------- small signs of life (2026-10-24) ---------- */
+/* clock: the colon breathes with the seconds, slow enough to read as calm */
+.digits i{animation:colon 2s ease-in-out infinite}
+@keyframes colon{50%{opacity:.3}}
+
+/* scenes: a press dips the icon, the part that means the scene moves; a running scene keeps it alive */
+.scene > svg{transition:transform .45s var(--spring)}
+.scene:active > svg{transform:scale(.88);transition-duration:.08s}
+.scene > svg .ry,.scene > svg .ar,.scene > svg .mo,.scene > svg .sh{transform-box:fill-box;transition:transform .5s var(--spring),opacity .3s ease}
+.scene:active > svg .ry{transform:translateY(-2px)}
+.scene:active > svg .ar{transform:translateX(3px)}
+.scene:active > svg .mo{transform:rotate(-14deg);transform-origin:50% 50%}
+.scene.run > svg .ry{animation:rays 2.4s ease-in-out infinite}
+@keyframes rays{50%{opacity:.35;transform:translateY(-1px)}}
+.scene.run > svg .ar{animation:nudge 1.6s var(--ease) infinite}
+@keyframes nudge{0%,55%,100%{transform:none}25%{transform:translateX(3px)}}
+.scene.run > svg .sh{fill:var(--signal-halo);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{fill:transparent}}
+/* the power tip: the sun turns slowly, the bolt flashes once when the tip arrives */
+.scene.tip.sun > svg .ry{transform-origin:50% 50%;transform-box:view-box;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scene.tip.cheap > svg .bo{animation:bolt 1.2s ease .4s 1 backwards}
+/* a sunny record celebrates once: the rays burst twice and three sparks pop, then they twinkle now and then */
+.scene.tip.rec > svg .ry{transform-origin:50% 50%;transform-box:view-box;animation:burst .9s var(--ease) .5s 2 backwards}
+.scene.tip.rec > svg .sp circle{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:spark 1.1s ease-out .6s 1 forwards,twinkle 7s ease-in-out 3s infinite}
+.scene.tip.rec > svg .sp circle:nth-child(2){animation-delay:.75s,4.6s} .scene.tip.rec > svg .sp circle:nth-child(3){animation-delay:.9s,6.1s}
+@keyframes burst{0%,100%{transform:none}40%{transform:scale(1.32) rotate(12deg)}}
+@keyframes spark{0%{opacity:0;transform:scale(0)}45%{opacity:1;transform:scale(1.8)}100%{opacity:.8;transform:none}}
+@keyframes twinkle{0%,86%,100%{opacity:.8;transform:none}92%{opacity:1;transform:scale(1.7)}}
+@keyframes bolt{0%,30%,60%{opacity:1}15%,45%{opacity:.15}}
+
+/* music playing: three bars instead of the LED */
+.eq{display:inline-flex;align-items:flex-end;gap:2px;width:14px;height:12px;flex:none}
+.eq i{flex:1;height:100%;background:var(--signal);border-radius:1px;transform-origin:50% 100%;animation:eq 1.1s ease-in-out infinite}
+.eq i:nth-child(2){animation-duration:.8s;animation-delay:-.3s} .eq i:nth-child(3){animation-duration:1.3s;animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.cap .eq{margin-right:10px;vertical-align:-1px}
+
+/* rain within the hour: a drop falls into the word */
+.cap.rn{display:inline-flex;align-items:center;gap:8px}
+.cap .drop{width:14px;height:14px;fill:var(--accent);animation:drop 1.8s cubic-bezier(.5,0,.8,.4) infinite}
+@keyframes drop{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}80%{transform:translateY(3px);opacity:1}100%{transform:translateY(4px);opacity:0}}
+
+/* the solar share of the mix bar catches a little light now and then */
+.split i.d,.split i.b,.split i.z{position:relative;overflow:hidden}
+.split i.d:not(.off)::after,.split i.b:not(.off)::after,.split i.z:not(.off)::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 7s ease-in-out 2s infinite}
+.split i.b:not(.off)::after{animation-delay:2.25s} .split i.z:not(.off)::after{animation-delay:2.5s}
+@keyframes sheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.nacht .split i::after{display:none}
+
+/* night: the whole page wanders a few pixels over an hour so nothing stands still long enough to burn in.
+   Too slow to see; it stays on even with reduced motion, the rule below re-enables it. */
+.screen.v-nacht > :not(.rg),.screen.v-nacht > .rg > :not(.ov):not(.toast){animation:drift 3600s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:none}20%{transform:translate(5px,-3px)}40%{transform:translate(-4px,4px)}
+  60%{transform:translate(6px,3px)}80%{transform:translate(-5px,-4px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .screen.v-nacht > :not(.rg),.screen.v-nacht > .rg > :not(.ov):not(.toast){animation:drift 3600s ease-in-out infinite!important}
+}

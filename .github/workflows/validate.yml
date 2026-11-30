@@ -1,0 +1,28 @@
+# The only workflow in this repository. The HACS default catalog (hacs/default)
+# asks for a passing HACS validation run. Public repository, standard runner,
+# so it costs nothing. Tests run locally through .githooks/, never here.
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hacs:
+    name: HACS
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main, 2026-06-08
+        with:
+          category: plugin

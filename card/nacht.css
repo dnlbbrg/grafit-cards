@@ -1,0 +1,114 @@
+/* Night view rules that hold for the card and the legacy canvas alike (loaded after pages.css, so equal specificity wins here). */
+/* The house column exists whenever the view renders one: a card without the s-house flag still gets its third grid column,
+   otherwise the region wrapper falls into the clock column and runs over the ruler. */
+.v-nacht .main:has(.hs){grid-template-columns:470px minmax(0,1fr) 360px;grid-template-areas:"clock tmr hs"}
+.v-nacht.a-169 .main:has(.hs){grid-template-columns:470px minmax(0,1fr) 400px}
+/* the ruler numbers, captions and values need 4.5:1 on the night ground (#66625C gave 3.25:1). Only a dark ground gets the lighter grey:
+   the night view in a light profile keeps a day or evening palette, and #8C8780 on white is 3.56:1 (pages.css has #66625C, 6:1 there); the ha palette names its ground in data-ground (86-theme.js applyTheme) */
+.screen.v-nacht:not([data-palette=grafit-day],[data-palette=grafit-evening],[data-palette=grafit-eink],[data-ground=light]){--dim:#8C8780}
+/* interactive rows keep 8 px between their boxes */
+.v-nacht .state{display:flex;flex-direction:column;gap:8px}
+/* glyphs need 3:1: the colon of the clock and the chevron of an action row */
+.v-nacht .digits i{color:var(--dim);animation-name:colon-soft} /* the breath stays above 3:1 (motion.css fades to .3) */
+.v-nacht .state .r.on .chev{fill:var(--dim)}
+/* fluid fit (no fixed canvas): the rows follow their content, the ruler band keeps its own height */
+.screen.v-nacht,.screen.v-nacht.a-43{grid-template-rows:minmax(72px,auto) auto minmax(0,1fr)}
+.a-43.v-nacht .ruler{margin-top:16px}
+/* the tab row is at most the 72 px head the ruler band was drawn for (the body size scales it up on a big wall); the underline sits inside it */
+.v-nacht .nav,.v-nacht .nav a{height:min(72px,calc(var(--body,16px) * 3.4))}
+.v-nacht > [data-r=head] .top{min-height:min(72px,calc(var(--body,16px) * 3.4))}
+.v-nacht .nav .ul{bottom:0}
+/* the "+N weitere" row under the checklist: the Home card's more-row (one tap to the rooms), nm-cut is the variant of the rows the narrow wall drops */
+.v-nacht .state .nmore{display:none;align-items:center;justify-content:space-between;gap:8px;inline-size:100%;min-block-size:48px;margin-top:8px;padding:0 12px;box-sizing:border-box;text-align:start;font:inherit;font-size:18px;font-weight:600;color:var(--gr);
+  background:var(--cap);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.v-nacht .state .nmore::after{content:"";flex:none;inline-size:7px;block-size:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:2px}
+.v-nacht .state .nm-all{display:flex}
+/* a 2 px ring on the more-row and on a row that acts (the browser's own ring is 1 px) */
+.v-nacht .state .nmore:focus-visible,.v-nacht .state button.r:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.v-nacht .state.capped .r:has(+ .nmore){display:none} /* the capped list ends in the more-row instead of its last row (a row is a div or a button, so :last-of-type would miss it) */
+/* the Gute-Nacht key and the first row are two boxes: 8 px between them */
+.v-nacht .hs .scene{margin-bottom:8px}
+/* a long row name wraps to a second line instead of ending in an ellipsis; the caption of the day wraps too */
+.v-nacht .state .r > .nm > .t{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15}
+.v-nacht .tmr .head .cap{white-space:normal}
+/* narrower than the 16:10 wall: smaller clock, narrower side columns (landscape tablet, 4:3 at 1024) */
+@media (max-width:1139px){
+  .v-nacht .main:has(.hs){grid-template-columns:400px minmax(0,1fr) 290px}
+  .v-nacht .main:not(:has(.hs)){grid-template-columns:400px minmax(0,1fr)}
+  .v-nacht .digits{font-size:168px}
+}
+/* portrait: the clock takes a row, tomorrow and the house column share the next one */
+@media (max-width:1139px) and (max-aspect-ratio:1/1){
+  .v-nacht .main:has(.hs){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .v-nacht .main:not(:has(.hs)){grid-template-columns:minmax(0,1fr)}
+  /* the regions sit inside display:contents wrappers, so the grid areas do not reach them: place by flow */
+  .v-nacht .main > .rg > .clock{grid-column:1/-1}
+  .v-nacht .digits{font-size:var(--clock,200px)}
+}
+/* short screens (a wall with the URL bar shown, 4:3 at 768, portrait at 1024) save height so the ruler band fits below.
+   The wall frame is the container: the viewport is taller than the frame when insets or a moving URL bar take room. */
+.screen.v-nacht[data-host=wall]{container-type:size}
+@container (max-height:780px),(max-aspect-ratio:1/1) and (max-height:1100px){
+  .v-nacht .main{padding:14px 0 12px}
+  .v-nacht .clock{padding-bottom:4px}
+  .v-nacht .date{margin-top:14px}
+  .v-nacht .wake{margin-top:14px}
+  .v-nacht .state .r{height:48px}
+  .v-nacht .hs .scene{flex-basis:88px;min-height:88px}
+  /* the head row now follows its content (a status line that wraps adds its height), so the ruler band gives it back */
+  .v-nacht .day{padding-top:12px}
+  .v-nacht .ruler,.a-43.v-nacht .ruler{margin-top:8px}
+}
+/* a short portrait frame (the head wraps to two lines) sets the digits one step smaller so the ruler band keeps its height */
+@container (max-aspect-ratio:1/1) and (max-height:1100px){
+  .v-nacht .digits{font-size:calc(var(--clock,200px) * .85)}
+}
+/* the clock block sizes to its content now: the tall digits (line-height .8) keep their descent inside the box */
+.v-nacht .clock{padding-bottom:12px}
+.v-nacht .hs .scene .chev{fill:var(--dim)}
+/* wall night, fluid fit */
+/* the clock sits on the margin: the optical pull-in follows the digits (8 px at 200), not a fixed 8 px */
+.v-nacht .digits{margin-left:-.04em}
+/* a week number that does not fit beside the date goes under it, whole */
+.v-nacht .date{flex-wrap:wrap;gap:6px 16px}
+.v-nacht .date > span:last-child{white-space:nowrap}
+/* the alarm time and its sentence share a baseline */
+.v-nacht .wake{align-items:baseline}
+/* the caption of tomorrow wraps between its segments only; the dot leads its segment, so no line ends in one */
+.v-nacht .tmr .head .cap .sg{display:inline-block;white-space:nowrap} /* an inline block is a break opportunity of its own */
+.v-nacht .tmr .head .cap .sg::before{content:"·";margin:0 .6em}
+/* no tomorrow block (nothing to say): the clock and the house column share the band */
+.v-nacht .main:has(.hs):not(:has(.tmr)){grid-template-columns:470px minmax(0,1fr);grid-template-areas:"clock hs"}
+@media (max-width:1139px){
+  .v-nacht .main:has(.hs):not(:has(.tmr)){grid-template-columns:400px minmax(0,1fr)}
+}
+/* the sun labels run into each other: the second one has a row of its own */
+.v-nacht .stack .ruler{height:calc(250px + var(--dy,0px))}
+.v-nacht .stack .sun.set{top:224px}
+.v-nacht .stack .sun.set::before{top:-67px;height:62px}
+/* narrow wall (data-cols 1: under 720 px of content, a phone or a tablet held upright): one column like the Home card of a phone, in a
+   flow instead of the grid rows. The wall never scrolls, so the blocks drop by rank as the frame gets shorter: tomorrow first, then
+   the checks from the third row on, then all rows (the Gute-Nacht key still counts what is open); the calendar legend goes with
+   the second row. */
+.screen.v-nacht[data-cols="1"]{display:block}
+.screen.v-nacht[data-cols="1"] .main:has(.hs){grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+.screen.v-nacht[data-cols="1"] .main > .rg > .clock{grid-column:auto}
+.screen.v-nacht[data-cols="1"] .tmr{padding-left:0;border-left:0;margin-top:24px}
+.screen.v-nacht[data-cols="1"] .hs{margin-top:16px}
+.screen.v-nacht[data-cols="1"] .date > span:first-child{font-size:24px}
+.screen.v-nacht[data-cols="1"] .slot{flex:1 1 100%;margin-left:0;padding-left:0;justify-content:flex-start} /* the status line takes the row under the tabs */
+.screen.v-nacht[data-cols="1"] .day .lbl{flex-wrap:wrap;row-gap:8px;margin-bottom:8px} /* the calendar legend goes under the caption instead of shrinking to one letter each */
+@container (max-height:1399px){
+  .screen[data-cols="1"] .tmr{display:none}
+  .screen[data-cols="1"] .date{margin-top:10px}
+  .screen[data-cols="1"] .wake{margin-top:12px}
+}
+@container (max-height:899px){
+  .screen[data-cols="1"] .state .r:nth-child(n+3){display:none}
+  .screen[data-cols="1"] .state.cut1 .r:nth-child(n+2){display:none}
+  .screen[data-cols="1"] .state .nm-all{display:none}
+  .screen[data-cols="1"] .state .nm-cut{display:flex}
+  .screen[data-cols="1"] .hs .scene{flex-basis:56px;min-height:56px}
+  .screen[data-cols="1"] .day .lbl .cap:last-child{display:none} /* the calendar legend is the last thing to go */
+}
+@container (max-height:719px){ .screen[data-cols="1"] .state{display:none} }

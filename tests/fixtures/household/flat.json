@@ -1,0 +1,547 @@
+{
+ "controllable": true,
+ "counts": {
+  "byKind": {
+   "calendar": 2,
+   "climate": 1,
+   "cover": 2,
+   "light": 9,
+   "player": 1,
+   "weather": 1
+  },
+  "calendars": 2,
+  "floors": 0,
+  "hidden": 0,
+  "never": 0,
+  "rooms": 4,
+  "unassignedDevices": 0,
+  "weather": 1
+ },
+ "degraded": [],
+ "entities": {
+  "calendar.flat_private": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "calendar.flat_private",
+   "kind": "calendar",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "calendar.flat_waste": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "calendar.flat_waste",
+   "kind": "calendar",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "climate.living": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "climate.living",
+   "kind": "climate",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 4,
+   "secondaryOf": null
+  },
+  "cover.bedroom_blinds": {
+   "area_id": "bedroom",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.bedroom_blinds",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "cover.living_blinds": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.living_blinds",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "light.bath_ceiling": {
+   "area_id": "bath",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.bath_ceiling",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.bath_mirror": {
+   "area_id": "bath",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.bath_mirror",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.bedroom_bedside": {
+   "area_id": "bedroom",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.bedroom_bedside",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.bedroom_ceiling": {
+   "area_id": "bedroom",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.bedroom_ceiling",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.kitchen_ceiling": {
+   "area_id": "kitchen",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.kitchen_ceiling",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.kitchen_counter": {
+   "area_id": "kitchen",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.kitchen_counter",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.living_ceiling": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.living_ceiling",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.living_floor": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.living_floor",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.living_shelf": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.living_shelf",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "media_player.living_speaker": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "media_player.living_speaker",
+   "kind": "player",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 5,
+   "secondaryOf": null
+  },
+  "weather.home": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "weather.home",
+   "kind": "weather",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  }
+ },
+ "floors": [
+  {
+   "floor_id": null,
+   "level": null,
+   "name": "",
+   "rooms": [
+    "living",
+    "kitchen",
+    "bedroom",
+    "bath"
+   ]
+  }
+ ],
+ "hidden": [],
+ "home": {
+  "arranged": false,
+  "calendars": [
+   {
+    "birthday": false,
+    "entity": "calendar.flat_private",
+    "mark": "accent",
+    "name": null,
+    "waste": false
+   },
+   {
+    "birthday": false,
+    "entity": "calendar.flat_waste",
+    "mark": "filled",
+    "name": null,
+    "waste": true
+   }
+  ],
+  "energy": null,
+  "holiday": null,
+  "indoor": {
+   "attr": "current_temperature",
+   "entity": "climate.living"
+  },
+  "keys": [
+   {
+    "entity": "light.living_ceiling",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   },
+   {
+    "entity": "light.living_floor",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   },
+   {
+    "entity": "light.living_shelf",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   }
+  ],
+  "media": {
+   "main": "media_player.living_speaker",
+   "players": [
+    "media_player.living_speaker"
+   ]
+  },
+  "night": {
+   "checks": [
+    "cover.living_blinds",
+    "cover.bedroom_blinds",
+    "light.living_ceiling",
+    "light.living_floor",
+    "light.living_shelf",
+    "light.kitchen_ceiling",
+    "light.kitchen_counter",
+    "light.bedroom_ceiling",
+    "light.bedroom_bedside",
+    "light.bath_ceiling",
+    "light.bath_mirror"
+   ],
+   "scene": null
+  },
+  "outdoor": [
+   {
+    "attr": "temperature",
+    "entity": "weather.home"
+   }
+  ],
+  "persons": [],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 1020,
+    "morning": 300,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": "weather.home"
+ },
+ "key": "e16.d4.a4.f0.s16.24add01f",
+ "provisional": [],
+ "roomOrder": [
+  "living",
+  "kitchen",
+  "bedroom",
+  "bath"
+ ],
+ "rooms": {
+  "bath": {
+   "air": [],
+   "area_id": "bath",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.bath_ceiling",
+    "light.bath_mirror"
+   ],
+   "merged": [],
+   "name": "Bad",
+   "presence": [],
+   "primary": [
+    "light.bath_ceiling",
+    "light.bath_mirror"
+   ],
+   "reading": false,
+   "secondary": [],
+   "temp": null
+  },
+  "bedroom": {
+   "air": [],
+   "area_id": "bedroom",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.bedroom_ceiling",
+    "light.bedroom_bedside",
+    "cover.bedroom_blinds"
+   ],
+   "merged": [],
+   "name": "Schlafzimmer",
+   "presence": [],
+   "primary": [
+    "light.bedroom_ceiling",
+    "light.bedroom_bedside",
+    "cover.bedroom_blinds"
+   ],
+   "reading": false,
+   "secondary": [],
+   "temp": null
+  },
+  "kitchen": {
+   "air": [],
+   "area_id": "kitchen",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.kitchen_ceiling",
+    "light.kitchen_counter"
+   ],
+   "merged": [],
+   "name": "Küche",
+   "presence": [],
+   "primary": [
+    "light.kitchen_ceiling",
+    "light.kitchen_counter"
+   ],
+   "reading": false,
+   "secondary": [],
+   "temp": null
+  },
+  "living": {
+   "air": [],
+   "area_id": "living",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.living_ceiling",
+    "light.living_floor",
+    "light.living_shelf",
+    "cover.living_blinds",
+    "climate.living",
+    "media_player.living_speaker"
+   ],
+   "merged": [],
+   "name": "Wohnzimmer",
+   "presence": [],
+   "primary": [
+    "light.living_ceiling",
+    "light.living_floor",
+    "light.living_shelf",
+    "cover.living_blinds",
+    "climate.living"
+   ],
+   "reading": false,
+   "secondary": [
+    "media_player.living_speaker"
+   ],
+   "temp": {
+    "attr": "current_temperature",
+    "entity": "climate.living"
+   }
+  }
+ },
+ "synthetic": false,
+ "system": {
+  "lowBattery": [],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {},
+  "updates": []
+ },
+ "tier": "small",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "rooms",
+   "path": "rooms",
+   "subview": false,
+   "summary": [],
+   "title": "view.rooms",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "lights",
+   "path": "lights",
+   "subview": false,
+   "summary": [],
+   "title": "view.lights",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "climate",
+   "path": "climate",
+   "subview": false,
+   "summary": [],
+   "title": "view.climate",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "media",
+   "path": "media",
+   "subview": false,
+   "summary": [],
+   "title": "view.media",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "weather",
+   "path": "weather",
+   "subview": false,
+   "summary": [],
+   "title": "view.weather",
+   "type": "panel"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "agenda",
+   "path": "agenda",
+   "subview": false,
+   "summary": [],
+   "title": "view.agenda",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

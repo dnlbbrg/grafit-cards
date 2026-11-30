@@ -1,0 +1,146 @@
+name: Bug report
+description: Something in Grafit Cards does not work as the README describes.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Please check the [open issues](https://github.com/dnlbbrg/grafit-cards/issues) first.
+        Setup questions are answered faster in [Q&A](https://github.com/dnlbbrg/grafit-cards/discussions/categories/q-a).
+
+        **Before you submit, remove private data** from everything below: names of people, addresses, room or device names you do not want public, URLs, IP addresses, tokens and calendar entries. Security problems never go here: see the [security policy](https://github.com/dnlbbrg/grafit-cards/security/policy).
+  - type: input
+    id: grafit-version
+    attributes:
+      label: Grafit Cards version
+      description: Shown in HACS, and in the browser console greeting when a Grafit dashboard opens.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      description: Settings, About.
+      placeholder: "2026.11.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed through
+      options:
+        - HACS
+        - Manual (dist/grafit-card.js as a resource)
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      multiple: true
+      options:
+        - Grafit dashboard (custom:grafit strategy)
+        - Setup wizard
+        - Arrange mode
+        - Visual editor
+        - grafit-card (Home)
+        - grafit-room
+        - grafit-key
+        - grafit-glance
+        - grafit-media
+        - Demo (?grafit-demo)
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: screen
+    attributes:
+      label: Screen
+      multiple: true
+      options:
+        - Phone
+        - Tablet
+        - Wall tablet or kiosk browser
+        - Desktop browser
+        - TV
+        - E-ink display
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      description: Browser or app with version, device, and the screen size if you know it.
+      placeholder: "Home Assistant app 2026.11 on iPad Air, landscape"
+    validations:
+      required: true
+  - type: dropdown
+    id: look
+    attributes:
+      label: Language and theme
+      multiple: true
+      options:
+        - German
+        - English
+        - Light
+        - Dark
+  - type: dropdown
+    id: demo
+    attributes:
+      label: Does it also happen in the demo?
+      description: Add `?grafit-demo` to the dashboard address. If it happens there too, it is much easier to fix.
+      options:
+        - "Yes"
+        - "No, only with my own home"
+        - Not tried
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Grafit dashboard on ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: Screenshots help a lot. Drag them into this field, after blurring anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Grafit configuration
+      description: |
+        Dashboard: three dots, Edit dashboard, three dots, Raw configuration editor. Card: the card's code editor.
+        Paste only the Grafit part. **Replace private names, URLs and tokens** with placeholders such as `light.example`.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Browser console or Home Assistant log
+      description: Lines that mention grafit. Remove URLs, IP addresses and tokens.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I use the latest Grafit Cards release, or I say above why not.
+          required: true
+        - label: I searched the existing issues.
+          required: true
+        - label: I removed private data from every field and screenshot.
+          required: true

@@ -1,0 +1,187 @@
+{
+ "controllable": true,
+ "counts": {
+  "byKind": {
+   "light": 3
+  },
+  "calendars": 0,
+  "floors": 0,
+  "hidden": 0,
+  "never": 0,
+  "rooms": 1,
+  "unassignedDevices": 0,
+  "weather": 0
+ },
+ "degraded": [],
+ "entities": {
+  "light.studio_ceiling": {
+   "area_id": "studio_room",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.studio_ceiling",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.studio_desk": {
+   "area_id": "studio_room",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.studio_desk",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.studio_shelf": {
+   "area_id": "studio_room",
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.studio_shelf",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  }
+ },
+ "floors": [
+  {
+   "floor_id": null,
+   "level": null,
+   "name": "",
+   "rooms": [
+    "home"
+   ]
+  }
+ ],
+ "hidden": [],
+ "home": {
+  "arranged": false,
+  "calendars": [],
+  "energy": null,
+  "holiday": null,
+  "indoor": null,
+  "keys": [
+   {
+    "entity": "light.studio_ceiling",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   },
+   {
+    "entity": "light.studio_desk",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   },
+   {
+    "entity": "light.studio_shelf",
+    "icon": null,
+    "phases": null,
+    "src": "lights_fallback"
+   }
+  ],
+  "media": {
+   "main": null,
+   "players": []
+  },
+  "night": {
+   "checks": [
+    "light.studio_ceiling",
+    "light.studio_desk",
+    "light.studio_shelf"
+   ],
+   "scene": null
+  },
+  "outdoor": [],
+  "persons": [],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 1020,
+    "morning": 300,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": null
+ },
+ "key": "e3.d3.a1.f0.s3.5428e981",
+ "provisional": [],
+ "roomOrder": [
+  "home"
+ ],
+ "rooms": {
+  "home": {
+   "air": [],
+   "area_id": "home",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.studio_ceiling",
+    "light.studio_desk",
+    "light.studio_shelf"
+   ],
+   "merged": [],
+   "name": "",
+   "presence": [],
+   "primary": [
+    "light.studio_ceiling",
+    "light.studio_desk",
+    "light.studio_shelf"
+   ],
+   "reading": false,
+   "secondary": [],
+   "temp": null
+  }
+ },
+ "synthetic": true,
+ "system": {
+  "lowBattery": [],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {},
+  "updates": []
+ },
+ "tier": "tiny",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+/* Key cap. In a cell the card fills (the sections grid, rows reported or set) the vertical tile of HA: glyph and LED on top, name and state
+   at the bottom. Natural height (card picker, editor preview, Jetzt and room keys) uses the forms below. One anatomy at every width (contracts 10.1, spec 5 and 10.2). Selects on .key[data-a=key], which also
+   overrides the v1 `.key` rules of base.css and pages.css (same file order, higher specificity).
+   Three forms by the width of the key: under 200 px it stacks (glyph and LED, name, state), from 200 px glyph and LED sit beside
+   the name over the state, from 300 px it is one line (glyph, name, state, LED). (Spec target was one line from 200 px: a
+   200 px cap cannot hold "Zu · gerade eben" and a two word name on one line without cutting the name.) The key is a container, and a rule cannot query its own container, so the key only holds the tracks (five, for
+   every form) and the children place themselves by line numbers inside container queries on the key. A query measures the
+   content box: the key is 22 px wider (2 px border, 2 x 10 px padding), so 200 px of key are 178 px of content. */
+/* Six rows: glyph and LED span them all (centred). Name and state sit in the two auto rows 4 and 5 between two equal 1fr rows (3 and 6), so the
+   block is centred in a tall key (a wall row); the stacked form puts glyph, name and state in rows 1 to 3 and keeps the spare height below. */
+.key[data-a=key]{display:grid;grid-template-columns:auto minmax(0,max-content) minmax(0,1fr) minmax(min-content,max-content) auto;
+  grid-template-rows:auto auto 1fr auto auto 1fr;align-items:center;column-gap:0;row-gap:0;position:relative;
+  box-sizing:border-box;inline-size:100%;min-inline-size:min(48px,100%);min-block-size:max(48px,var(--key-h,56px));container-type:inline-size;
+  padding:6px 10px;margin:0;font:inherit;color:var(--ink);text-align:start;cursor:pointer;
+  background:var(--cap);border:1px solid var(--line);border-radius:8px;
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.screen[data-w=xs] .key[data-a=key]{border-radius:6px}
+.key[data-a=key] .kg{grid-area:1/1/-1/2;display:flex;align-items:center;justify-content:center;inline-size:24px;block-size:24px;color:var(--ink)}
+.key[data-a=key] .kg svg{inline-size:100%;block-size:100%;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* an entity icon (ha-icon) is drawn at 22 px in the glyph ink, so it weighs like the outline set */
+.key[data-a=key] .kg ha-icon{inline-size:22px;block-size:22px;--mdc-icon-size:22px;color:var(--ink)}   /* one ink for every glyph, idle or on: the icon says nothing about state */
+/* a word never breaks inside unless it alone is wider than the line (fitWords then sets one soft hyphen), the key grows with a long name up to three lines, the full name is the title */
+.key[data-a=key] .kn{grid-area:4/2/5/5;align-self:end;margin-inline-start:10px;min-inline-size:0;justify-self:stretch;overflow-wrap:normal;word-break:normal;hyphens:manual;
+  text-wrap:balance;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;   /* three lines, then an ellipsis (the key title holds the full name) */
+  font-weight:600;font-variation-settings:"wdth" var(--wd,92);line-height:1.2;
+  word-spacing:calc(.208em - .2em * var(--wd,92) / 100)}   /* Archivo's space glyph shrinks with the width axis and the weight (.184em at wdth 92, 600): add back what is missing to its regular .208em, at every fit step */
+.key[data-a=key] .kn[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.key[data-a=key] .ks{grid-area:5/2/6/5;align-self:start;margin-inline-start:10px;min-inline-size:0;justify-self:stretch;   /* the reflow rule below sets justify-items:start, which would size them to their longest word */
+  overflow-wrap:normal;word-break:normal;overflow:hidden;font-size:.92em;
+  font-weight:400;font-variation-settings:"wdth" var(--wd,92);font-variant-numeric:tabular-nums;color:var(--gr);line-height:1.2}
+.key[data-a=key] .ks .sv{white-space:nowrap}   /* the words after a dot ("seit 1 Std.") never break inside; the line breaks after the dot, never before it */
+.key[data-a=key][data-nosg] .ks .sg{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}   /* fitWords: a one-line state wider than its box shows only its first segment; the rest stays readable for screen readers */
+/* LED: a 16 px box, the same on every screen. Lit: a ring in ink with an 8 px dot in signal (the ring needs 3:1 against the cap, --tick has 2.8:1).
+   Unlit: the same box with an 8 px dot in graphite and no ring, so it never reads as an empty radio button */
+.key[data-a=key] .led{grid-area:1/5/-1/6;margin-inline-start:10px;inline-size:16px;block-size:16px;box-sizing:border-box;border:0;padding:4px;background:var(--gr) content-box}
+.key[data-a=key] .led.on{padding:0;border:2px solid var(--ink);box-shadow:none;background:radial-gradient(circle,var(--signal) 0 4px,transparent 4.5px)}
+/* a fixed host (rows in the grid options) cannot grow: the state stays on one line and ends in an ellipsis */
+:host([data-fixed]) .key[data-a=key].f-compact .ks{white-space:nowrap;text-overflow:ellipsis}
+/* a key card fills its sections cell (HA sizes the cell from the rows the card reports); in masonry 100 % of auto is auto */
+/* the base screen is a 72 px head row grid that clips: a key card without set rows is a plain block as high as its key */
+.screen:has(> .rg[data-r=key]){display:block;height:auto;min-height:0}
+:host(grafit-key[data-fill]){height:100%}
+:host([data-fill]) .screen,:host([data-fill]) .rg[data-r=key]{display:block;height:100%}
+:host([data-fill]) .key[data-a=key]{min-block-size:100%}
+/* the vertical tile of Home Assistant in a cell the key fills, at every width: glyph at the start and LED at the end of the top row, name and
+   state at the bottom, the spare height between them. The line form (rows 1) keeps its one line. */
+:host([data-fill]:not([data-line])) .key[data-a=key]{grid-template-rows:auto 1fr 0 auto auto 0;align-content:stretch}
+:host([data-fill]:not([data-line])) .key[data-a=key] .kg{grid-area:1/1;align-self:start;margin:0 0 0 -2px}
+:host([data-fill]:not([data-line])) .key[data-a=key] .led{grid-area:1/5;align-self:start;justify-self:end;margin:0}
+:host([data-fill]:not([data-line])) .key[data-a=key] .kn{grid-area:4/1/5/-1;align-self:end;margin:0}
+:host([data-fill]:not([data-line])) .key[data-a=key] .ks{grid-area:5/1/6/-1;align-self:start;justify-self:stretch;text-align:start;margin:1px 0 0}
+/* a stacked key (fitWords sets data-st under 160 px) anchors its name and state at the top: the first line of every name in a row starts at the
+   same height, one line or two. A container query cannot reach the key's own template, so the width test is the script's. */
+.key[data-a=key][data-st]{grid-template-rows:auto auto 0 auto auto 1fr}
+/* on: one 2 px edge in the accent colour */
+.key[data-a=key].on{border-color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}   /* the 1 px border and the 1 px ring are one 2 px accent edge: no grey hairline outside it */
+.key[data-a=key].on .ks{color:var(--ink)}
+/* the middle form, glyph and LED beside the name over the state, from 200 px; from 300 px (278 px of content) the words fit one line */
+@container (min-width:277.98px){
+  .key[data-a=key] .kn{grid-area:1/2/-1/3;align-self:center}
+  /* the state has a column of its own, aligned to the end just before the LED: the same x in every row of a card */
+  .key[data-a=key] .ks{grid-area:1/4/-1/5;align-self:center;justify-self:end;text-align:end}
+  /* a key in a room card keeps the name over the state at every width, so a lone key reads like the keys beside it (one anatomy per card) */
+  .rm-grid .key[data-a=key] .kn{grid-area:4/2/5/5;align-self:end}
+  .rm-grid .key[data-a=key] .ks{grid-area:5/2/6/5;align-self:start;justify-self:stretch;text-align:start}
+  /* a name that wraps beside its state (fitWords sets data-wr) puts the state under it, as a narrow key and a room key do: one anatomy, the status never floats mid-row */
+  .key[data-a=key][data-wr]:not([data-row]) .kn{grid-area:4/2/5/5;align-self:end}
+  .key[data-a=key][data-wr]:not([data-row]) .ks{grid-area:5/2/6/5;align-self:start;justify-self:stretch;text-align:start;margin-inline-start:10px}
+}
+/* from 420 px (398 px of content) the state follows the name with a 16 px gap, type steps up, the line is 64 px (a filled cell keeps the 56 px of its rows) */
+@container (min-width:398px){
+  .key[data-a=key] .kn{font-size:clamp(1em,.9em + .4cqi,1.15em)}
+  .key[data-a=key] .ks{margin-inline-start:16px;font-size:clamp(.92em,.83em + .37cqi,1.06em)}
+  :host(:not([data-fill])) .key[data-a=key] .kg{margin-block:12px}   /* 24 px glyph plus 24 px: the line is 64 px with its padding and border */
+}
+/* the side form of a narrow key (about 165 px, two columns on a phone, 143 px of content): tighter gaps and a 14 px name, so "Smart Lock Pro"
+   (92 px in Archivo) is one line beside the glyph and the LED, and two lines hold a word of ordinary length; fitWords splits a longer one */
+@container (min-width:137.98px) and (max-width:177.98px){
+  .key[data-a=key] .kn{margin-inline-start:6px;font-size:14px}
+  .key[data-a=key] .ks{margin-inline-start:6px;font-size:13px}   /* the name is 14 px here: the state (.92em of 16 px, 14.7 px) must stay the smaller of the two */
+  .key[data-a=key] .led{margin-inline-start:4px}
+}
+/* the keys of a room card, row form (glyph left, name over state, LED right): the type is the list row's (--body, like .glance .gn) at every card width, the glyph
+   scales with it (24 px at 16 px), and glyph, text block and LED are centred in the tile, so a tile stretched to a taller neighbour is not top-heavy (as HA's tile card).
+   The stacked form (data-st) keeps its top anchored content below. A tighter gap beside the glyph and the LED gives the name the room to keep a long word whole.
+   The type never follows the tile width (a lone key spanning the card reads like the others), from a 68 px key up. */
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]){font-size:max(16px,var(--body,16px))}   /* never under the 16 px a key had; the type follows the list row of its card (--body), the room and the glance of one width class share it */
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]){min-block-size:48px}   /* one tile, one minimum: the row template holds the text, not the card's --key-h */
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]){grid-template-rows:auto auto minmax(12px,1fr) auto auto minmax(12px,1fr)}   /* 12 px at least above and below the text, the spare height splits evenly */
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]) .kg{margin-block:0}   /* the 12 px glyph margin of a wide key would stretch the tile: the 12 px rows above and below the text hold it */
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]) .led{margin-inline-start:7px}   /* the last letter of a name that fills the line keeps 8 px or more from the LED ring (4 px left 6) */
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]) .kn{margin-inline-start:6px}
+:is(.room .rm-grid,.glance .gk) .key[data-a=key]:not([data-st]) .ks{margin-inline-start:6px}
+/* the glyph of a row form key in a card grid follows the name size (24 px at the 16 px body, 1.5 em) */
+:is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .kg{inline-size:1.5em;block-size:1.5em}
+/* glyph and LED span the two text rows only: spanning all six would hand their height to the two 1fr rows and make the tile taller than its text needs */
+:is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .kg{grid-area:4/1/6/2}
+:is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .led{grid-area:4/5/6/6}
+:is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .kg ha-icon{inline-size:1.375em;block-size:1.375em;--mdc-icon-size:1.375em}
+/* a large screen (the wall, a 1920 px HA, type 19 and 22 px): the text takes the width it needs, so a two word name keeps two lines. Tighter side padding, glyph gap and LED column (LED box 12 px, ring and dot scale with it);
+   the name clamps at three lines (keys.css above), the sheet shows the full name */
+.screen:is([data-w=l],[data-w=xl]) :is(.rm-grid,.gk) .key[data-a=key]:not([data-st]){padding-inline:6px}
+.screen:is([data-w=l],[data-w=xl]) :is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .kn,.screen:is([data-w=l],[data-w=xl]) :is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .ks{margin-inline-start:3px}
+.screen:is([data-w=l],[data-w=xl]) :is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .led{margin-inline-start:2px;inline-size:12px;block-size:12px;padding:2px}
+.screen:is([data-w=l],[data-w=xl]) :is(.rm-grid,.gk) .key[data-a=key]:not([data-st]) .led.on{padding:0;background:radial-gradient(circle,var(--signal) 0 3px,transparent 3.5px)}
+@container (min-width:67.98px){
+  :is(.rm-grid,.gk) .key[data-a=key] .kn{font-size:1em}
+  :is(.rm-grid,.gk) .key[data-a=key] .ks{font-size:.92em}
+}
+/* stacked (a key under 160 px): glyph at the start and LED at the end of the top row, then the name, then the state. Every
+   key starts its content at the top (the spare height goes below), so glyph and name sit at the same height in every key of a row. */
+@container (max-width:137.98px){
+  /* glyph in row 1, name in row 4, state in row 5: no item sits in a 1fr row (3 and 6), so an auto height key is exactly its
+     content, and in a taller key the spare splits above and below the name block */
+  .key[data-a=key] .kg{grid-area:1/1;margin-inline-start:-2px}   /* the outline art sits about 2 px inside its box: the name starts where the drawing starts */
+  .key[data-a=key] .led{grid-area:1/5;justify-self:end;margin:0}
+  .key[data-a=key] .kn{grid-area:4/1/5/-1;margin:8px 0 0}
+  .key[data-a=key] .ks{grid-area:5/1/6/-1;margin:1px 0 0;min-block-size:28px;align-self:start}
+  .key[data-a=key] .kn{align-self:start}
+  .key[data-a=key] .kg,.key[data-a=key] .led{align-self:start}
+  /* a filled key distributes: the glyph grows with the cell, name and state sit under it, the block is centred */
+  :host([data-fill]) .key[data-a=key] .kg{inline-size:clamp(24px,28cqi,40px);block-size:clamp(24px,28cqi,40px)}
+  :host([data-fill]) .key[data-a=key] .kg ha-icon{inline-size:clamp(22px,24cqi,34px);block-size:clamp(22px,24cqi,34px);--mdc-icon-size:clamp(22px,24cqi,34px)}
+  :host([data-fill]) .key[data-a=key] .ks{min-block-size:0}
+}
+/* a stacked key under 140 px: the words step down a size so a long two-word name and its state still fit the 120 px of two rows */
+@container (max-width:117.98px){
+  .key[data-a=key] .kn{font-size:15px;line-height:1.15;margin-block-start:6px}
+  .key[data-a=key] .ks{font-size:13px;min-block-size:0}
+  /* a filled cell (two grid rows, 120 px) holds glyph, a long name on up to four lines and the state: a smaller glyph and tighter lines */
+  :host([data-fill]) .key[data-a=key] .kg{inline-size:20px;block-size:20px}
+  :host([data-fill]) .key[data-a=key] .kn{font-size:14px;line-height:1.05;margin-block-start:2px}
+  :host([data-fill]) .key[data-a=key] .ks{font-size:12px;line-height:1.1;margin-block-start:0}
+}
+/* micro (a key up to 90 px): glyph 20 px at the top start, LED 4 px from the top end, the name in 12 px on up to four lines, then the state */
+@container (max-width:67.98px){
+  .key[data-a=key] .kg,:host([data-fill]) .key[data-a=key] .kg{inline-size:20px;block-size:20px}
+  .key[data-a=key] .kg ha-icon,:host([data-fill]) .key[data-a=key] .kg ha-icon{inline-size:20px;block-size:20px;--mdc-icon-size:20px}
+  .key[data-a=key] .led{position:absolute;inset-block-start:4px;inset-inline-end:4px}
+  .key[data-a=key] .kn,:host([data-fill]) .key[data-a=key] .kn{font-size:12px;-webkit-line-clamp:4;line-clamp:4}   /* a compound split at its joint (Musik-assistent Warte-schlange) takes four lines of the 60 px column: the name shows whole */
+  .key[data-a=key] .ks,:host([data-fill]) .key[data-a=key] .ks{font-size:12px;min-block-size:0}
+  /* a state segment wider than a micro cap may wrap between its words. The dot between segments would stay glued to the word before it (a no-break space) and be cut at the edge, so at this width each segment is a line of its own and the dot is not drawn. shortcut: the dot is hidden with font-size:0, upgrade when a micro key needs two segments on one line */
+  .key[data-a=key] .ks .sv{white-space:normal;display:block;font-size:12px}
+  .key[data-a=key] .ks .sg{font-size:0}
+}
+@container (max-width:40px){   /* the query measures the nearest container, the key itself. shortcut: a sliver of a cap has no room for a whole word, so name and state are not drawn (the button keeps both in its title), upgrade when a layout never makes a key this narrow */
+  .key[data-a=key] .kn,.key[data-a=key] .ks{display:none}
+}
+/* the Jetzt page sets overflow-wrap:anywhere on its keys (pages.css, same selector, loaded before this sheet): a key name never breaks inside */
+.home .homekeys .key[data-a=key] .kn{overflow-wrap:normal}
+/* reflow (WCAG 1.4.10): the key card, the room's key grid and the glance key grid are containers (gkey) that drop the frame padding */
+.screen:has(> .rg > :is(.key[data-a=key],.keyin)){padding:0;container:gkey/inline-size}
+/* unavailable: name and state in graphite (--tick is 2.8:1, text needs 4.5:1), a dashed edge says "off", the key keeps its place */
+.key[data-a=key].off-line .kn,.key[data-a=key].off-line .ks,.key[data-a=key].off-line .kg{color:var(--gr)}
+.key[data-a=key].off-line{border-style:dashed}   /* a dashed edge as thick as the others (the 3 px cap edge read as a slab) */
+/* in the dark palettes graphite is under 4.5:1 on the cap (3.9:1), the ink colour holds 6:1; the dashed edge says "off" */
+.nacht .key[data-a=key].off-line :is(.kn,.ks,.kg){color:var(--ink)}
+.key[data-a=key].armed{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.key[data-a=key].armed .ks{color:var(--ink);font-weight:650}
+.key[data-a=key].err .ks{color:var(--alarm)}
+/* pressed: 2 px down, 80 ms (later rules of motion.css only set longer transitions on the same selector class) */
+.key[data-a=key]:active{transform:translateY(2px);transition-duration:80ms}
+.key[data-a=key]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* inline form: the key above its control */
+.keyin{display:flex;flex-direction:column;gap:8px;min-inline-size:0}
+.keyin .kin{min-inline-size:0}
+@media (forced-colors:active){
+  .key[data-a=key]{border:2px solid ButtonText;background:ButtonFace;color:ButtonText;box-shadow:none}
+  .key[data-a=key] .kn,.key[data-a=key] .ks,.key[data-a=key] .kg{color:ButtonText}
+  .key[data-a=key].on{border-color:Highlight}
+  .key[data-a=key].off-line{border-style:dashed;border-color:GrayText}
+  .key[data-a=key].off-line .kn,.key[data-a=key].off-line .ks,.key[data-a=key].off-line .kg{color:GrayText}
+  .key[data-a=key].armed{border-style:double;border-width:4px;border-color:Highlight;box-shadow:none}
+  .key[data-a=key] .led{border:0;padding:4px;background:GrayText content-box;box-shadow:none}
+  .key[data-a=key] .led.on{padding:0;border:2px solid Highlight;background:Highlight}
+  .key[data-a=key]:focus-visible{outline:2px solid CanvasText}
+}

@@ -1,0 +1,25 @@
+/* ---------- e-ink (spec 6.7): black on white, no motion, heavy rules, large text ---------- */
+.screen[data-screen=eink] *,.screen[data-screen=eink] *::before,.screen[data-screen=eink] *::after{
+  animation:none !important;transition:none !important;box-shadow:none !important;text-shadow:none !important;scroll-behavior:auto !important}
+.screen[data-screen=eink]{font-weight:500;font-size:max(16px,1em);-webkit-font-smoothing:auto;color:#000;background:#fff}
+.screen[data-screen=eink] :where(span,p,div,li,button,small,label){font-weight:500}
+/* 16 px floor on the small text classes (a font-size in em refers to the parent, so this never shrinks); important beats the
+   view rules that set a caption to 13 px under three classes */
+.screen[data-screen=eink] :is(small,.lbl,.legend,.val,.status,.dim,.cap,.cap b,.tx > span,.nav a){font-size:max(16px,1em) !important}
+/* the agenda heading clips at 15 px (pages.css); its caption is 16 px here, so the box grows with it instead of cutting the glyphs */
+.screen[data-screen=eink] .home .agenda .head{max-height:none}
+.screen[data-screen=eink] :where(.key,.sw,.scene,.row,.energy,.status,.top,.nav){border-width:2px;border-color:#000}
+.screen[data-screen=eink] :where(hr,.rule,.hrs){border-color:#000;border-width:2px}
+.screen[data-screen=eink] .led{border:2px solid #000;background:#fff}
+.screen[data-screen=eink] .led.on,.screen[data-screen=eink] .led.alert{background:#000}
+.screen[data-screen=eink] svg{stroke-width:2.5px}
+.screen[data-screen=eink] img,.screen[data-screen=eink] video{filter:grayscale(1) contrast(1.2)}
+/* v1 head: the 16 px floors widen tabs and status, so the status goes under the tabs instead of over them */
+.screen[data-screen=eink].v-jetzt .top{flex-wrap:wrap;height:auto}
+.screen[data-screen=eink].v-jetzt .top > .nav,.screen[data-screen=eink].v-jetzt .top > .nav a,.screen[data-screen=eink].v-jetzt .top > .slot{height:auto;min-height:71px}
+.screen[data-screen=eink].v-jetzt .status{flex:0 1 auto;flex-wrap:wrap;gap:4px 12px;top:0}
+/* the 2 px head rule is inside the 72 px head: the 3 px underline ends on it instead of 1 px under it, so nothing of the head scrolls */
+.screen[data-screen=eink] .nav .ul{bottom:0}
+/* a new keyed part fades or rises in as a Web Animation, which `animation:none` does not stop: a still taken while it runs shows
+   its text grey. An important author rule beats an animation, so the part is black from its first frame. */
+.screen[data-screen=eink] [data-in]{opacity:1 !important}

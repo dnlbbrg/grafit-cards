@@ -1,0 +1,47 @@
+/* grafit-room (contracts 13, spec 6.6): a fluid card, no canvas. Overrides the v1 fixed .screen of base.css. */
+/* the host is the container: the card's own width (not the screen's content width) sets padding and form, 16 px from 300 px, 12 px from 141 px, 8 px at 140 px and below */
+:host(grafit-room){container:groom/inline-size}
+.screen.room{width:auto;height:auto;min-height:0;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:visible;
+  border-radius:var(--ha-card-border-radius,12px)}
+@container groom (max-width:299.98px){.screen.room{padding:12px}}
+@container groom (max-width:140px){.screen.room{padding:8px}}
+/* a fixed host (grid_options rows): the card fills its box and clips what the rank fit could not drop */
+:host(grafit-room:not([data-fixed])){align-self:start}   /* only the room element: the wall host div (fixed, inset 0) would collapse to height 0. A flow card is as tall as its content: a taller neighbour in the row leaves no empty strip under the keys */
+:host(grafit-room[data-fixed]){height:100%}
+:host(grafit-key[data-fixed]){height:100%}
+:host([data-fixed]) .screen.room{height:100%;overflow:hidden}
+.screen.room > *{flex:none}   /* a block never shrinks over its neighbour: the fit drops blocks instead */
+.room .rm-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;min-block-size:32px}
+/* arrange mode: the columns container and the base card hand over --arr-pad, so the title row stays clear of the move handle */
+.room .rm-head{padding-right:var(--arr-pad,0)}
+/* the title keeps its words and takes the width first; the reading never breaks (flex:none) and drops under the title, start aligned, when both do not fit on one row */
+.room .rm-title{margin:0;min-inline-size:0;flex:1 1 auto;overflow-wrap:normal;word-break:normal;hyphens:manual;
+  text-wrap:balance;font-size:calc(var(--body,16px) * 1.2);font-weight:650;font-variation-settings:"wdth" 92;line-height:1.2}
+.room .rm-title[data-sm]{zoom:.9}
+.room .rm-title[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+.room .rm-read{flex:none;max-inline-size:100%;white-space:nowrap;color:var(--ink);font-size:.92em;font-weight:600;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 92}
+.room .rm-read > span{white-space:nowrap}
+.room .rm-sent:empty,.room .rm-keys:empty{display:none}
+/* the sentence: two lines at most, no orphan, never larger than a key label; it exists from a 200 px card (70-room.js) */
+.room .rm-sent p{margin:0;overflow-wrap:normal;word-break:normal;text-wrap:pretty;color:var(--gr);font-size:min(1em,var(--body,16px));line-height:1.35;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+/* the keys: --cols is balanced by 70-room.js (7 keys are 4+3), the keys share the card's content width in equal columns, none is capped */
+.room .rm-grid{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:8px;align-content:start;container:gkey/inline-size}
+/* a lone last key keeps its column width and sits at the start of its row, as in HA's own grids; a grid of one key has one column and fills it */
+/* the "+N" row: full width under the grid and as wide as the tiles, a key-style secondary button with a chevron (it opens the room) */
+.room .rm-more{display:flex;align-items:center;justify-content:space-between;gap:8px;inline-size:100%;box-sizing:border-box;min-block-size:48px;
+  margin:8px 0 0;padding:0 12px;text-align:start;font:inherit;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;
+  background:var(--cap);border:1px solid var(--line);border-radius:8px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.room .rm-more::after{content:"";flex:none;inline-size:7px;block-size:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:2px}
+.room .rm-more:active{opacity:.6}
+.room .rm-more:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (forced-colors:active){.room .rm-more{color:ButtonText;border:1px solid ButtonText}}
+/* the micro form (84 to 140 px): the title in the body size, the reading under it without the humidity, one key, the "+N" row */
+/* the "+N weitere" row of a 68 px content box: no chevron and less padding, so its longer word ("weitere") stays inside the button at 200 % zoom */
+.screen.room.rm-compact .rm-more{padding:0 6px;justify-content:center}
+.screen.room.rm-compact .rm-more::after{display:none}
+.screen.room.rm-compact .rm-title{font-size:1em}
+/* shortcut: 68 px of content is narrower than the longer part of a split compound ("Hauswirt-schaftsraum", fitWords splits once and marks data-hy), so a title that needs the split also scales with the card (never above 1em); no word breaks letter by letter. Upgrade to a measured size when a micro card shows a word of 14 letters or more */
+.screen.room.rm-compact .rm-title[data-hy]{font-size:min(1em,max(12px,14cqi))}
+.screen.room.rm-compact .rm-sep,.screen.room.rm-compact .rm-hum{display:none}

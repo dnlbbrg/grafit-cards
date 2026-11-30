@@ -1,0 +1,114 @@
+{
+ "controllable": false,
+ "counts": {
+  "byKind": {},
+  "calendars": 0,
+  "floors": 0,
+  "hidden": 0,
+  "never": 0,
+  "rooms": 1,
+  "unassignedDevices": 0,
+  "weather": 0
+ },
+ "degraded": [],
+ "entities": {},
+ "floors": [
+  {
+   "floor_id": null,
+   "level": null,
+   "name": "",
+   "rooms": [
+    "home"
+   ]
+  }
+ ],
+ "hidden": [],
+ "home": {
+  "arranged": false,
+  "calendars": [],
+  "energy": null,
+  "holiday": null,
+  "indoor": null,
+  "keys": [],
+  "media": {
+   "main": null,
+   "players": []
+  },
+  "night": {
+   "checks": [],
+   "scene": null
+  },
+  "outdoor": [],
+  "persons": [],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 1020,
+    "morning": 300,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": null
+ },
+ "key": "e0.d0.a0.f0.s0.66014e01",
+ "provisional": [],
+ "roomOrder": [
+  "home"
+ ],
+ "rooms": {
+  "home": {
+   "air": [],
+   "area_id": "home",
+   "arranged": false,
+   "attention": [],
+   "automations": [],
+   "contacts": [],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [],
+   "merged": [],
+   "name": "",
+   "presence": [],
+   "primary": [],
+   "reading": true,
+   "secondary": [],
+   "temp": null
+  }
+ },
+ "synthetic": true,
+ "system": {
+  "lowBattery": [],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {},
+  "updates": []
+ },
+ "tier": "tiny",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

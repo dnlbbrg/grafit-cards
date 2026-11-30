@@ -1,0 +1,634 @@
+/* Page styles, scoped per view (.v-jetzt, .v-musik, .v-nacht, Wetter in wetter.css). One shadow root holds every page,
+   so a few names differ from the mockups: nacht ruler .hn -> .hnum, .ev -> .rev, nacht column .haus -> .hs. */
+
+.slot{flex:1 1 0;margin-left:24px}
+
+.status{flex:none}
+.status .time{white-space:nowrap}
+.top > .nav,.top > .nav a,.top > .slot{height:71px} /* the head row is 72 px with its 1 px rule: the tabs sit inside it, nothing of the head scrolls */
+
+.led.alert{width:10px;height:10px;border:0;background:var(--signal);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--signal)}
+.nav a{cursor:pointer}
+.digits i{color:var(--gr)} /* the colon is text (3:1 as large text, the digits are 44 px and up), not the tick tone of base.css */
+.home .digits i,.v-jetzt .digits i{animation-name:colon-soft} /* the breath stays above 3:1 (motion.css fades to .3) */
+@keyframes colon-soft{50%{opacity:.7}}
+/* non-text 3:1: the scene chevron, the light key ring and the sky of the weather tab use the text tone, not the tick tone */
+.scene > .chev{fill:var(--gr)}
+.sw .led:not(.on){border-color:var(--gr)}
+.nav .wi.nv .cb{fill:none} /* the cloud body is an outline: a fill in the page colour measures 1:1 against it */
+.nav a + a{margin-left:8px} /* tabs keep 8 px between their touch boxes */
+.status .sep{width:1px;height:30px;background:var(--line);align-self:center;margin:0 22px 0 0}
+.status .time{font-size:26px;font-weight:400;letter-spacing:-.01em}
+
+/* tap feedback: the key sinks onto its edge */
+.key,.scene,.it,.r.on,.nav a,.act,.nr,.dc[data-a]{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.key:active{border-bottom-width:1px;transform:translateY(2px)}
+.scene:active,.it:active,.r.on:active,.act:active{opacity:.6}
+/* content that opens a popup (an appointment, an hour, a day, a note): it dims, gives a
+   little under the finger and settles back */
+.agenda [data-a],.dc[data-a],.nr[data-a]{cursor:pointer;-webkit-tap-highlight-color:transparent;
+  user-select:none;-webkit-user-select:none;transition:opacity .35s ease,transform .35s ease}
+.agenda [data-a]:active,.dc[data-a]:active,.nr[data-a]:active{
+  opacity:.6;transform:scale(.985);transition-duration:0s}
+/* a quiet chevron after the label of a block whose content opens something; rows that act carry their own.
+   It nudges once when the block arrives (the morph keeps nodes, so a re-render does not replay it). */
+.agenda:has([data-a]) > .head > .cap:first-child::after,.energy > [data-a] > .cap:first-child::after,
+.energy > [data-a] > .mh > .cap:first-child::after,.v-wetter .b-week:has(.dc[data-a]) .hd > .cap:first-child::after{
+  content:"";display:inline-block;flex:none;width:14px;height:14px;margin:-3px 0 0 3px;vertical-align:middle;background:var(--tick);
+  -webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;animation:chev-nudge .9s ease-in-out .7s}
+.energy > [data-a] > .cap.now::after{margin-left:-7px} /* a flex caption already has its gap */
+.energy > [data-a]:nth-child(2) .cap:first-child::after{animation-delay:.8s}
+.energy > [data-a]:nth-child(3) .cap:first-child::after{animation-delay:.9s}
+@keyframes chev-nudge{0%,100%{transform:none}35%{transform:translateX(4px)}65%{transform:translateX(-1px)}}
+.busy{opacity:.55}
+
+/* acting elements are buttons and links: a link looks like the text around it, a button like the row it replaces,
+   and every one shows a 2 px outline on keyboard focus */
+.nav a:focus-visible,.np .next > a:focus-visible,.home a:focus-visible,.agenda .row:focus-visible,.agenda .first:focus-visible,.home .homemore:focus-visible,.sheet .sh-row a:focus-visible{
+  outline:2px solid var(--ink);outline-offset:2px}
+.home a{color:inherit;text-decoration:none}
+.home .attn.band:focus-visible{outline-color:var(--bg)}
+.agenda button.row,.agenda button.first{font:inherit;color:inherit;text-align:left;background:none;cursor:pointer}
+.agenda button.row{width:100%;border:0;border-top:1px solid var(--line-s);border-radius:0;padding:8px 0 9px}
+.rows > .row + .row{margin-top:8px} /* the touch boxes of two rows keep 8 px between them (the padding gave the room) */
+.row small > .src{flex:none} /* audit 0: the calendar chip of an event row keeps its natural width, the meta text after it ellipsizes (base.css lets the chip shrink first) */
+/* the v1 scenes and switch keys are buttons: they take the font, colour and alignment of the box they replace */
+button.scene,button.key.sw{font:inherit;color:inherit;text-align:left;cursor:pointer}
+button.scene{width:100%;background:none;border:0;border-radius:0}
+button.scene + button.scene{border-top:1px solid var(--line-s);margin-top:8px}
+button.key.sw.narrow{text-align:center}
+.scene:focus-visible,.key.sw:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* the v1 band on a wall: the clock follows the size step of the screen and its column follows the clock (470 px at 200), the
+   agenda keeps its width and the scenes keep at least 190 px; a band whose block the measured fit dropped gives its row back */
+.screen[data-host=wall].v-jetzt .digits{font-size:var(--clock,200px)}
+.screen[data-host=wall]:not([data-shape=tall]).v-jetzt.s-agenda .main{grid-template-columns:minmax(0,calc(var(--clock,200px) * 2.35)) minmax(0,1fr)}
+.screen[data-host=wall]:not([data-shape=tall]).v-jetzt.s-scenes:not(.s-agenda) .main{grid-template-columns:minmax(0,calc(var(--clock,200px) * 2.35)) minmax(190px,1fr)}
+.screen[data-host=wall]:not([data-shape=tall]).v-jetzt.s-agenda.s-scenes .main{grid-template-columns:minmax(0,calc(var(--clock,200px) * 2.35)) minmax(0,400px) minmax(190px,1fr)}
+.screen:has(> [data-r=controls]:empty){--hc:0px}
+.screen:has(> [data-r=energy]:empty){--he:0px}
+.scenes > .scene{flex-basis:115px;height:115px} /* three scenes and two 8 px gaps take the room of the three 123 px rows */
+.np .next > [data-a]{display:inline-flex;align-items:center;min-height:48px} /* the volume link is a touch target */
+.np .next > a[data-a]{color:inherit;text-decoration:none}
+.agenda button.first{display:block;width:100%;border:0;padding:0;border-radius:0}
+@media (forced-colors:active){.nav a:focus-visible,.np .next > a:focus-visible,.home a:focus-visible,.agenda .row:focus-visible,.agenda .first:focus-visible,.home .homemore:focus-visible{outline-color:CanvasText}}
+
+/* ---------- Jetzt (morgen, tag, abend) ---------- */
+.v-jetzt .more{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--gr);margin-top:12px;white-space:nowrap;overflow:hidden}
+
+.v-jetzt .scene{min-height:0;cursor:pointer}
+.v-jetzt .scene.tip{cursor:default}
+.v-jetzt .scene.tip:active{opacity:1}
+.v-jetzt .first h2{line-height:1.06}
+.v-jetzt .first .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;
+  hyphens:manual}
+.v-jetzt .first .tt[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 5 5} /* the next entry is the key line: two lines before an ellipsis */
+.v-jetzt .first p{white-space:nowrap;overflow:hidden}
+/* a phone wide agenda on a wall (the container is the agenda, as in the 299 px rule below): the time stands over the title so the title gets the whole width for its two lines,
+   and the meta wraps under the calendar mark instead of ending in an ellipsis, as on a card host; the state keeps its own line */
+@container (max-width:439px){
+  .screen:is([data-host=wall],[data-host=panel]) .home:not([data-flat]) .agenda .first h2{flex-direction:column;align-items:stretch}
+  .screen:is([data-host=wall],[data-host=panel]) .home:not([data-flat]) .first .tt{flex:0 0 auto}
+  .screen:is([data-host=wall],[data-host=panel]) .home:not([data-flat]) .first h2 > span:not(.tt){margin:0 0 .2em}
+  .screen:is([data-host=wall],[data-host=panel]) .home:not([data-flat]) .agenda .first p :is(.tx,.sg){white-space:normal;overflow:visible;text-overflow:clip}
+}
+/* the agenda fills its band and no more: a two-line first title leaves room for two rows, not three. The rows wrap
+   into a second column that is clipped, so a row that does not fit goes whole instead of running under the divider */
+.v-jetzt .main{grid-template-rows:minmax(0,1fr)}
+.v-jetzt .agenda{min-height:0}
+.v-jetzt .agenda > .rows{flex:1 1 0;min-height:0;display:flex;flex-flow:column wrap;align-content:flex-start;overflow:hidden}
+.v-jetzt .agenda > .rows > .row{width:100%}
+.v-jetzt .free{font-size:27px;font-weight:500;color:var(--gr);line-height:1.3}
+.v-jetzt .wx p strong:empty{display:none}
+/* now playing in the lower left band */
+
+.v-jetzt .split i{margin-right:4px}
+.v-jetzt .split i.off,.v-jetzt .split i.n{margin-right:0}
+.v-jetzt .split .n{background:var(--line-s)}
+.v-jetzt .sw:not(.narrow) .name small{min-height:18px}
+.v-jetzt .lbl .cap > .led.on:first-child{margin-left:4px}
+
+.v-jetzt .wx p{max-width:300px}
+
+/* real artwork inside the flat well */
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+/* a station: its logo whole on white (logos are drawn for a white ground), a little dimmer at night */
+.art.logo{background:#FFFFFF}
+.art.logo img{object-fit:contain;padding:12%}
+.nacht .art.logo{filter:brightness(.6)}
+/* a station without a logo: its name as a word mark */
+.art.wm{padding:12px;text-align:center}
+.art.wm b{font-size:calc(22px * var(--fit, 1));font-weight:680;letter-spacing:-.01em;line-height:1.1;overflow-wrap:break-word;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* on air: a small mark in the corner of the picture */
+.art .live{position:absolute;left:7px;top:7px;display:flex;align-items:center;gap:6px;height:20px;padding:0 7px 0 6px;
+  border-radius:4px;background:var(--cap);box-shadow:0 0 0 1px var(--line-s);font-size:10px;font-weight:680;letter-spacing:.14em;
+  text-transform:uppercase;font-variation-settings:"wdth" 110;color:var(--ink);line-height:1}
+.art .live i{position:relative;width:7px;height:7px;border-radius:50%;background:var(--signal)}
+
+   /* room for the live mark above a square logo */
+
+/* ---------- the v1 Jetzt in a phone column (the legacy card, spec 13) ----------
+   One column, the status line under the tabs, the clock at the size step: nothing is wider than the card. The doubled
+   .v-jetzt outranks base.css's band rules by flags and ratio. */
+.screen.v-jetzt.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]){padding:0 16px;grid-template-rows:auto auto auto auto}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .top{flex-wrap:wrap;height:auto;padding-bottom:10px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .slot{flex:1 1 100%;height:auto;margin-left:0;justify-content:flex-start}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .nav,.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .nav a{height:56px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .nav{margin-left:-14px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .nav a{min-width:0;padding:0 14px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .status{flex:0 1 auto;flex-wrap:wrap;gap:4px 12px;top:0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .status b{margin-right:10px}
+.screen.v-jetzt.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .main{grid-template-columns:minmax(0,1fr);grid-template-areas:"clock" "agenda" "scenes";gap:20px 0;padding:18px 0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .main .agenda{padding-left:0;border-left:0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .main{grid-template-rows:none}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .agenda > .rows{flex:none;display:block;overflow:visible}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .switches{flex-wrap:wrap;height:auto}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .switches .sw:not(.narrow){flex:1 1 96px;min-height:136px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .digits{font-size:var(--clock,56px);margin:0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .date{margin-top:12px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .date > span:first-child{font-size:20px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .wx{margin-top:16px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .wx .t{line-height:1.1}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .controls{grid-template-columns:minmax(0,1fr);grid-template-areas:"music" "lights";gap:20px 0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .energy{grid-template-columns:minmax(0,1fr);gap:16px 0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .np{grid-template-columns:minmax(0,1fr);height:auto;gap:14px 0}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .np .art{width:112px;height:112px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .np .bot{flex-wrap:wrap;margin-top:12px}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .np .next{margin-left:0;flex:1 1 100%}
+.screen.v-jetzt:is([data-w=xs],[data-w=s],[data-shape=tall]) .energy .mh{flex-wrap:wrap;white-space:normal}
+
+/* a column too narrow for three tabs (a phone at 200 % zoom): tighter tabs, and the row wraps instead of running past the card */
+.screen.v-jetzt[data-w=xs] .nav{flex-wrap:wrap;height:auto;min-height:56px;max-width:calc(100% + 14px)}
+.screen.v-jetzt[data-w=xs] .nav{row-gap:8px}
+.screen.v-jetzt[data-w=xs] .nav a{padding:0 10px;min-width:48px;justify-content:center}
+.screen.v-jetzt[data-w=xs] .lbl{flex-wrap:wrap;gap:4px 12px;height:auto}
+.screen.v-jetzt[data-w=xs] .lbl .cap:last-child{margin-left:0}
+.screen.v-jetzt[data-w=xs] .lbl .cap{white-space:normal}
+.screen.v-jetzt[data-w=xs] .scene{grid-template-columns:30px minmax(0,1fr) 20px;gap:0 10px}
+.screen.v-jetzt[data-w=xs] .scene :is(h3,p){overflow-wrap:normal;flex-wrap:wrap}
+/* the heading wraps at its space when the column is too narrow for one line (200 % zoom), it never runs out of the card */
+.screen[data-w=xs] .energy .cap.now{white-space:normal}
+/* the energy card's three columns (248 + 300 px and the gaps) need about 680 px: in a column under 600 px they stack, as the legacy Home's footer does */
+.screen.v-energy:is([data-w=xs],[data-w=s]) .energy{grid-template-columns:minmax(0,1fr);gap:16px 0}
+.screen[data-w=xs] :is(.legend,.legend.few){grid-auto-flow:row;grid-auto-columns:minmax(0,1fr);gap:8px 0} /* one source per line in a column this narrow */
+.screen[data-w=xs] .legend > span{grid-template-columns:auto minmax(0,1fr) auto} .screen[data-w=xs] .legend b{grid-column:auto;text-align:right} /* swatch, name, value on one line, so no name sits nearer the value above it */
+.screen.v-jetzt[data-w=xs] .nav a.ic{min-width:48px;justify-content:center}
+
+/* ---------- Home from the plan (fluid, spec 4.1 and 6.3) ----------
+   Regions are placed by grid-template-areas with fr tracks, never by px positions. Sizes come from the custom properties
+   of applyLayout (--clock, --body, --key-h, --per-row), so this block repeats no number of SIZE. */
+/* the Home owns the whole screen box: base.css's v1 band rows would squeeze it into the 72 px header row */
+.screen.v-home{display:block;grid-template-rows:none}
+.home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "masthead" "attn" "lead" "keys" "on" "also" "foot";
+  align-content:start;column-gap:calc(var(--body,16px) * 1.8);row-gap:0;min-width:0}
+/* the gap above a block is its own margin: an empty region keeps its grid track but costs no gap */
+.home > .rg:not(:empty):not([data-r=head]){margin-top:calc(var(--body,16px) * .9)}
+.home > .rg{display:block;min-width:0} /* a region is a real box here (the shadow style makes .rg display:contents): grid-area needs one. No min-height:0: an auto track never shrinks below its content */
+.home > .rg:empty{display:none}
+.home > [data-r=head]{grid-area:head} .home > [data-r=masthead]{grid-area:masthead} .home > [data-r=attn]{grid-area:attn}
+.home > [data-r=lead]{grid-area:lead} .home > [data-r=keys]{grid-area:keys}
+.home > [data-r=on]{grid-area:on} .home > [data-r=also]{grid-area:also} .home > [data-r=foot]{grid-area:foot}
+:is(.home,.v-nacht) > [data-r=head] .top{height:auto;min-height:calc(var(--body,16px) * 3.4);flex-wrap:wrap} /* a status line that does not fit goes under the tabs, never over them */
+:is(.home,.v-nacht) .nav,:is(.home,.v-nacht) .nav a{height:calc(var(--body,16px) * 3.4)}
+:is(.home,.v-nacht) .nav{margin-left:calc(var(--body,16px) * -.9)} /* the first tab word starts on the content edge, never left of it */
+:is(.home,.v-nacht) .nav a{min-width:0;padding:0 calc(var(--body,16px) * .9);font-size:calc(var(--body,16px) * .8)}
+:is(.home,.v-nacht) .slot{flex:0 1 auto;height:auto;min-height:calc(var(--body,16px) * 2.4);margin-left:auto;padding-left:calc(var(--body,16px) * 1.4)} /* basis auto: a status line wider than the room left wraps under the tabs instead of over them */
+:is(.home,.v-nacht) .status{flex:0 1 auto;flex-wrap:wrap;gap:4px 12px}
+:is(.home,.v-nacht) .status b{font-size:calc(var(--body,16px) * 1.15)}
+
+/* masthead: the clock digits take the size step of the screen, the sentence follows the body size */
+.home .digits{font-size:var(--clock,80px);margin:0}
+.home .date{margin-top:calc(var(--body,16px) * 1);flex-wrap:wrap;column-gap:calc(var(--body,16px) * .6);row-gap:calc(var(--body,16px) * .3)} /* the week caption goes under the date in a very narrow column, a line apart from it */
+.home .date > span:first-child{font-size:calc(var(--body,16px) * 1.4)}
+.home .wx{margin-top:calc(var(--body,16px) * 1.2);gap:0 calc(var(--body,16px) * 1);align-items:baseline} /* the big temperature and the forecast sentence share the first baseline */
+.home .wx .t{font-size:calc(var(--body,16px) * 2.4);line-height:1.1} /* the glyphs need 1.1 em: a shorter line box scrolls its section */
+.home .wx p{font-size:calc(var(--body,16px) * 1.1);max-width:none}
+.home .mast{font-size:calc(var(--body,16px) * 1.05);color:var(--gr);margin-top:calc(var(--body,16px) * .6);line-height:1.3}
+
+/* attention: one sentence, a signal rule at its left; the full-width band only for an alarm (spec 4.3) */
+.home .attn{font-size:calc(var(--body,16px) * 1.1);font-weight:600;line-height:1.3;padding:calc(var(--body,16px) * .2) 0 calc(var(--body,16px) * .2) calc(var(--body,16px) * .8);
+  border-left:3px solid var(--signal);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal}
+.home .attn[data-a]{cursor:pointer;box-sizing:border-box;min-height:48px;padding-top:calc(var(--body,16px) * .2 + 4px);padding-bottom:calc(var(--body,16px) * .2 + 4px)}
+.screen[data-host] .home a.attn[data-a]{display:flex;align-items:center} /* a link notice is a 48 px touch box: its text sits in the middle, equal space above and below */
+.home .attn.band{border-left:0;padding:calc(var(--body,16px) * .7) calc(var(--body,16px) * .9);background:var(--signal);color:var(--bg)}
+
+/* lead: the agenda of the plan, no column rule while it stands alone */
+.home .agenda{padding-left:0;border-left:0}
+.home .agenda .head{margin-bottom:calc(var(--body,16px) * .9)}
+/* the heading stays whole: the count shares its line only when both fit, otherwise it wraps under the heading and the one-line box hides it (the list says it) */
+.home .agenda .head{flex:none;flex-wrap:wrap;font-size:15px;max-height:15px;overflow:hidden} /* a card of fixed rows squeezes the agenda: the one-line heading keeps its 15 px, it never shrinks to a sliver that cuts its text */
+.home .agenda .head > .cap:first-child{flex:0 1 auto}
+.home .agenda .head > .cnt{margin-left:auto}
+.home .agenda .head[data-nocnt] > .cnt{display:none} /* set by fitWords when the count would wrap under the heading */
+.home .first h2{font-size:calc(var(--body,16px) * 2);line-height:1.06}
+.home .first .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:normal;text-wrap:balance}
+.home .first p{font-size:var(--body,16px);margin-top:calc(var(--body,16px) * .6);white-space:nowrap;overflow:hidden}
+.home .rows{margin-top:calc(var(--body,16px) * 1)}
+.home .row b{font-size:calc(var(--body,16px) * 1.05)}
+.home .row .h{font-size:calc(var(--body,16px) * 1.05)}
+.home .row small{font-size:calc(var(--body,16px) * .85)}
+.home .free{font-size:calc(var(--body,16px) * 1.4)}
+
+/* keys: a row of --per-row keys, a quiet "+N" cell takes the last place */
+.home .homekeys{display:grid;grid-template-columns:repeat(var(--per-row,2),minmax(0,1fr));gap:calc(var(--body,16px) * .6)}
+.home .homekeys .key[data-a=key]:only-child{grid-column:1/-1} /* a lone last key keeps its column width, left aligned, like HA's grids; a grid of exactly one key fills its width */
+.home .homekeys .key[data-a=key] .kn{white-space:normal;overflow-wrap:normal;text-wrap:balance} /* a long name takes a second line, the key grows: a name is never cut */
+/* a compact key in a cell under 150 px stacks like keys.css: glyph and LED in row 1, name and state in the auto rows 4 and 5 (never a 1fr row: an auto-height key would grow an empty band) */
+@container (max-width:150px){
+  .home .homekeys .key[data-a=key].f-compact .kg{grid-area:1/1}
+  .home .homekeys .key[data-a=key].f-compact .led{grid-area:1/4}
+  .home .homekeys .key[data-a=key].f-compact .kn{grid-area:4/1/5/5}
+  .home .homekeys .key[data-a=key].f-compact .ks{grid-area:5/1/6/5;max-inline-size:none}
+}
+
+/* a key without a state word (a scene) whose name fits two lines (data-row, set by homeRowKeys) keeps the row form under 278 px of content (the stacked and the beside form both leave a tall tile): glyph, name, LED */
+/* the key is the container, so its own rows are set outside the query */
+.home .homekeys .key[data-a=key][data-row]{grid-template-rows:auto}
+@container (max-width:277.98px){
+  .home .homekeys .key[data-a=key][data-row] .kg{grid-area:1/1/-1/2;align-self:center;margin-inline-start:0}
+  .home .homekeys .key[data-a=key][data-row] .led{grid-area:1/5/-1/6;align-self:center;margin-inline-start:6px}
+  .home .homekeys .key[data-a=key][data-row] .kn{grid-area:1/2/-1/5;align-self:center;margin:0 0 0 6px}
+  .home .homekeys .key[data-a=key][data-row] .ks{display:none}
+}
+/* Jetzt an: one line per area, the same row language as the agenda */
+.home .on .head{display:flex;flex-wrap:wrap;column-gap:12px;justify-content:space-between;margin-bottom:calc(var(--body,16px) * .4)}
+.home .on .rows{margin-top:0}
+.home .on .row[data-a]{cursor:pointer}
+.home .on .rows > .row + .row{margin-top:8px} /* rows are links: 8 px between their touch boxes */
+.home .on .row b{font-weight:620}
+.home .on .row small{margin-top:calc(var(--body,16px) * .25)}
+.home .also{font-size:calc(var(--body,16px) * .95);color:var(--gr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home .also .cap{margin-right:calc(var(--body,16px) * .4)}
+.home .also a{display:inline-block;min-height:48px;line-height:48px;padding:0 4px;color:var(--ink);cursor:pointer;font-weight:560}
+
+/* energy: v1's footer, fluid columns instead of v1's fixed ones */
+.home footer.energy .mh{flex-wrap:wrap;white-space:normal} /* a long source line wraps in a narrow column */
+.home footer.energy{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--body,16px) * 11)),1fr));gap:calc(var(--body,16px) * .9) calc(var(--body,16px) * 2)}
+
+/* wall and panel: two columns from m up (a card follows its own width, see the container queries at the end of the Home block) */
+.screen:is([data-host=wall],[data-host=panel]):is([data-w=m],[data-w=l],[data-w=xl]) .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"head head" "masthead lead" "attn lead" "keys keys" "on on" "also also" "foot foot"}
+.screen:is([data-host=wall],[data-host=panel]):is([data-w=m],[data-w=l],[data-w=xl]) .home .agenda{padding-left:calc(var(--body,16px) * 1.2);border-left:1px solid var(--line);margin-bottom:16px} /* the divider stops 16 px above the key grid */
+
+/* the status pairs start on the content edge when they wrap under the tabs (space-between puts a lone item at the start) and end on it beside them */
+.home > [data-r=head] .top{column-gap:calc(var(--body,16px) * 1.4)}
+.home > [data-r=head] .slot{margin-left:0;padding-left:0}
+/* a key name on a wall is never smaller than 14 px */
+.screen:is([data-host=wall],[data-host=panel]) .home .homekeys .key[data-a=key] .kn{font-size:max(14px,1em)}
+/* the wall head: a tab row wider than the screen scrolls and snaps, a fade at the edge that has more tells it (--nav-l and --nav-r are set by fadeNav in 90-element) */
+@property --nav-l{syntax:'<length>';inherits:false;initial-value:0px}
+@property --nav-r{syntax:'<length>';inherits:false;initial-value:0px}
+:is(.home,.v-nacht) > [data-r=head] .nav{min-width:0;max-width:calc(100% + var(--body,16px) * .9);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scroll-padding-inline:calc(var(--body,16px) * .9);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--nav-l),#000 calc(100% - var(--nav-r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--nav-l),#000 calc(100% - var(--nav-r)),transparent)}
+:is(.home,.v-nacht) > [data-r=head] .nav::-webkit-scrollbar{display:none}
+:is(.home,.v-nacht) > [data-r=head] .nav a{flex:none;scroll-snap-align:start}
+/* a card hosts its height from the content: nothing is clipped, long texts wrap (an ellipsis or a line clamp counts as a cut block) */
+.screen[data-host=card] .home :is(.tx,.attn,.also,.first p,.row small,.row b){white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal}
+.screen[data-host=card] .home :is(.first p,.row small){flex-wrap:wrap;row-gap:2px} /* the text goes under the calendar mark before it breaks into slivers */
+.screen[data-host=card] .home :is(.attn,.first .tt){display:block;-webkit-line-clamp:unset}
+.screen[data-host=card] .home .first :is(h2,.tt){overflow:visible}
+
+/* wall and panel have a known height: the page never scrolls, rank fill (20-jetzt homeFit) decides what is shown.
+   The row between the masthead and the key row is the one flexible track, the lead takes it (a lead beside the masthead
+   spans it, with no height of its own so it never stretches the masthead rows). */
+.screen:is([data-host=wall],[data-host=panel]) .home{height:100%;overflow:hidden;align-content:stretch}
+/* the agenda fills the lead and no more: a row that does not fit is measured as cut (homeSettle) and dropped whole */
+.screen:is([data-host=wall],[data-host=panel]) .home > [data-r=lead]{display:flex;flex-direction:column;overflow:hidden}
+.screen:is([data-host=wall],[data-host=panel]) .home .agenda{flex:1 1 0;min-height:0}
+.screen:is([data-host=wall],[data-host=panel]) .home .agenda > .rows{flex:1 1 0;min-height:0;overflow:hidden}
+/* the attention sentence is never cut: it takes the lines it needs and the measured fit (20-jetzt homeSettle) drops lower blocks instead */
+.screen:is([data-host=wall],[data-host=panel]) .home .attn{display:block;overflow:visible}
+/* wide: v1's composition. Status line, masthead (clock, date, sentence, attention) left, agenda right, key rows below;
+   a wide screen gives the agenda more width, not bigger type */
+.screen:is([data-host=wall],[data-host=panel])[data-shape=wide] .home{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto auto;
+  grid-template-areas:"head head" "masthead lead" "attn lead" "fill lead" "keys keys" "on on" "also also" "foot foot"}
+.screen:is([data-host=wall],[data-host=panel])[data-shape=wide][data-w=xl] .home{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.screen:is([data-host=wall],[data-host=panel])[data-shape=wide] .home > [data-r=lead]{height:0;min-height:100%}
+/* square: masthead across, agenda and keys in two columns below */
+.screen:is([data-host=wall],[data-host=panel])[data-shape=square] .home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto;
+  grid-template-areas:"head head" "masthead masthead" "attn attn" "lead keys" "on on" "also also" "foot foot"}
+.screen:is([data-host=wall],[data-host=panel])[data-shape=square] .home .agenda{padding-left:0;border-left:0;margin-bottom:0}
+/* tall: masthead stacked, agenda under the clock, keys in rows, energy at the bottom. Every row follows its content (no fr row):
+   the key region sits right under the agenda, the rest of the height stays empty at the bottom, never in the middle */
+.screen:is([data-host=wall],[data-host=panel])[data-shape=tall] .home{grid-template-columns:minmax(0,1fr);
+  grid-template-rows:none;align-content:start;
+  grid-template-areas:"head" "masthead" "attn" "lead" "keys" "on" "also" "foot"}
+.screen:is([data-host=wall],[data-host=panel])[data-shape=tall] .home > [data-r=lead]{display:block;overflow:visible}
+.screen:is([data-host=wall],[data-host=panel])[data-shape=tall] .home .agenda{flex:none;padding-left:0;border-left:0;margin-bottom:0}
+.screen:is([data-host=wall],[data-host=panel])[data-shape=tall] .home .agenda > .rows{flex:none;overflow:visible}
+
+/* ---------- Musik ---------- */
+
+/* a long source name shrinks with an ellipsis instead of running over the next column */
+
+   /* square: album art fills it, a logo is never cut */
+
+ /* a clipped caption keeps room above the caps for Ä, Ö, Ü */
+
+   /* the margin holds the half thumb that overhangs at 0 and 100 % */
+
+.nacht .slider .trk{background:var(--line)}
+
+ 
+
+/* ---------- Nacht: "Der Morgen auf einen Blick" ---------- */
+.screen.v-nacht{--dim:#66625C}
+.v-nacht .digits{color:var(--ink)}
+.v-nacht .cap{color:var(--dim)}
+.v-nacht .cap b{color:var(--gr)}
+.v-nacht .status b{color:var(--gr)}
+.v-nacht .date > span:first-child{color:var(--gr)}
+
+.v-nacht .wake{display:grid;grid-template-columns:auto 1fr;gap:0 20px;align-items:start;margin-top:38px}
+.v-nacht .wake .t{font-size:46px;font-weight:300;line-height:.9;letter-spacing:-.02em;color:var(--gr)}
+.v-nacht .wake p{font-size:19px;line-height:1.3;color:var(--dim)}
+.v-nacht .wake p strong{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--gr);font-size:21px}
+.v-nacht .tmr{container-type:inline-size;padding-left:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow-x:clip}
+.v-nacht .tmr .head{display:flex;justify-content:space-between;margin-bottom:22px}
+.v-nacht .tmr .wx{margin-top:0}
+.v-nacht .tmr .wx .t{display:flex;flex-direction:column;gap:10px;font-size:46px;color:var(--gr)}
+.v-nacht .tmr .wx .t .cap{font-size:13px}
+.v-nacht .tmr .wx p{color:var(--dim)}
+.v-nacht .tmr .wx p strong{color:var(--ink)}
+.v-nacht .tmr .wx p strong:empty{display:none}
+.v-nacht .tmr .first{margin-top:30px;padding-top:24px;border-top:1px solid var(--line-s)}
+.v-nacht .tmr .first .cap{display:block;margin-bottom:16px}
+.v-nacht .tmr .first h2{color:var(--gr);font-size:clamp(30px,14.5cqi,44px);white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:manual;line-height:1.05;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} /* two lines: the title is the key information */
+.v-nacht .tmr .first h2[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 5 5} /* a word wider than the box hyphenates at a syllable (fitWords sets data-hy), it never breaks at the letter that fits */
+.v-nacht .tmr .first h2 span{white-space:nowrap;margin-right:3px} /* the space after it is the break that moves a word to the next line whole */
+.v-nacht .tmr .first p{color:var(--dim);white-space:nowrap;overflow:hidden}
+.v-nacht .hs{display:flex;flex-direction:column;min-width:0}
+.v-nacht .hs .scene{flex:0 0 112px;min-height:112px;cursor:pointer}
+.v-nacht .hs .scene > svg{stroke:var(--gr)}
+.v-nacht .hs .scene h3{color:var(--gr)}
+.v-nacht .hs .scene p{display:block;color:var(--dim)}
+.v-nacht .hs .scene > div{min-width:0}
+.v-nacht .hs .scene p .ln{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* one line each: time, then what is still on */
+.v-nacht .state{border-top:1px solid var(--line-s)}
+.v-nacht .state .r{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 2px;font-size:19px;font-weight:550;color:var(--gr)}
+.v-nacht .state .r + .r{border-top:1px solid var(--line-s)}
+.v-nacht .state .r > .vl{font-size:18px;font-weight:500;color:var(--dim)}
+.v-nacht .state .r.on{cursor:pointer}
+.v-nacht .state button.r{width:100%;box-sizing:border-box;border:0;border-radius:0;background:none;font-family:inherit;text-align:start}
+.v-nacht .state .r > .nm{display:flex;align-items:center;min-width:0}
+.v-nacht .state .r > .nm > .t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* a long name ends in an ellipsis, the row keeps its height */
+.v-nacht .state .r > .vl{flex:none;margin-left:12px}
+.v-nacht .state .r.on > .vl{display:flex;align-items:center;gap:6px;color:var(--gr)}
+.v-nacht .state .r.on .chev{width:20px;height:20px;fill:var(--tick)}
+.v-nacht .day{border-top:1px solid var(--line);padding:20px 0 0}
+.v-nacht .day .lbl{margin-bottom:0}
+.v-nacht .day .lbl .cap:last-child{gap:22px}
+.v-nacht .day .lbl .src{gap:8px;min-width:0}
+/* crowded caption: the legend on the right gives way, each calendar name ends in an ellipsis */
+.v-nacht .day .lbl{height:auto;min-height:16px}
+/* the word leads one line (the hour span wraps under it and is clipped when it does not fit beside the count), the count stands at the right end of that line; with a count the caption takes only the room the count leaves */
+.v-nacht .day .lbl:has(.plus) .cap:first-child{flex-basis:0;min-width:6.5em} /* the word keeps its room: the legend wraps under before it squeezes the word */
+.v-nacht .day .lbl .cap:first-child{flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:0 10px;height:1.15em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;margin-right:22px} /* text-overflow only declares the clip as intended (the layout guard reads it); the span is wrapped out of sight whole, never cut */
+.v-nacht .day .lbl .cap:last-child{min-width:0}
+.v-nacht .day .lbl .src,.v-nacht .day .lbl .src .sn{white-space:nowrap}
+.v-nacht .day .lbl .src .sn{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.v-nacht .ruler{position:relative;height:calc(224px + var(--dy,0px));margin:8px 18px 0}
+.a-43.v-nacht .ruler{margin-top:56px} /* the taller band gives the ruler air above */
+.v-nacht .ruler > *{position:absolute}
+.v-nacht .ruler > :not(.rev):not(.alarm){margin-top:var(--dy,0px)} /* a label of several lines grows the band: the bars and numbers below move down by its extra lines */
+.v-nacht .ruler [style*="--t"]{left:calc((var(--t) - 5) / 17 * 100%)}
+.v-nacht .sc{left:0;right:0;top:128px;height:22px;border-bottom:1px solid var(--tick);
+  background:repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px calc(100% / 68)) left bottom/100% 8px no-repeat}
+.v-nacht .hr{top:138px;width:1px;height:12px;/* starts below the track b labels, so no hour tick runs through a letter */ background:var(--dim);transform:translateX(-.5px)}
+.v-nacht .hnum{top:168px;transform:translateX(-50%);font-size:17px;font-weight:500;color:var(--dim)}
+.v-nacht .hnum.end{transform:translateX(-100%)}
+.v-nacht .light{top:153px;height:4px;border-radius:1px;background:var(--dim);opacity:.55;
+  left:calc((var(--a) - 5) / 17 * 100%);right:calc((22 - var(--b)) / 17 * 100%)}
+.v-nacht .sun{top:198px;display:flex;align-items:center;gap:8px;font-size:17px;color:var(--dim);white-space:nowrap}
+.v-nacht .sun::before{content:"";position:absolute;left:0;top:-41px;height:36px;border-left:1px solid var(--tick)}
+.v-nacht .sun.set{transform:translateX(-100%)}
+.v-nacht .sun.set::before{left:auto;right:0}
+.v-nacht .sun.cut::before{height:9px} /* stops above the hour number it would cross */
+.v-nacht .sun svg{width:22px;height:22px;fill:none;stroke:var(--dim);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.v-nacht .rev{display:flex;flex-direction:column;width:max-content;/* not the room between its stem and the ruler edge: the title width is set by max-width on b */padding-left:12px;border-left:1.5px solid var(--tick);white-space:nowrap}
+.v-nacht .rev.a{top:0;height:calc(150px + var(--dy,0px))} /* the top is free (the count sits on the caption line): track a has room for a two line title */
+.v-nacht .rev.b{top:84px;height:calc(66px + var(--dy,0px))} /* its text ends at 138 px, the first tick of the ruler */
+.v-nacht .rev .tm{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--dim)}
+.v-nacht .rev b{font-size:22px;font-weight:650;letter-spacing:-.01em;margin-top:6px;color:var(--gr);overflow:hidden;text-overflow:ellipsis} /* max-width is set per label (50-nacht reach) */
+.v-nacht .rev.two b{white-space:normal;overflow-wrap:break-word;line-height:1.15;margin-top:4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--ln,2)}
+.v-nacht .rev.tight b{font-size:18px;margin-top:10px}
+.v-nacht .rev.right{padding-left:0;padding-right:12px;border-left:0;border-right:1.5px solid var(--tick);
+  transform:translateX(-100%);align-items:flex-end}
+.v-nacht .span{top:145px;height:5px;border-radius:1px;background:var(--filled);
+  left:calc((var(--s) - 5) / 17 * 100%);right:calc((22 - var(--e)) / 17 * 100%)}
+.v-nacht .span.accent{background:var(--accent)} .v-nacht .span.outline{background:var(--filled)}
+.v-nacht .pt{top:142px;width:11px;height:11px;border-radius:2px;transform:translateX(-50%);background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--filled)}
+.v-nacht .pt.accent{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.v-nacht .alarm{top:0;width:2px;height:calc(150px + var(--dy,0px));border-radius:1px;background:var(--signal);opacity:.7;transform:translateX(-1px)}
+.v-nacht .day .plus{flex:none;white-space:nowrap;margin-left:auto} /* the count of the events that did not fit: a sibling of the caption, on its line, at the right end */
+
+/* the night view takes the wall head of the Home: a status line that wraps under the tabs gives the head row its height */
+.screen.v-nacht{grid-template-rows:auto 420px minmax(0,1fr)}
+.screen.v-nacht.a-43{grid-template-rows:auto 500px minmax(0,1fr)}
+
+/* ---------- overlay: confirm and brightness (same key language, no new component) ---------- */
+.ov{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(20,20,20,.28)}
+.nacht .ov,.ov.dark{background:rgba(0,0,0,.6)}
+.dlg{width:560px;background:var(--bg);border:1px solid var(--line);border-bottom:3px solid var(--edge);border-radius:12px;padding:32px 32px 28px;
+  max-height:calc(100% - 48px);display:flex;flex-direction:column}
+.dlg.wide{width:980px;padding:30px 36px 26px}
+.dlg .bd{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 6px 4px;margin:0 -6px}  /* only the text scrolls (long descriptions stay readable), the keys stay in view */
+.dlg p,.dlg li{overflow-wrap:break-word}
+/* scroll cue: a soft fade into the panel colour at the bottom edge, gone once the end is reached; no cue where scroll timelines are missing */
+@supports (animation-timeline:scroll()){
+  .dlg .bd::after{content:'';position:sticky;bottom:0;display:block;height:36px;margin-top:-36px;pointer-events:none;opacity:0;
+    background:linear-gradient(transparent,var(--bg));animation:dlg-more linear both;animation-timeline:scroll(nearest block);animation-range:calc(100% - 48px) 100%}
+  @keyframes dlg-more{from{opacity:1}to{opacity:0}}
+}
+.dlg h2{overflow-wrap:normal;hyphens:manual}   /* normal, so fitWords sees a word that is too wide and breaks it at its joints; break-word hid the overflow and cut letter by letter */
+.dlg h2[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:10 5 5}  /* titles break long words only; notices, sub lines and body wrap at spaces */
+.dlg h2{font-size:34px;font-weight:650;letter-spacing:-.02em;line-height:1.1;margin-top:14px}
+.dlg p{font-size:19px;color:var(--gr);margin-top:12px;line-height:1.35}
+.dlg p.sub{white-space:pre-line}
+.dlg .k{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:0 12px;margin-top:28px}
+.dlg .k .key{height:72px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:650;cursor:pointer}
+.dlg .k .key.go{font-weight:720}
+.dlg .k .key.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+/* default pill, centred above the bottom edge; every view below overrides it to cover a whole band */
+.toast{position:absolute;z-index:30;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  background:var(--cap);border:1px solid var(--line);border-bottom:3px solid var(--edge);border-radius:10px;padding:16px 22px;
+  font-size:18px;font-weight:600;white-space:nowrap;max-width:calc(100% - 40px)}
+.toast > .led{flex:none}
+/* every view covers a band of its own completely, the pill never stops halfway through a caption or a row */
+/* left is the pill centre (translateX(-50%)): centre = column start + width / 2, the screen has 32px side padding */
+.v-jetzt .toast{bottom:10px;padding:28px 22px;width:calc(100% - 40px);justify-content:center}
+.v-nacht .toast{bottom:20px;padding:22px;width:calc(100% - 40px);justify-content:center}
+
+/* weather: the week block inside its 24px padding (x 460 to 1248), covers the low, rain and model rows of every day, the bars above stay whole */
+.a-169.v-wetter .toast{left:926px;width:932px}
+.v-wetter .toast{left:854px;bottom:10px;padding:26px 22px;width:788px;justify-content:center}
+.toast > .tx{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* energy footer: a gauge label wraps by words inside its row; in a narrow container the
+   rows stack: the label over its gauge, the footer's own columns already stack through the grid above */
+.energy{container-type:inline-size}
+.bt{min-width:0}
+.bt .cap{hyphens:none;line-height:1.15}   /* a name wraps by words, never cut to a few letters */
+.bt.more{display:block;height:auto}
+.bt.more .cap{color:var(--tick)}
+@container (max-width:300px){
+  .energy .bt:not(.more){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name val" "gauge gauge";height:auto;row-gap:3px;margin-bottom:8px}
+  .energy .bt .cap{grid-area:name}
+  .energy .bt b{grid-area:val}
+  .energy .bt .gauge{grid-area:gauge}
+}
+
+/* ---------- Home card: forms by container width ----------
+   The screen is the container ("home"): micro below 141 px, narrow 141 to 259, two columns from 760, rooms as tiles from 1040.
+   A card pads 16 px from 300, 12 px from 141 to 299 and 8 px below; words never break inside. */
+.screen:has(> .home){container:home/inline-size}
+.screen[data-host=card]:has(> .home){padding:0}
+.screen[data-host=card] .home{padding:16px}
+.home{overflow-wrap:normal;word-break:normal}
+.date .ds{display:none}
+.home .date > span:first-child{min-width:0}
+.home :is(.wx p,.mast,.on .row small){text-wrap:pretty}
+.home .date,.home .row b{text-wrap:balance}
+.home :is(.first .tt,.row b){hyphens:manual}
+.home :is(.first .tt,.row b)[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3} /* a title wider than a micro card hyphenates at a syllable, never letter by letter */
+.home .soon,.home .on .row small .sg{white-space:nowrap}
+.home .sg{white-space:nowrap}
+.home .homemore{display:flex;align-items:center;justify-content:flex-start;inline-size:100%;min-block-size:48px;margin-top:8px;padding:0 12px;box-sizing:border-box;justify-content:space-between;gap:8px;text-align:start;font:inherit;font-weight:600;color:var(--ink);
+  background:var(--cap);border:1px solid var(--line);border-radius:8px;cursor:pointer} /* the shared +N row: a key-like row (the keys' 1 px hairline) with a trailing chevron, no dashed box */
+.home .homemore::after{content:"";flex:none;inline-size:7px;block-size:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:2px}
+.home .homekeys > .homemore{grid-column:1 / -1}
+.screen[data-host=card] .home .homekeys{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr))} /* a card fills its row with as many keys as fit, whatever the size step says */
+.screen[data-host=card] .home .homekeys[data-one]{grid-template-columns:minmax(0,1fr)} /* homeRowKeys: the names of the keys do not fit beside each other without a word broken inside, one column */
+.home .on .head{flex-wrap:nowrap}
+/* links: a wrapping row, label and links on one baseline (each link is a 48 px line box), 8 px between the touch boxes (guard 3);
+   the dot between two is a 4 px disc centred on the x-height with the same 8 px on both sides (the gap before it, its own margin after it) */
+.home .also,.screen[data-host=card] .home .also{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;white-space:normal;overflow:visible}
+.home .also .cap{margin-right:0;line-height:48px}
+.home .also a{display:inline-block;min-width:48px;min-height:48px;line-height:48px;padding:0}
+.home .also a:has(+ a){text-align:right} /* a short word fills its 48 px box from the right, so the slack never widens the gap before the dot; shortcut: a word between two others under 36 px keeps the slack after its dot, upgrade when a short middle link exists */
+@container home (min-width:150px){.home .also a + a::before{content:"";display:inline-block;width:4px;height:4px;margin-right:8px;border-radius:50%;vertical-align:middle;background:var(--gr)}}
+/* an event description in the Home card: two lines, then an ellipsis (the whole text is in the event sheet) */
+.screen[data-host=card] .home .agenda :is(.row small,.first p) .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis}
+/* the key region under an agenda is a section of its own: a rule and more room, so the last event never runs into the keys */
+.screen[data-host=card] .home > [data-r=lead]:not(:empty) + [data-r=keys]:not(:empty){margin-top:calc(var(--body,16px) * 1.4);padding-top:calc(var(--body,16px) * 1.4);border-top:1px solid var(--line-s)}
+/* the 48 px link boxes are the air above the row: 8 px under the list's "+N" row (guard 3) */
+.home > .rg[data-r=also]:not(:empty){margin-top:8px}
+/* a section head has the same room above it wherever it stands: "Jetzt an" under the key row as the energy block under its rule */
+.home > .rg[data-r=on]:not(:empty){margin-top:calc(var(--body,16px) * 1.8)}
+/* the week caption ends on the content edge like the count of an agenda head (same caps style, so the same trailing letter-spacing): no inset */
+.home .date{padding-right:0}
+/* keys keep their content height: spare height of a card box goes below the content, never into the key rows or the region */
+.home .homekeys{align-content:start;grid-auto-rows:auto}
+.home > [data-r=keys]{align-self:start}
+.screen[data-host=card] .home .homekeys .key[data-a=key],.frame[data-fixed] .home .homekeys .key[data-a=key]{min-block-size:48px}
+/* energy: heading and source line stay on one line each, a gauge reads name over bar when the card is narrow, one column below 600 */
+.home footer.energy .cap.now,.home footer.energy .mh > .cap{white-space:nowrap}
+.home footer.energy .mh{flex-wrap:wrap}
+@container home (max-width:599px){
+  .home footer.energy{grid-template-columns:minmax(0,1fr)}
+  .home .energy .bt:not(.more){grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name val" "gauge gauge";height:auto;row-gap:3px;margin-bottom:8px}
+  .home .energy .bt .cap{grid-area:name}
+  .home .energy .bt b{grid-area:val}
+  .home .energy .bt .gauge{grid-area:gauge}
+}
+.screen:is([data-host=wall],[data-host=panel]) .home footer.energy{padding-bottom:16px}
+@container (max-width:299px){.home .first h2{font-size:calc(var(--body,16px) * 1.3)}} /* a narrow agenda column: the raw title is never the largest text of the card */
+/* narrow: the clock fits its column */
+@container home (max-width:259px){
+  .home footer.energy .cap.now{white-space:normal}
+  .screen[data-host] .home .digits{font-size:clamp(24px,30cqi,var(--clock,44px));white-space:nowrap}
+  .home .energy .cap,.home .agenda .head > .cap{letter-spacing:.05em} /* a short caption keeps its whole word */
+  .home .on .head .cap{line-height:1.3} /* a wrapped heading keeps air between its lines (base .cap is 1) */
+  .home .also .cap{flex:0 0 100%} /* the lead word takes its own line, the links stay together after it */
+  .home .agenda button.first,.home .agenda button.row{min-height:48px}
+}
+/* the source row is name over value: the name wraps at its soft hyphen instead of ending in an ellipsis beside the value (beats the xs one-line row) */
+@container home (max-width:199px){
+  .screen[data-w] .home .legend > span{grid-template-columns:auto minmax(0,1fr)}
+  .screen[data-w] .home .legend b{grid-column:1 / -1;text-align:left}
+  .screen[data-w] .home .legend .cap{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;hyphens:manual}
+}
+/* micro: one line per element, rooms and links give way */
+@container home (max-width:140px){
+  .screen[data-host=card] .home{padding:8px}
+  .home .legend .cap{font-size:12px;letter-spacing:0;grid-column:1 / -1;grid-row:1} /* the name takes the whole row width, the swatch sits before the value under it */
+  .screen[data-w] .home .legend b{grid-column:2;grid-row:2;text-align:left}
+  .screen[data-w] .home .legend .sq{grid-row:2} /* a source name keeps whole in the narrowest column (the name above its value, hyphenated where it must break) */
+  .home footer.energy .cap.now,.home footer.energy .mh > .cap{font-size:12px;letter-spacing:0} /* the word keeps whole and inside a 68 px box, the card never scrolls sideways */
+  .home footer.energy .mh > .cap{text-transform:none} /* HERKUNFT is 74 px wide in capitals, 12 px is the text floor, so the word drops its capitals */
+  .screen[data-host] .home .date{flex-wrap:nowrap;margin-top:4px}
+  .screen[data-host] .home .date > span:first-child{font-size:var(--body,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .screen[data-host] .home .date .dl,.screen[data-host] .home .date .cap{display:none}
+  .screen[data-host] .home .date .ds{display:inline}
+  /* the masthead stays whole (rank 1): the sentence takes the lines it needs under the temperature instead of ending in an ellipsis */
+  .screen[data-host] .home .wx{margin-top:6px;gap:2px 0;grid-template-columns:minmax(0,1fr)}
+  .screen[data-host] .home .wx .t{font-size:var(--body,15px)}
+  .screen[data-host] .home .wx p{font-size:var(--body,15px);min-width:0}
+  .screen[data-host] .home .mast{display:none}
+  .screen[data-host] .home .attn{font-size:var(--body,15px);padding-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .screen[data-host] .home .first p,.screen[data-host] .home .row small{display:none}
+  .screen[data-host] .home .first h2{font-size:calc(var(--body,15px) * 1.1)}
+  .screen[data-host] .home .row b{display:block;overflow:visible} /* a title takes the lines it needs: a clamped title is a cut one, and the agenda (rank 3) must not look whole beside a cut masthead */
+  .screen[data-host] .home .agenda .head{column-gap:6px}
+  .screen[data-host] .home .agenda .head > .cap{font-size:12px;letter-spacing:.04em;line-height:1.25} /* a line box under the glyph height would clip the heading (it hides its overflow) */
+  .screen[data-host] .home .agenda .head > .cap:first-child::after{display:none}
+  .screen[data-host] .home > [data-r=on],.screen[data-host] .home > [data-r=also]{display:none}
+  .screen[data-host] .home .homekeys{grid-template-columns:minmax(0,1fr)}
+}
+/* a card of 760 px and up: masthead beside the agenda, the agenda column never under 320 px */
+@container home (min-width:760px){
+  .screen:not([data-host=wall]):not([data-host=panel]) .home{grid-template-columns:minmax(0,1fr) minmax(320px,1fr);column-gap:calc(var(--body,16px) * 1.5);
+    grid-template-areas:"head head" "masthead lead" "attn lead" "keys keys" "on on" "also also" "foot foot"}
+  .screen:not([data-host=wall]):not([data-host=panel]) .home .agenda{padding-left:calc(var(--body,16px) * 1.2);border-left:1px solid var(--line)}
+}
+/* from 1040: rooms as tiles, "Jetzt an" and the keys side by side under the masthead and the agenda */
+@container home (min-width:1040px){
+  .screen:not([data-host=wall]):not([data-host=panel]) .home{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);
+    grid-template-areas:"head head" "masthead lead" "attn lead" "on keys" "also also" "foot foot"}
+  .screen:not([data-host=wall]):not([data-host=panel]) .home .on .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .screen:not([data-host=wall]):not([data-host=panel]) .home .on .rows > .row + .row{margin-top:0}
+  .screen:not([data-host=wall]):not([data-host=panel]) .home .on .rows > .row{border:1px solid var(--line-s);border-radius:8px;padding:calc(var(--body,16px) * .7)}
+}
+
+/* the agenda entry detail in the sheet frame: the description, and the close button in the key style */
+.sheet .ev-txt{margin:0;font-size:17px;line-height:1.4;color:var(--gr);overflow-wrap:break-word}
+.sheet .sh-btn{box-sizing:border-box;min-height:52px;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font:inherit;font-size:17px;font-weight:650;color:var(--ink);
+  background:var(--cap);border:1px solid var(--gr);border-bottom:3px solid var(--edge);border-radius:10px;cursor:pointer}
+.sheet .sh-btn:active{border-bottom-width:1px;transform:translateY(2px);transition-duration:80ms}
+/* agenda: the first entry's meta is one row (chip, calendar, description that ellipsizes), never a wrapped flex row with a lone chip;
+   its state ("Läuft gerade", the countdown) stands on a line of its own at the same left edge, without the divider bar */
+.home .first p{flex-wrap:wrap;row-gap:6px}
+.home .first p > .tx{flex:1 1 0}
+.home .first p .soon{flex:0 0 100%;margin:0;padding:0;border:0}
+.screen[data-host=card] .home .first p .tx{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen[data-host=card] .home .first p .tx .sg{white-space:nowrap}
+/* a card host grows with its content: a key name takes the lines it needs (the three line clamp of keys.css is for boxes of a fixed height), and in a column this
+   narrow (200 % zoom) the meta text of the first entry wraps too, instead of ending in an ellipsis */
+.screen:is([data-host=card],[data-host=wall],[data-host=panel]) .home .homekeys .key[data-a=key] .kn{-webkit-line-clamp:none;line-clamp:none}
+.screen:is([data-host=card],[data-host=wall],[data-host=panel]) .home .homekeys .key[data-a=key] .kn[data-bw]{font-size:13px;overflow-wrap:break-word} /* a word wider than the whole key (84 px card, a 50 px key of a three column grid) that fitWords cannot hyphenate, or whose hyphenated head is still too wide, steps down to 13 px (12 px is the floor) and breaks as a last resort, never runs out of the box */
+@container home (max-width:259px){
+  .screen[data-host=card] .home .agenda .first p .tx,.screen[data-host=card] .home .agenda .first p .tx .sg{white-space:normal;overflow:visible;text-overflow:clip}
+}
+/* a wall that lists every entry of the day and has height to spare lets the first title run to three lines before it is cut; while entries are
+   hidden ("+N weitere") the room goes to them first, so the title keeps its two lines */
+.screen:is([data-host=wall],[data-host=panel]) .home .agenda:not(:has(.homemore)) .first .tt{-webkit-line-clamp:3}
+/* agenda: one meta layout and one label rule per list (fitAgendaLists sets data-wr and data-st on the list). Without the flag every row is
+   one line (chip, calendar name, description that ellipsizes) and the day and time of a label stay on one line */
+.home .agenda > .rows .row small{flex-wrap:nowrap}
+.home .agenda > .rows .row small > .tx{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home .agenda > .rows .row .h{white-space:nowrap}
+/* data-wr: the chip and calendar name on the first meta line, the description under it (two lines on a card, one elsewhere) */
+.home .agenda > .rows[data-wr] .row small{flex-wrap:wrap;row-gap:2px}
+.home .agenda > .rows[data-wr] .row small > .tx{flex:0 0 100%}
+.screen[data-host=card] .home .agenda > .rows[data-wr] .row small > .tx{display:-webkit-box;white-space:normal}
+/* a column this narrow shows the calendar by its colour mark only (base.css): the mark stays beside the description, never alone on a line above it */
+@container (max-width:220px){
+  .home .agenda > .rows[data-wr] .row small{flex-wrap:nowrap;align-items:flex-start}
+  .home .agenda > .rows[data-wr] .row small > .tx{flex:1 1 0}
+}
+/* data-st: the time under the day on purpose, in the secondary ink at the label's size */
+.home .agenda > .rows[data-st] .row .h .ht{display:block;color:var(--gr)}

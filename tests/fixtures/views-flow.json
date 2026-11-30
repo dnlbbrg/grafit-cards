@@ -1,0 +1,1186 @@
+{
+ "family": {
+  "media": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "column_span": 4,
+     "cards": [
+      {
+       "type": "custom:grafit-media",
+       "grid_options": {
+        "columns": "full"
+       },
+       "_grafit_origin": "media"
+      }
+     ]
+    }
+   ]
+  },
+  "energy": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "column_span": 4,
+     "cards": [
+      {
+       "type": "custom:grafit-glance",
+       "topic": "energy",
+       "grid_options": {
+        "columns": "full"
+       },
+       "_grafit_origin": "energy"
+      }
+     ]
+    }
+   ]
+  },
+  "weather": {
+   "type": "panel",
+   "cards": [
+    {
+     "type": "custom:grafit-card",
+     "view": "weather",
+     "display": "card",
+     "_grafit_origin": "weather"
+    }
+   ]
+  },
+  "agenda": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "column_span": 4,
+     "cards": [
+      {
+       "type": "custom:grafit-glance",
+       "topic": "agenda",
+       "grid_options": {
+        "columns": "full"
+       },
+       "_grafit_origin": "agenda"
+      }
+     ]
+    }
+   ]
+  },
+  "wand": {
+   "type": "panel",
+   "cards": [
+    {
+     "type": "custom:grafit-card",
+     "display": "wall",
+     "_grafit_origin": "wall"
+    }
+   ]
+  },
+  "room-living": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Wohnzimmer",
+       "heading_style": "title"
+      },
+      {
+       "type": "heading",
+       "heading": "Lights",
+       "heading_style": "subtitle"
+      },
+      {
+       "type": "custom:grafit-room",
+       "area": "living",
+       "grid_options": {
+        "columns": "full"
+       },
+       "kinds": [
+        "light"
+       ],
+       "sentence": false,
+       "climate": false,
+       "_grafit_origin": "room-living"
+      },
+      {
+       "type": "heading",
+       "heading": "Shading",
+       "heading_style": "subtitle"
+      },
+      {
+       "type": "custom:grafit-room",
+       "area": "living",
+       "grid_options": {
+        "columns": "full"
+       },
+       "kinds": [
+        "cover",
+        "gate",
+        "valve"
+       ],
+       "sentence": false,
+       "climate": false,
+       "_grafit_origin": "room-living"
+      },
+      {
+       "type": "heading",
+       "heading": "Climate",
+       "heading_style": "subtitle"
+      },
+      {
+       "type": "custom:grafit-room",
+       "area": "living",
+       "grid_options": {
+        "columns": "full"
+       },
+       "kinds": [
+        "climate",
+        "water",
+        "humidifier",
+        "fan"
+       ],
+       "sentence": false,
+       "climate": false,
+       "_grafit_origin": "room-living"
+      },
+      {
+       "type": "heading",
+       "heading": "Media",
+       "heading_style": "subtitle"
+      },
+      {
+       "type": "custom:grafit-room",
+       "area": "living",
+       "grid_options": {
+        "columns": "full"
+       },
+       "kinds": [
+        "player",
+        "tv"
+       ],
+       "sentence": false,
+       "climate": false,
+       "_grafit_origin": "room-living"
+      },
+      {
+       "type": "heading",
+       "heading": "More",
+       "heading_style": "subtitle"
+      },
+      {
+       "type": "custom:grafit-room",
+       "area": "living",
+       "grid_options": {
+        "columns": "full"
+       },
+       "kinds": [
+        "outlet",
+        "robot"
+       ],
+       "sentence": false,
+       "climate": false,
+       "_grafit_origin": "room-living"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "family-flow": {
+  "rooms": [
+   {
+    "type": "heading",
+    "heading": "Erdgeschoss",
+    "heading_style": "title"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "living",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "kitchen",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "office",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "dining",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "hall",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "garage",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "heading",
+    "heading": "Obergeschoss",
+    "heading_style": "title"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "bedroom",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "kids",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "nursery",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "bath",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "landing",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "studio",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   }
+  ],
+  "lights": [
+   {
+    "type": "custom:grafit-glance",
+    "topic": "lights",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "living",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "kitchen",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "bedroom",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "kids",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "dining",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "hall",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "office",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "nursery",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "bath",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "garage",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "landing",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "studio",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   }
+  ],
+  "climate": [
+   {
+    "type": "custom:grafit-glance",
+    "topic": "climate",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "climate"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "living",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "climate",
+     "water",
+     "humidifier",
+     "fan"
+    ],
+    "climate": false,
+    "sentence": false,
+    "_grafit_origin": "climate"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "bedroom",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "climate",
+     "water",
+     "humidifier",
+     "fan"
+    ],
+    "climate": false,
+    "sentence": false,
+    "_grafit_origin": "climate"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "kids",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "climate",
+     "water",
+     "humidifier",
+     "fan"
+    ],
+    "climate": false,
+    "sentence": false,
+    "_grafit_origin": "climate"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "bath",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "climate",
+     "water",
+     "humidifier",
+     "fan"
+    ],
+    "climate": false,
+    "sentence": false,
+    "_grafit_origin": "climate"
+   }
+  ],
+  "security": [
+   {
+    "type": "custom:grafit-glance",
+    "topic": "security",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "security"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "kitchen",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "lock",
+     "alarm",
+     "gate",
+     "contact",
+     "alarm-sensor",
+     "camera"
+    ],
+    "sentence": false,
+    "_grafit_origin": "security"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "hall",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "lock",
+     "alarm",
+     "gate",
+     "contact",
+     "alarm-sensor",
+     "camera"
+    ],
+    "sentence": false,
+    "_grafit_origin": "security"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "garage",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "lock",
+     "alarm",
+     "gate",
+     "contact",
+     "alarm-sensor",
+     "camera"
+    ],
+    "sentence": false,
+    "_grafit_origin": "security"
+   }
+  ]
+ },
+ "estate": {
+  "energy": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "column_span": 4,
+     "cards": [
+      {
+       "type": "custom:grafit-glance",
+       "topic": "energy",
+       "grid_options": {
+        "columns": "full"
+       },
+       "_grafit_origin": "energy"
+      }
+     ]
+    }
+   ]
+  },
+  "system": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "markdown",
+       "content": "- [12 updates available](/config/updates)"
+      }
+     ]
+    }
+   ]
+  },
+  "wand": {
+   "type": "panel",
+   "cards": [
+    {
+     "type": "custom:grafit-card",
+     "display": "wall",
+     "_grafit_origin": "wall"
+    }
+   ]
+  },
+  "room-area_08": {
+   "type": "sections",
+   "max_columns": 4,
+   "dense_section_placement": true,
+   "sections": [
+    {
+     "type": "grid",
+     "cards": [
+      {
+       "type": "heading",
+       "heading": "Eingangshalle",
+       "heading_style": "title"
+      },
+      {
+       "type": "heading",
+       "heading": "Lights",
+       "heading_style": "subtitle"
+      },
+      {
+       "type": "custom:grafit-room",
+       "area": "area_08",
+       "grid_options": {
+        "columns": "full"
+       },
+       "kinds": [
+        "light"
+       ],
+       "sentence": false,
+       "climate": false,
+       "_grafit_origin": "room-area_08"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "estate-flow": {
+  "rooms": [
+   {
+    "type": "heading",
+    "heading": "Erdgeschoss",
+    "heading_style": "title"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_08",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_09",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_10",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_11",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_12",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_13",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_14",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_15",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_16",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "heading",
+    "heading": "Obergeschoss",
+    "heading_style": "title"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_17",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_18",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_19",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_20",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_21",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_22",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_23",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_24",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "heading",
+    "heading": "Untergeschoss",
+    "heading_style": "title"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_00",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_01",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_02",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_03",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_04",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_05",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_06",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_07",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "rooms"
+   }
+  ],
+  "lights": [
+   {
+    "type": "custom:grafit-glance",
+    "topic": "lights",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_08",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_09",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_10",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_11",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_12",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_13",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_14",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_15",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_16",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_17",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_18",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_19",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_20",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_21",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_22",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_23",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_24",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_00",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_01",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_02",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_03",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_04",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_05",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_06",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   },
+   {
+    "type": "custom:grafit-room",
+    "area": "area_07",
+    "grid_options": {
+     "columns": "full"
+    },
+    "kinds": [
+     "light"
+    ],
+    "_grafit_origin": "lights"
+   }
+  ],
+  "security": [
+   {
+    "type": "custom:grafit-glance",
+    "topic": "security",
+    "grid_options": {
+     "columns": "full"
+    },
+    "_grafit_origin": "security"
+   }
+  ]
+ }
+}

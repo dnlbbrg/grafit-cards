@@ -1,0 +1,592 @@
+{
+ "controllable": true,
+ "counts": {
+  "byKind": {
+   "contact": 1,
+   "cover": 1,
+   "gate": 1,
+   "light": 4,
+   "measure": 14,
+   "player": 1,
+   "scene": 4,
+   "weather": 1,
+   "when": 1
+  },
+  "calendars": 0,
+  "floors": 0,
+  "hidden": 1,
+  "never": 1,
+  "rooms": 1,
+  "unassignedDevices": 0,
+  "weather": 1
+ },
+ "degraded": [],
+ "entities": {
+  "binary_sensor.demo_haustuer": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.demo_haustuer",
+   "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "cover.demo_garage": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.demo_garage",
+   "kind": "gate",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 9,
+   "secondaryOf": null
+  },
+  "cover.demo_terrasse": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "cover.demo_terrasse",
+   "kind": "cover",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 3,
+   "secondaryOf": null
+  },
+  "light.demo_erdgeschoss": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.demo_erdgeschoss",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.demo_esstisch": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.demo_esstisch",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.demo_stehlampe": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.demo_stehlampe",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "light.demo_wohnzimmer": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "light.demo_wohnzimmer",
+   "kind": "light",
+   "labels": [],
+   "phases": null,
+   "primary": true,
+   "rank": 2,
+   "secondaryOf": null
+  },
+  "media_player.demo_kueche": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "media_player.demo_kueche",
+   "kind": "player",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 5,
+   "secondaryOf": null
+  },
+  "scene.demo_abend": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "scene.demo_abend",
+   "kind": "scene",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "script.demo_gute_nacht": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "script.demo_gute_nacht",
+   "kind": "scene",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "script.demo_guten_morgen": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "script.demo_guten_morgen",
+   "kind": "scene",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "script.demo_ich_bin_weg": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "script.demo_ich_bin_weg",
+   "kind": "scene",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_akku_1": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_akku_1",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_akku_2": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_akku_2",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_akku_3": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_akku_3",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_akku_leistung": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_akku_leistung",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_akku_soc": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_akku_soc",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_aussen": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_aussen",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_innen": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_innen",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_netz": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_netz",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_solar_balkon": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_solar_balkon",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_solar_dach": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_solar_dach",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_solar_zaun": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_solar_zaun",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_verbrauch": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_verbrauch",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_warnung_aktuell": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_warnung_aktuell",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_warnung_vorab": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_warnung_vorab",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.demo_wecker": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.demo_wecker",
+   "kind": "when",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "weather.demo_kueste": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "weather.demo_kueste",
+   "kind": "weather",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  }
+ },
+ "floors": [
+  {
+   "floor_id": null,
+   "level": null,
+   "name": "",
+   "rooms": [
+    "home"
+   ]
+  }
+ ],
+ "hidden": [
+  {
+   "entity_id": "switch.demo_lichterkette",
+   "reason": "switch_rule"
+  }
+ ],
+ "home": {
+  "arranged": false,
+  "calendars": [],
+  "energy": null,
+  "holiday": null,
+  "indoor": null,
+  "keys": [
+   {
+    "entity": "scene.demo_abend",
+    "icon": "evening",
+    "phases": [
+     "evening"
+    ],
+    "src": "house_scene"
+   },
+   {
+    "entity": "script.demo_guten_morgen",
+    "icon": "morning",
+    "phases": [
+     "morning"
+    ],
+    "src": "phase_script"
+   },
+   {
+    "entity": "script.demo_gute_nacht",
+    "icon": "night",
+    "phases": [
+     "night"
+    ],
+    "src": "phase_script"
+   },
+   {
+    "entity": "script.demo_ich_bin_weg",
+    "icon": null,
+    "phases": null,
+    "src": "recent_script"
+   }
+  ],
+  "media": {
+   "main": "media_player.demo_kueche",
+   "players": [
+    "media_player.demo_kueche"
+   ]
+  },
+  "night": {
+   "checks": [
+    "cover.demo_garage",
+    "binary_sensor.demo_haustuer",
+    "cover.demo_terrasse",
+    "light.demo_esstisch",
+    "light.demo_wohnzimmer",
+    "light.demo_stehlampe",
+    "light.demo_erdgeschoss"
+   ],
+   "scene": "script.demo_gute_nacht"
+  },
+  "outdoor": [
+   {
+    "attr": "temperature",
+    "entity": "weather.demo_kueste"
+   }
+  ],
+  "persons": [],
+  "phases": {
+   "entity": null,
+   "night_entity": null,
+   "times": {
+    "day": 600,
+    "evening": 973,
+    "morning": 462,
+    "night": 1380
+   }
+  },
+  "wallArea": null,
+  "weather": "weather.demo_kueste"
+ },
+ "key": "e31.d0.a0.f0.s31.c451589e",
+ "provisional": [],
+ "roomOrder": [
+  "home"
+ ],
+ "rooms": {
+  "home": {
+   "air": [],
+   "area_id": "home",
+   "arranged": false,
+   "attention": [
+    "binary_sensor.demo_haustuer",
+    "cover.demo_garage"
+   ],
+   "automations": [],
+   "contacts": [
+    "binary_sensor.demo_haustuer"
+   ],
+   "floor_id": null,
+   "humidity": null,
+   "icon": null,
+   "keys": [
+    "light.demo_esstisch",
+    "light.demo_wohnzimmer",
+    "light.demo_stehlampe",
+    "light.demo_erdgeschoss",
+    "cover.demo_terrasse",
+    "media_player.demo_kueche",
+    "cover.demo_garage"
+   ],
+   "merged": [],
+   "name": "",
+   "presence": [],
+   "primary": [
+    "light.demo_esstisch",
+    "light.demo_wohnzimmer",
+    "light.demo_stehlampe",
+    "light.demo_erdgeschoss",
+    "cover.demo_terrasse"
+   ],
+   "reading": false,
+   "secondary": [
+    "media_player.demo_kueche",
+    "cover.demo_garage"
+   ],
+   "temp": null
+  }
+ },
+ "synthetic": true,
+ "system": {
+  "lowBattery": [],
+  "restored": [],
+  "securityUpdates": [],
+  "unavailableByIntegration": {},
+  "updates": []
+ },
+ "tier": "small",
+ "v": 2,
+ "views": [
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "home",
+   "path": "home",
+   "subview": false,
+   "summary": [],
+   "title": "view.home",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "security",
+   "path": "security",
+   "subview": false,
+   "summary": [],
+   "title": "view.security",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "media",
+   "path": "media",
+   "subview": false,
+   "summary": [],
+   "title": "view.media",
+   "type": "sections"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "weather",
+   "path": "weather",
+   "subview": false,
+   "summary": [],
+   "title": "view.weather",
+   "type": "panel"
+  },
+  {
+   "adminOnly": false,
+   "folded": false,
+   "id": "wall",
+   "path": "wand",
+   "subview": true,
+   "summary": [],
+   "title": "view.wall",
+   "type": "panel"
+  }
+ ]
+}

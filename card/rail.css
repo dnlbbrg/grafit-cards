@@ -1,0 +1,59 @@
+/* rail, dial, word row, option list (contracts 10.2): track, fill and thumb; command groups as key-style buttons */
+.rail-w{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:0;min-inline-size:0}
+.rail-l{display:none;color:var(--gr);font-size:15px}
+.rail-fig{min-width:3ch;grid-column:2;grid-row:1;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);text-align:end;white-space:nowrap}
+.rail-w.full .rail-l{display:block;grid-column:1;grid-row:1}
+.rail-w.full .rail-fig{font-size:17px}
+.rail-w.full .rail{grid-column:1/-1;grid-row:2}
+/* one group gap in the sheet: the rail box carries 8 px of air below its thumb, so what follows a full rail moves up by that */
+.rail-w.full + *{margin-top:-8px}
+.rail-w.full + .sh-foot{margin-top:0}
+/* track colour: the ink mixed into the surface, at least 3:1 against --bg and --cap in the light palettes (tests/rail-light.test.mjs).
+   The dark palettes keep it quiet: 3:1 at most to the surface and darker than the signal fill */
+.rail{position:relative;grid-column:1;grid-row:1;height:44px;min-width:120px;box-sizing:border-box;touch-action:pan-y;cursor:pointer;outline-offset:2px;user-select:none;-webkit-user-select:none;--th:28px;--rail-track:color-mix(in srgb,var(--ink) 66%,var(--bg))}
+.screen[data-palette=grafit-day] .rail,.screen[data-palette=grafit-evening] .rail{--rail-track:color-mix(in srgb,var(--ink) 48%,var(--bg))}   /* light: clearly paler than the signal fill, still 3:1 */
+.screen[data-palette=grafit-dark] .rail,.screen[data-palette=grafit-night] .rail{--rail-track:color-mix(in srgb,var(--ink) 30%,var(--bg))}
+.rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:12px;margin-top:-6px;border-radius:6px;background:var(--rail-track)}
+.rail-fill{position:absolute;left:0;top:50%;height:12px;margin-top:-6px;width:calc(var(--th) / 2 + (100% - var(--th)) * var(--f,0));border-radius:6px;background:var(--signal);transition:width .3s var(--ease,ease)}
+.rail-thumb{position:absolute;left:var(--v,0%);top:50%;width:var(--th);height:var(--th);margin-top:calc(var(--th) / -2);transform:translateX(calc(var(--v,0%) * -1));box-sizing:border-box;border-radius:50%;background:var(--cap);border:3px solid var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .3s var(--ease,ease),transform .3s var(--ease,ease)}
+.rail.ct::before{background:linear-gradient(90deg,#ff9f3d,#ffe9c4 50%,#a8cbff);box-shadow:0 0 0 1px var(--rail-track)}
+.rail.ct .rail-fill{display:none}
+.rail.off{opacity:.45;cursor:default;touch-action:auto}
+.rail.off .rail-fill,.rail.off .rail-thumb{display:none}
+.rail.drag .rail-fill,.rail.drag .rail-thumb{transition:none}
+.rail:focus-visible,.dial-face:focus-visible,.word:focus-visible,.opt:focus-visible{outline:2px solid var(--signal)}
+.rail:focus-visible{outline-offset:2px}
+/* the members of a light group: one even grid over the full sheet width (auto-fit stretches a short row, four keys make two by two) */
+.sheet .sh-body>.sh-keys{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.sheet .sh-body>.sh-keys:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.dial{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3,12px)}
+.dial-face{position:relative;width:200px;max-width:100%;aspect-ratio:1;touch-action:pan-y;outline-offset:4px}
+.dial-face svg{position:absolute;inset:0;width:100%;height:100%}
+.dial .tick{stroke:var(--tick,var(--line-s));stroke-width:.8}
+.dial .tick.major{stroke-width:1.2}
+.dial .tick.lit{stroke:var(--ink)}
+.dial .cur{stroke:var(--signal);stroke-width:1.6}
+.dial .rng{stroke:var(--ink);stroke-width:1.6}
+.dial-fig{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dial-cur{position:absolute;left:0;right:0;top:66%;text-align:center;color:var(--gr);font-variant-numeric:tabular-nums}
+.dial-keys{display:flex;gap:var(--sp-3,12px)}
+.dial-key{min-width:56px;min-height:48px;font-size:24px}
+.words,.opts{display:grid;gap:8px;min-inline-size:0;align-self:stretch;width:100%}
+.words-l{color:var(--gr);font-size:15px}
+.word-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:8px}
+.word{appearance:none;box-sizing:border-box;min-height:48px;padding:8px 12px;font:inherit;font-weight:550;color:var(--ink);background:var(--cap);border:1px solid var(--line);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+li>.word{overflow-wrap:anywhere}   /* free text (a todo item, a URL) may break anywhere; mode labels in a .word-g break only at a space or after a slash */
+.word:disabled{color:var(--gr);cursor:default;transform:none}
+.word:disabled:not(.on){opacity:.55}   /* an action with nothing to do (Stopp on a closed cover): dimmed, on the plain fill, so it never looks like the selected (tonal) button */
+.word.on:disabled{background:var(--well)}   /* the selected one of a pair: tonal */
+.word:active{transform:translateY(1px)}
+.word.wi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-inline:6px;overflow-wrap:normal}   /* a labelled icon button: the icon above the word, the word whole on one line (never broken inside), one height in a row */
+.word.wi span{white-space:nowrap}
+.word.wi svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.word.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:650}
+.opt-list{display:grid;max-height:calc(5.5 * 49px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px;background:var(--cap)}
+.opt{appearance:none;display:grid;grid-template-columns:minmax(0,1fr) 1.5em;align-items:center;gap:8px;min-height:48px;padding:8px 14px;text-align:start;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line-s);cursor:pointer;overflow-wrap:anywhere}
+.opt:first-child{border-top:0}
+.opt.on{font-weight:650;background:var(--well)}
+.opt-ck{color:var(--signal);font-weight:700;text-align:center}
+@media (forced-colors:active){.rail::before{background:ButtonText}.rail-fill{background:Highlight}.rail-thumb{border-color:ButtonText;background:Canvas}.rail:focus-visible,.dial-face:focus-visible{outline-color:Highlight}.dial .tick{stroke:ButtonText}.dial .tick.lit{stroke:Highlight}.word.on{background:Highlight;color:HighlightText}}
