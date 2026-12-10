@@ -80,6 +80,35 @@ const numOf = v => {
   if (typeof v === 'string') v = v.trim() === '' ? NaN : Number(v);
   return typeof v === 'number' && Number.isFinite(v) ? v : null;
 };
+// battery rule (one for every surface): a battery sensor's charge 0..100, a battery binary sensor's "on" (low) as 0 and "off" as 100,
+// anything else (unavailable, text, out of range, another device class) is null
+const BATTERY_LOW_PCT = 15;
+// phones are charged daily; evcc reads cars and storage
+// a state of charge is storage, not a battery to change: "SoC", "state of charge", "Ladezustand", "Energiezustand", "evcc" and the platform "mobile_app" as whole words (the platform joins the words)
+const BATTERY_STORE_RX = /\b(?:soc|state\s+of\s+charge|ladezustand|energiezustand|evcc|mobile\s+app)\b/i;
+// the device of a battery entity: the registry's, else a Battery Notes attribute device_id that names a known device
+const batteryDev = (hass, id, re) => {
+  const a = attr(hass?.states?.[id], 'device_id');
+  return (re || hass?.entities?.[id] || {}).device_id || (hass?.devices?.[a] ? a : null);
+};
+function batteryLevel(id, st) {
+  if (!st || attr(st, 'device_class') !== 'battery') return null;
+  const domain = String(id).split('.')[0];
+  if (domain === 'binary_sensor') return st.state === 'on' ? 0 : st.state === 'off' ? 100 : null;
+  if (domain !== 'sensor') return null;
+  const v = numOf(st.state);
+  return v !== null && v >= 0 && v <= 100 ? v : null;
+}
+// the state of charge sensors of the house storage (energy gauges): never a battery to change
+const batteryGauges = energy => new Set(energy ? [energy.soc, ...((energy.batteries || []).map(b => b && b.id))].filter(Boolean) : []);
+// a battery reading that is no battery to change: house storage gauges, phones, evcc, storage words, a device that also reports power or energy
+// shortcut: the power scan walks every entity per call, so callers only ask for batteries that are already low
+function batterySkip(hass, id, gauges, re = hass?.entities?.[id] || {}) {
+  const dev = batteryDev(hass, id, re), words = [id, attr(hass?.states?.[id], 'friendly_name'), re.name, re.platform].join('|').replace(/_/g, ' ');
+  const power = i => /(?:^|\s)(?:power|energy(?:_storage)?|[kMG]?Wh?)(?:\s|$)/.test(attr(hass.states[i], 'device_class') + ' ' + attr(hass.states[i], 'unit_of_measurement'));
+  return !!(gauges?.has(id) || BATTERY_STORE_RX.test(words)
+    || (dev && Object.entries(hass.entities || {}).some(([i, e]) => e.device_id === dev && power(i))));
+}
 // rule 3: a missing or odd supported_features counts as 0, so no feature bit is on
 const featureOn = (state, bit) => {
   const f = numOf(attr(state, 'supported_features'));

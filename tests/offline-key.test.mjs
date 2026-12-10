@@ -9,7 +9,7 @@ const moreInfoCalls = [];
 class FakeBase {}
 FakeBase.prototype.actions = {};
 const ctx = stubContext({ GrafitElement: FakeBase, moreInfo: (el, id) => moreInfoCalls.push(id), railHtml: m => `<div role="slider" data-rail="${m.id}"></div>`, wordRowHtml: m => `<div data-words="${m.label}"></div>` });
-const K = loadSrc(['00-util', '02-config', '03-i18n', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`), '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '16-sentence', '40-key', '43-kind-light'],
+const K = loadSrc(['00-util', '02-config', '03-i18n', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`), '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '15b-battery', '16-sentence', '40-key', '43-kind-light'],
   ['KEY_KINDS', 'commonAffix', 'keyStateHtml', 'keyFigure', 'entityName', 'entityState', 'actionOf', 'keyModel', 'keyHtml', 'runAction', 'HouseWorld', 'buildPlan', 'planCfgOf', 'STRINGS', 'missingKeys', 't', 'roomFacts'], ctx);
 const { KEY_KINDS, commonAffix, keyStateHtml, keyFigure, entityName, entityState, actionOf, keyModel, keyHtml, runAction, HouseWorld, buildPlan, planCfgOf, STRINGS, roomFacts } = K;
 

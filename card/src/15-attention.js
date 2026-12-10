@@ -13,7 +13,6 @@ const ATTN_VIEW = { alarm: 'security', hazard: 'security', label: 'home', lock_j
   battery_low: 'system', security_update: 'system', todo_due: 'agenda' };
 const ATTN_HAZARD_DC = ['smoke', 'gas', 'moisture', 'carbon_monoxide', 'co', 'safety'];
 const ATTN_DONE_STATES = ['finished', 'fertig', 'complete'];
-const ATTN_BATTERY_PCT = 15;
 const ATTN_DOORBELL_MS = 2 * 60 * 1000;
 const ATTN_APPLIANCE_MS = 30 * 60 * 1000;
 
@@ -46,7 +45,6 @@ function attentionItems(plan, hass, now, ctx) {
   };
   const away = c.phase === 'night' || !!c.nobodyHome;
   const since = st => Date.parse(st.last_changed);
-  const lows = [];
   for (const id of Object.keys(ents).sort()) {
     const st = states[id];
     if (!st) continue;
@@ -69,12 +67,8 @@ function attentionItems(plan, hass, now, ctx) {
     else if (domain === 'sensor' && ATTN_DONE_STATES.includes(String(s).toLowerCase()) && dc === 'enum') add('appliance_done', id);
   }
   const sys = (plan && plan.system) || {};
-  for (const id of new Set([...Object.keys(ents).filter(i => ents[i].kind === 'battery'), ...(sys.lowBattery || [])])) {
-    const v = parseFloat(states[id] && states[id].state);
-    if (v < ATTN_BATTERY_PCT) lows.push(id);
-  }
-  lows.sort();
-  if (lows.length) add('battery_low', lows[0], { n: lows.length });
+  const lows = lowBatteries(plan, hass);
+  if (lows.length) add('battery_low', lows[0].id, { n: lows.length, vars: { name: lows[0].name } });
   if (c.phase !== 'night' && c.screen !== 'eink') {
     for (const id of [...(sys.securityUpdates || [])].sort()) if (states[id] && states[id].state === 'on') add('security_update', id);
   }

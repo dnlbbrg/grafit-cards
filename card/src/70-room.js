@@ -3,6 +3,7 @@
 // the keys do not fit, the last cell becomes "+N" and opens a sheet with every key of the room. Fluid: the
 // column count follows the card's own width, the row count its height when the host gives one.
 // While arranging (arrange.md 8.3) the card shows every key in the stored order, with no "+N" and no live sort, and the keys are movable (keysArrange).
+// The header (name and reading) leads into the room: a link to the room sub-view, else a button to the sheet when keys are hidden (roomOpenKind).
 // Needs at call time: normalizeRoom, roomFacts, SENT, keyModel, keyHtml, keysArrange, orderMerge, Arrange, fillByRank, Shared, planCfgOf, Sheet, esc.
 
 const ROOM_FLOW_ROWS = 4;      // key rows when no height is known (a card of rows 'auto' is its content)
@@ -93,13 +94,26 @@ function roomNames(models) {
 // active keys first, then the rest in plan order, offline and unknown last: the keys in view say what the sentence says
 const roomRank = m => (m.offline || m.unknown ? 2 : m.on ? 0 : 1);
 
+// true when this dashboard has a sub-view for the room (spec 6.8): a Grafit view card (origin = view id), room views on, a real area.
+// 'section' is the origin the section strategy stamps (82-section-strategy.js): a normal HA dashboard, it has no room views.
+const roomHasView = (plan, room, origin, more) => !(more === 'sheet' || !origin || origin === 'section' || String(origin).startsWith('room-') ||
+  !plan || plan.tier === 'tiny' || plan.synthetic || !room || room.area_id === '_unassigned');
+
 // the sub-view of an area from a card of this dashboard (spec 6.8): `/<dashboard>/room-<area_id>`, null where there is none
 function roomViewPath(plan, room, origin, pathname, more) {
-  if (more === 'sheet' || !origin || origin.startsWith('room-') || !plan || plan.tier === 'tiny' || plan.synthetic || !room || room.area_id === '_unassigned') return null;
+  if (!roomHasView(plan, room, origin, more)) return null;
   const seg = String(pathname || '').split('/').filter(Boolean);
   if (!seg.length) return null;
   // two segments or more: dashboard and view; one: the dashboard itself on its first view
   return '/' + (seg.length > 1 ? seg.slice(0, -1) : seg).join('/') + '/room-' + room.area_id;
+}
+
+// where the room header leads (issue #5): 'view' when the dashboard has the room's sub-view, 'sheet' when it has none but the card hides
+// keys (the sheet shows them), null where there is nowhere else to go: a hand-built card, the room's own sub-view, the loose devices
+function roomOpenKind(plan, room, origin, more, rest) {
+  if (!origin || String(origin).startsWith('room-') || !room || room.area_id === '_unassigned') return null;
+  if (roomHasView(plan, room, origin, more)) return 'view';
+  return rest > 0 ? 'sheet' : null;
 }
 
 // the area with the most eligible entities, read from the registries directly (the plan threw); null when there is no area
@@ -218,8 +232,20 @@ class GrafitRoom extends GrafitElement {
     const read = parts[0] || parts[1]
       ? `<span class="rm-read">${parts[0] ? `<span>${esc(parts[0])}</span>` : ''}${parts[0] && parts[1] ? '<span class="rm-sep"> \u00b7 </span>' : ''}${parts[1] ? `<span class="rm-hum">${esc(parts[1])}</span>` : ''}</span>`
       : '';
+    // the header leads into the room (issue #5): never while arranging (the card is inert, cards and keys are lifted) nor in the micro form ("+N" opens it there)
+    let open = !this._arr && !grid.compact ? roomOpenKind(plan, room, cfg.origin, cfg.more, rest) : null;
+    // a strategy preview (_pv) has no real path; anywhere else the link names its target, so a modified click opens it in a new tab
+    const href = open === 'view' && !this._pv ? roomViewPath(plan, room, cfg.origin, typeof location !== 'undefined' ? location.pathname : '', cfg.more) : null;
+    if (open === 'view' && !this._pv && !href) open = rest > 0 ? 'sheet' : null;   // no dashboard segment in the path: the sheet rule
+    const name = `<h3 class="rm-title">${esc(title)}${open ? '<span class="rm-chev" aria-hidden="true"></span>' : ''}</h3>${read}`;
+    const attrs = `data-a="room-more" data-p="${esc(room.area_id)}" data-k="rm-open"`;
+    const head = open === 'view'
+      ? `<a class="rm-open" ${attrs}${href ? ` href="${esc(href)}"` : ''} aria-label="${esc(t('roomnav.open_aria', { room: title }))}">${name}</a>`
+      : open === 'sheet'
+        ? `<div class="rm-open" role="button" tabindex="0" ${attrs} aria-label="${esc(t('roomnav.sheet_aria', { room: title }))}">${name}</div>`
+        : name;
     return {
-      head: `<h3 class="rm-title">${esc(title)}</h3>${read}`,
+      head,
       // the loose devices say what they are and where to give them a room (the link is the one of the setup wizard)
       sent: loose
         ? `<p>${esc(t('room.unassigned_note'))}</p><button class="rm-more" type="button" data-a="nav" data-p="/config/areas">${esc(t('strategy.assign_areas'))}</button>`

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { loadSrc, stubContext } from './lib/load.mjs';
 
 const S = loadSrc(['08-demo-world', '08-demo', '08-house-family', '08-house-messy', '08-house-sensors', '08-house-estate',
-  '12-classify', '40-key', '15-attention', '16-sentence'], ['demoWorld', 'classify', 'attentionItems', 'attentionLine', 'nightAllClosed', 'missingKeys', 't'], stubContext());
+  '12-classify', '40-key', '15-attention', '15b-battery', '16-sentence'], ['demoWorld', 'classify', 'attentionItems', 'attentionLine', 'nightAllClosed', 'missingKeys', 't'], stubContext());
 const now = new Date(2026, 10, 24, 22, 30);
 const clone = o => JSON.parse(JSON.stringify(o));
 const world = id => clone(S.demoWorld(id, { now }).hass);
@@ -129,6 +129,18 @@ test('batteries collapse into one clause; security updates skip night and e-ink;
   assert.equal(kinds(day).filter(k => ['label', 'battery_low', 'security_update', 'todo_due'].includes(k)).join(), 'label,battery_low,security_update,todo_due');
 });
 
+test('the named battery is the weakest one, not the first id', () => {
+  const h = world('sensors');
+  for (const st of Object.values(h.states)) if (st.attributes.device_class === 'battery') st.state = '80';
+  put(h, 'sensor.a_battery', '9', { friendly_name: 'Door sensor Batterie', device_class: 'battery' });
+  put(h, 'sensor.z_battery', '3', { friendly_name: 'Zeta sensor', device_class: 'battery' });
+  const plan = planOf(h);
+  const [bat] = run(h, {}, plan).filter(i => i.kind === 'battery_low');
+  assert.equal(bat.entity, 'sensor.z_battery');
+  assert.equal(bat.vars.name, 'Zeta sensor');
+  assert.equal(S.attentionLine('en', [{ ...bat, n: 1 }]).text, 'Battery low: Zeta sensor.');
+});
+
 test('night "Alles zu." needs every lock and opening closed and at least one present', () => {
   const h = world('family');
   const plan = planOf(h);
@@ -205,4 +217,14 @@ test('names lose the area word; a long or model-number name falls back to the ki
   assert.equal(S.attentionLine('de', [by('lock.x200')]).text, 'Eine Tür klemmt.');
   assert.equal(S.attentionLine('en', [by('lock.x200')]).text, 'A door is jammed.');
   assert.equal(S.attentionLine('de', [by('lock.garage_door')]).text, 'Door klemmt.');
+});
+
+test('rain sensor is no hazard, a leak sensor still is', () => {
+  const h = world('sensors');
+  assert.equal(h.states['binary_sensor.pool_weather_raining'].state, 'on');
+  put(h, 'binary_sensor.cellar_leak', 'on', { device_class: 'moisture', friendly_name: 'Wassermelder Keller' });
+  const items = run(h), hazards = items.filter(i => i.kind === 'hazard');
+  assert.equal(hazards.length, 1);
+  assert.ok(S.attentionLine('de', items).text.startsWith('Gefahr: Wassermelder'));
+  assert.ok(!JSON.stringify(items).includes('pool_weather'));
 });

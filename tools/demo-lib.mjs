@@ -105,11 +105,12 @@ export async function applyState(page, s) {
 
 // Provenance of a rendered image: appends {path, sha256, command, demo: true} to out/render-manifest.json (a JSON array,
 // one entry per path). Only demo renders call it, so an image that is not in the manifest did not come from the demo world.
-export function recordRender(file, command, manifest = `${ROOT}out/render-manifest.json`) {
+// The video cards pass { demo: false, video: <id> }: a published YouTube thumbnail, not a screenshot of a house.
+export function recordRender(file, command, manifest = `${ROOT}out/render-manifest.json`, fields = {}) {
   const list = existsSync(manifest) ? JSON.parse(readFileSync(manifest, 'utf8')) : []
   const abs = resolve(file), rel = relative(ROOT, abs)
   const path = rel.startsWith('..') ? abs : rel
-  const entry = { path, sha256: createHash('sha256').update(readFileSync(abs)).digest('hex'), command, demo: true }
+  const entry = { path, sha256: createHash('sha256').update(readFileSync(abs)).digest('hex'), command, demo: true, ...fields }
   mkdirSync(dirname(manifest), { recursive: true })
   writeFileSync(manifest, JSON.stringify([...list.filter(e => e.path !== path), entry], null, 2) + '\n')
 }

@@ -32,7 +32,7 @@ test('no import.meta and no seed names are left', () => {
   const defined = [...text.matchAll(/customElements\.define\('([^']+)'/g)].map(m => m[1]);
   assert.deepEqual(defined, []);
   const tags = [...text.match(/const REGISTER_ELEMENTS = \[([^]*?)\n\];/)[1].matchAll(/\['([^']+)'/g)].map(m => m[1]);
-  assert.equal(tags.length, 13);   // includes grafit-form-editor, grafit-columns, the arrange bar and the setup dialog
+  assert.equal(tags.length, 14);   // includes grafit-cameras, grafit-form-editor, grafit-columns, the arrange bar and the setup dialog
   assert.ok(tags.every(tag => /^(grafit-|ll-strategy-)/.test(tag)));
   assert.ok(!text.includes('CARD_BASE'));
 });

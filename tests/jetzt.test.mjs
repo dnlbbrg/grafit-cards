@@ -234,7 +234,7 @@ test('a scene shows its second line while it runs: Läuft for a script, An for a
 // ---------- Home blocks from the household plan (attention, lead, keys, Jetzt an, wall arrangements) ----------
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors'];
 const H = loadSrc(['00-util', '02-config', '05-motion', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`),
-  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '16-sentence', '18-base', '20-jetzt', '40-key', '41-rail', '43-kind-light', '44-kind-cover',
+  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '15b-battery', '16-sentence', '18-base', '20-jetzt', '40-key', '41-rail', '43-kind-light', '44-kind-cover',
   '45-kind-climate', '46-kind-security', '48-kind-misc', '49-kind-media', '84-layout'],
 ['HomeView', 'Jetzt', 'capEnd', 'sameName', 'subLine', 'srcCap', 'dateShort', 'glue', 'wholeDeg', 'Data', 'HouseWorld', 'buildPlan', 'sizeOf', 'homeTabs', 'homeReading', 'HOME_TAB_WORD', 'JETZT_ACTIONS', 'GrafitElement', 'STRINGS', 'missingKeys', 't', 'plural', 'tr'],
 stubContext({ morph() {} }));
@@ -264,6 +264,21 @@ test('attention: a jammed lock becomes the sentence, a tap opens the security vi
   assert.match(h, /^<a class="attn" data-k="attn" data-a="nav" data-p="security" href="security">/);
   assert.match(h, /Haustür/);
   assert.equal(home(plan).homeAttention(rctx(lockHass('locked'), plan)), '');
+});
+
+const batPlan = () => lockPlan({ entities: { 'sensor.door_battery': { id: 'sensor.door_battery', kind: 'battery', labels: [], cfg: null }, 'lock.door': { id: 'lock.door', kind: 'lock', labels: [], cfg: null } } });
+const batHass = (lock = 'locked') => ({ states: { ...lockHass(lock).states, 'sensor.door_battery': { entity_id: 'sensor.door_battery', state: '6', attributes: { device_class: 'battery', friendly_name: 'Haustür Batterie' }, last_changed: HNOW.toISOString() } }, entities: {} });
+
+test('attention: a battery line opens the battery sheet, plain text on e-ink, a lock before it keeps the link', () => {
+  const plan = batPlan();
+  const h = home(plan).homeAttention(rctx(batHass(), plan));
+  assert.match(h, /^<a class="attn" data-k="attn" data-a="batteries" role="button" tabindex="0" aria-haspopup="dialog">/);
+  assert.doesNotMatch(h, /href=|data-p=/);
+  assert.match(h, /Batterie schwach: Haustür\./);
+  const ink = home(plan).homeAttention(rctx(batHass(), plan, { screen: 'eink' }));
+  assert.match(ink, /^<p class="attn" data-k="attn">/);
+  assert.doesNotMatch(ink, /data-a/);
+  assert.match(home(plan).homeAttention(rctx(batHass('jammed'), plan)), /^<a class="attn" data-k="attn" data-a="nav" data-p="security" href="security">/);
 });
 
 test('attention: only an alarm makes the band, and the line follows the language', () => {
@@ -530,7 +545,7 @@ test('keys per row: a wall keeps 9.5 body sizes per key, a card follows the size
   assert.match(el.homeKeys(rctx(hass, plan, { w: 1280, h: 800 }), 1), /<div class="homekeys" style="--per-row:\d+(;--fill:\d+)?">/);
 });
 
-test('acting elements: every data-a of the Home regions sits on a button or a link with an href', () => {
+test('acting elements: every data-a of the Home regions sits on a button, a link with an href or a keyboard reachable role=button link', () => {
   const bad = [];
   for (const id of HOUSES) {
     const hass = world(id), plan = planOf(hass), el = home(plan);
@@ -538,7 +553,7 @@ test('acting elements: every data-a of the Home regions sits on a button or a li
       const r = el.homeRegions(rctx(hass, plan, { phase, host, screen: host === 'wall' ? 'wall' : 'ha', h: host === 'wall' ? 800 : null }));
       for (const [k, html] of Object.entries(r)) for (const m of html.matchAll(/<(\w+)\b([^>]*\bdata-a="[^"]*"[^>]*)>/g)) {
         const [, tag, attrs] = m;
-        if (!(tag === 'button' || (tag === 'a' && /\bhref="/.test(attrs)))) bad.push(`${id} ${phase} ${host} ${k}: <${tag} ${attrs.slice(0, 60)}>`);
+        if (!(tag === 'button' || (tag === 'a' && (/\bhref="/.test(attrs) || (/\brole="button"/.test(attrs) && /\btabindex="0"/.test(attrs)))))) bad.push(`${id} ${phase} ${host} ${k}: <${tag} ${attrs.slice(0, 60)}>`);
       }
     }
   }

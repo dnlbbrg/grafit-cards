@@ -55,5 +55,26 @@ test('sensors: names come from the strings, ids are unique, a battery is low', (
   const ids = HOUSES.sensors.entities.map(e => e.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(Object.values(hass.states).every(s => s.attributes.friendly_name && !/\{\w+\}|undefined/.test(s.attributes.friendly_name)));
-  assert.ok(Number(hass.states['sensor.cellar_window_battery'].state) < 15);
+  const low = ['sensor.cellar_window_battery', 'sensor.office_motion_battery'];
+  for (const id of low) assert.ok(Number(hass.states[id].state) < 15, id);
+  assert.equal(hass.states['binary_sensor.living_smoke_battery'].state, 'on');
+  assert.equal(hass.states['sensor.office_door_battery'].state, '15', 'exactly at the threshold, so not low');
+  assert.equal(hass.devices.dev_sensors_office_motion.area_id, 'office');
+});
+
+test('sensors: the real house shapes (Battery Notes twins, power stations, template gauge, rain sensor)', () => {
+  const plat = id => hass.entities[id].platform, at = (id, k) => hass.states[id].attributes[k];
+  assert.equal(plat('sensor.pusher_battery'), 'switchbot');
+  assert.equal(plat('sensor.pusher_battery_plus'), 'battery_notes');
+  assert.equal(plat('binary_sensor.pusher_battery_plus_low'), 'battery_notes');
+  assert.equal(at('sensor.pusher_battery_plus', 'battery_type_and_quantity'), 'CR2');
+  assert.equal(at('sensor.cellar_battery_plus', 'battery_type'), 'CR2032');
+  assert.equal(at('sensor.cellar_battery_plus', 'device_id'), 'dev_sensors_cellar');
+  assert.equal(plat('sensor.battery_total_soc'), 'template');
+  assert.equal(hass.entities['sensor.battery_total_soc'].device_id, null);
+  assert.ok(hass.devices.dev_sensors_station1.area_id && hass.devices.dev_sensors_station2.area_id);
+  assert.equal(hass.states['sensor.station1_power'].attributes.device_class, 'power');
+  assert.equal(hass.states['binary_sensor.pool_weather_raining'].state, 'on');
+  assert.equal(at('binary_sensor.pool_weather_raining', 'device_class'), 'moisture');
+  assert.equal(hass.states['sensor.office_door_battery'].state, '15');
 });

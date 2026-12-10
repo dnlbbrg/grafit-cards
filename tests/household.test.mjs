@@ -157,7 +157,7 @@ test('G7 sensors: nothing controllable, reading rooms, reading keys', () => {
   assert.deepEqual(p.rooms.living.air, ['sensor.living_co2']);
   assert.deepEqual(p.home.persons.sort(), ['person.jonas', 'person.mia']);
   assert.ok(p.views.some(v => v.id === 'energy') && p.views.some(v => v.id === 'system'), 'Energie and Haus are generated as usual');
-  assert.deepEqual(p.system.lowBattery, ['sensor.cellar_window_battery']);
+  assert.deepEqual([...p.system.lowBattery].sort(), ['binary_sensor.living_smoke_battery', 'binary_sensor.pusher_battery_plus_low', 'sensor.cellar_battery', 'sensor.cellar_battery_plus', 'sensor.cellar_window_battery', 'sensor.office_motion_battery', 'sensor.pusher_battery', 'sensor.pusher_battery_plus']);
   assert.equal(p.system.updates.length, 4);
   assert.equal(p.home.energy.src, 'prefs');
 });
@@ -484,6 +484,16 @@ test('system: updates with security notes, unavailable per integration, low batt
   assert.deepEqual(p.system.unavailableByIntegration, { zigbee: 1 });
   assert.equal(p.views.find(v => v.id === 'system').adminOnly, true);
   assert.equal(p.counts.never, 3);
+});
+
+test('system: the house storage gauge, a mobile_app battery and out of range readings are no low battery', () => {
+  const states = [...base(), ['sensor.house_soc', '10', { device_class: 'battery' }, { area_id: 'a1' }], ['sensor.pixel_battery', '5', { device_class: 'battery' }, { area_id: 'a1', platform: 'mobile_app' }],
+    ['sensor.neg_battery', '-3', { device_class: 'battery' }, { area_id: 'a1' }], ['sensor.door_battery', '14.9', { device_class: 'battery' }, { area_id: 'a1' }],
+    ['sensor.edge_battery', '15', { device_class: 'battery' }, { area_id: 'a1' }]];
+  const energy = { home: null, grid: null, invGrid: false, solar: [], solarTotal: null, battery: null, invBatt: false, soc: 'sensor.house_soc', batteries: [] };
+  const p = plan(mk({ states, areas: A('a1', 'a2') }), { energy });
+  assert.equal(p.home.energy && p.home.energy.soc, 'sensor.house_soc', 'the gauge is the configured SoC');
+  assert.deepEqual(p.system.lowBattery, ['sensor.door_battery']);
 });
 
 test('labels: phase labels become phases, label names map when the label registry is known, wall and favourites', () => {

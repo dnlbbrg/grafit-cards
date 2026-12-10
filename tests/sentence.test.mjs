@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSrc } from './lib/load.mjs';
 
-const { roomFacts, mastheadFacts, nightFacts, sentence: sentenceBound, classify } = loadSrc(['12-classify', '15-attention', '16-sentence', '40-key'],
+const { roomFacts, mastheadFacts, nightFacts, sentence: sentenceBound, classify } = loadSrc(['12-classify', '15-attention', '15b-battery', '16-sentence', '40-key'],
   ['roomFacts', 'mastheadFacts', 'nightFacts', 'sentence', 'classify']);
 
 // the older tests read plain spaces before words (the binding of a percentage was already pinned); the binding test below reads the raw text

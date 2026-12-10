@@ -3,16 +3,17 @@
  "counts": {
   "byKind": {
    "air": 1,
-   "battery": 1,
+   "battery": 10,
    "contact": 3,
    "humidity": 3,
+   "measure": 3,
    "meter": 2,
    "person": 2,
    "temp": 3
   },
   "calendars": 0,
   "floors": 1,
-  "hidden": 0,
+  "hidden": 1,
   "never": 15,
   "rooms": 3,
   "unassignedDevices": 0,
@@ -27,6 +28,19 @@
    "group": null,
    "id": "binary_sensor.front_door",
    "kind": "contact",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.living_smoke_battery": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "binary_sensor.living_smoke_battery",
+   "kind": "measure",
    "labels": [],
    "phases": null,
    "primary": false,
@@ -59,6 +73,32 @@
    "rank": 10,
    "secondaryOf": null
   },
+  "binary_sensor.pool_weather_raining": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "binary_sensor.pool_weather_raining",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "binary_sensor.pusher_battery_plus_low": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "binary_sensor.pusher_battery_plus_low",
+   "kind": "measure",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
   "person.jonas": {
    "area_id": null,
    "cfg": null,
@@ -79,6 +119,45 @@
    "group": null,
    "id": "person.mia",
    "kind": "person",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.battery_total_soc": {
+   "area_id": null,
+   "cfg": null,
+   "floor_id": null,
+   "group": null,
+   "id": "sensor.battery_total_soc",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.cellar_battery": {
+   "area_id": "cellar",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.cellar_battery",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.cellar_battery_plus": {
+   "area_id": "cellar",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.cellar_battery_plus",
+   "kind": "battery",
    "labels": [],
    "phases": null,
    "primary": false,
@@ -176,6 +255,19 @@
    "rank": 10,
    "secondaryOf": null
   },
+  "sensor.office_door_battery": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.office_door_battery",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
   "sensor.office_humidity": {
    "area_id": "office",
    "cfg": null,
@@ -183,6 +275,19 @@
    "group": null,
    "id": "sensor.office_humidity",
    "kind": "humidity",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.office_motion_battery": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.office_motion_battery",
+   "kind": "battery",
    "labels": [],
    "phases": null,
    "primary": false,
@@ -202,6 +307,32 @@
    "rank": 10,
    "secondaryOf": null
   },
+  "sensor.pusher_battery": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.pusher_battery",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.pusher_battery_plus": {
+   "area_id": "office",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.pusher_battery_plus",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
   "sensor.solar_yield": {
    "area_id": null,
    "cfg": null,
@@ -209,6 +340,32 @@
    "group": null,
    "id": "sensor.solar_yield",
    "kind": "meter",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.station1_battery": {
+   "area_id": "cellar",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.station1_battery",
+   "kind": "battery",
+   "labels": [],
+   "phases": null,
+   "primary": false,
+   "rank": 10,
+   "secondaryOf": null
+  },
+  "sensor.station2_average_soc": {
+   "area_id": "living",
+   "cfg": null,
+   "floor_id": "main",
+   "group": null,
+   "id": "sensor.station2_average_soc",
+   "kind": "battery",
    "labels": [],
    "phases": null,
    "primary": false,
@@ -236,7 +393,12 @@
    ]
   }
  ],
- "hidden": [],
+ "hidden": [
+  {
+   "entity_id": "sensor.station1_power",
+   "reason": "category"
+  }
+ ],
  "home": {
   "arranged": false,
   "calendars": [],
@@ -362,7 +524,7 @@
   "wallArea": null,
   "weather": null
  },
- "key": "e30.d3.a3.f1.s30.fc591505",
+ "key": "e43.d7.a3.f1.s43.b53b1fb6",
  "provisional": [],
  "roomOrder": [
   "living",
@@ -483,7 +645,14 @@
  "synthetic": false,
  "system": {
   "lowBattery": [
-   "sensor.cellar_window_battery"
+   "sensor.office_motion_battery",
+   "binary_sensor.living_smoke_battery",
+   "sensor.cellar_window_battery",
+   "sensor.pusher_battery",
+   "sensor.pusher_battery_plus",
+   "binary_sensor.pusher_battery_plus_low",
+   "sensor.cellar_battery",
+   "sensor.cellar_battery_plus"
   ],
   "restored": [],
   "securityUpdates": [],

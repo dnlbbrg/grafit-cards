@@ -377,6 +377,18 @@ function normalizeGlance(raw) {
     ...cfgPlanKeys(raw, unknown), ...cfgLook(raw, unknown), origin: cfgOrigin(raw, unknown), unknown };
 }
 
+// grafit-cameras: the camera images of one room (area) or one floor, else the house grouped by room. The card itself asks for
+// cameras: `cameras` defaults to true here, only `cameras: false` turns them off (the strategy always writes it explicitly).
+function normalizeCameras(raw) {
+  const unknown = [];
+  raw = cfgTop(raw, [...CFG_LOOK_KEYS, 'area', 'floor', 'hide', ...CFG_PLAN_KEYS], unknown, t('err.config_path', undefined, uiLang()));
+  const id = k => cfgSoft(raw[k], k, unknown, null, x => typeof x === 'string' && x !== '');
+  const plan = cfgPlanKeys(raw, unknown);
+  return { area: id('area'), floor: id('floor'), hide: cfgTexts(raw.hide, 'hide', unknown), ...plan,
+    cameras: raw.cameras == null ? true : plan.cameras,
+    ...cfgLook(raw, unknown), origin: cfgOrigin(raw, unknown), unknown };
+}
+
 function normalizeMedia(raw) {
   const unknown = [];
   raw = cfgTop(raw, [...CFG_LOOK_KEYS, 'players', 'favorites', 'volume_start', 'volume_step'], unknown, t('err.config_path', undefined, uiLang()));

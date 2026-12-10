@@ -20,7 +20,6 @@ Object.assign(STRINGS.en, {
   'view.group.other': 'More',
   'view.updates_n': { one: '{n} update available', other: '{n} updates available' },
   'view.unavailable_n': '{integration}: {n} unavailable',
-  'view.battery_n': { one: '{n} battery low', other: '{n} batteries low' },
   'wx.sunrise': 'Sunrise',
   'wx.sunset': 'Sunset',
 });

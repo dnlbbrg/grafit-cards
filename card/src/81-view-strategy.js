@@ -1,7 +1,7 @@
 // ---------- view strategy (contracts §16, spec §4.2, §6.8): builds the cards of one view when it opens ----------
 // The dashboard strategy (80) hands out lazy stubs; this one turns a stub's `strategy` into a LovelaceView. Every card
 // carries `_grafit_origin: <view id>` (spec §2.3). generate() never throws: any failure gives a view with one grafit-card.
-// Needs at call time: normalizeStrategy, planCfgOf, Shared, stratHass, STRAT_NOEXTRAS, lang, t, plural.
+// Needs at call time: normalizeStrategy, planCfgOf, Shared, stratHass, STRAT_NOEXTRAS, lang, t, plural, lowBatteries, batteryLabel, batteryValue.
 
 const VW_LOOK = ['screen', 'language', 'palette', 'font'];
 const VW_CARD_KEYS = ['include', 'exclude', 'switches', 'cameras', 'areas', 'layout', 'favorites_auto'];   // the strategy options a grafit-card reads for the same plan
@@ -10,6 +10,9 @@ const VW_GROUPS = [['light', ['light']], ['shading', ['cover', 'gate', 'valve']]
   ['media', ['player', 'tv']], ['security', ['lock', 'alarm', 'siren', 'camera', 'doorbell']]];
 const VW_CLIMATE = VW_GROUPS[2][1];
 const VW_SECURITY = ['lock', 'alarm', 'gate', 'contact', 'alarm-sensor', 'camera'];
+
+// the kinds the security glance reports on (GL_KINDS.security); a house with none of them gets no glance over its cameras
+const VW_WATCH = ['lock', 'alarm', 'gate', 'contact', 'alarm-sensor'];
 
 const VW_COLUMNS = 4;   // max_columns of every sections view (the HA default, set so a column_span has a known width)
 // span: how many columns the section takes (HA clamps it to the columns the screen has), 1 = no key
@@ -60,6 +63,17 @@ const vwRoomCards = (env, ids, extra) => ids.map(id => vwRoom(env, id, extra));
 const VW_FULL = { grid_options: { columns: 'full' } };
 const vwGlance = (env, topic) => vwCard(env, 'grafit-glance', { ...env.planKeys, topic, ...VW_FULL });
 // without room sub-views (room_views: false, tiny or synthetic plan) '+N' opens the room sheet instead
+// the plan room an area belongs to (merged areas count for their target), null when the area is no room
+const vwCamRoom = (plan, a) => (a && plan.rooms[a] ? a : (plan.roomOrder || []).find(r => (plan.rooms[r].merged || []).includes(a)) || null);
+// the cameras a view shows (D10): only with cameras: true or named in include ids (an area or label include alone does not), never on an e-ink screen; `area`: one room's cameras
+function vwCameras(env, area = null) {
+  const { plan, cfg } = env;
+  if (cfg.screen === 'eink') return [];
+  return Object.values(plan.entities).filter(pe => pe.kind === 'camera' && !pe.secondaryOf && (cfg.cameras === true || cfg.include.ids.includes(pe.id))
+    && (area == null || vwCamRoom(plan, pe.area_id) === area)).map(pe => pe.id);
+}
+// the camera card always says whether cameras are on: its own default is on (it is the ask), the strategy's is off
+const vwCamCard = (env, extra = {}) => vwCard(env, 'grafit-cameras', { ...env.planKeys, cameras: env.cfg.cameras === true, ...VW_FULL, ...extra });
 const vwRoom = (env, area, extra) => vwCard(env, 'grafit-room', { ...env.planKeys, area, ...(env.roomViews ? {} : { more: 'sheet' }), ...VW_FULL, ...extra });
 
 
@@ -98,8 +112,14 @@ const VW_VIEWS = {
     return vwView([vwHeader(vwGlance(env, 'climate')), ...(ids.length ? [vwColumns(vwRoomCards(env, ids, { kinds: VW_CLIMATE, climate: false, sentence: false }), env.cols)] : [])]);
   },
   security(env) {
-    const ids = vwWithLoose(env.plan, vwRoomsWith(env.plan, VW_SECURITY), VW_SECURITY);
-    return vwView([vwHeader(vwGlance(env, 'security')), ...(ids.length ? [vwColumns(vwRoomCards(env, ids, { kinds: VW_SECURITY, sentence: false }), env.cols)] : [])]);
+    const ids = vwWithLoose(env.plan, vwRoomsWith(env.plan, VW_SECURITY), VW_SECURITY), cams = vwCameras(env);
+    const watched = Object.values(env.plan.entities).some(pe => VW_WATCH.includes(pe.kind) && !pe.secondaryOf);
+    return vwView([
+      ...(watched || !cams.length ? [vwHeader(vwGlance(env, 'security'))] : []),
+      ...(ids.length ? [vwColumns(vwRoomCards(env, ids, { kinds: VW_SECURITY, sentence: false }), env.cols)] : []),
+      // the camera images of the house, grouped by room, one full-width card below the rooms (D10)
+      ...(cams.length ? [vwSection([vwCamCard(env)], VW_COLUMNS)] : []),
+    ]);
   },
   media(env) {
     const tvs = vwWithLoose(env.plan, vwRoomsWith(env.plan, ['tv']), ['tv']);
@@ -121,8 +141,15 @@ const VW_VIEWS = {
       const name = String(integration).replace(/[^\w.-]/g, '');
       lines.push(`[${t('view.unavailable_n', { n, integration: name }, lng)}](/config/integrations/integration/${name})`);
     }
-    if (system.lowBattery.length) lines.push(`[${plural('view.battery_n', system.lowBattery.length, undefined, lng)}](/config/entities)`);
-    return vwView([vwSection([{ type: 'markdown', content: lines.map(l => `- ${l}`).join('\n') }])]);
+    const cards = [];
+    if (lines.length) cards.push({ type: 'markdown', content: lines.map(l => `- ${l}`).join('\n') });
+    // the low batteries from the live states: HA's own entities card on a real house (live charge, tap opens more-info),
+    // a markdown list in the demo (HA cannot show demo entities); markdown characters never reach the list
+    const lows = lowBatteries(env.plan, env.hass, lng), title = t('battery.list', undefined, lng);
+    if (lows.length && !env.demo) cards.push({ type: 'entities', title, entities: lows.map(b => ({ entity: b.id, name: batteryLabel(b) })) });
+    else if (lows.length) cards.push({ type: 'markdown', content: `**${title}**\n${lows.map(b => `- ${batteryLabel(b).replace(/[\\`*_[\]()#<>|]/g, '')}: ${batteryValue(b, lng)}`).join('\n')}` });
+    if (!cards.length) cards.push({ type: 'markdown', content: t('battery.none', undefined, lng) });
+    return vwView([vwSection(cards)]);
   },
 };
 
@@ -140,7 +167,10 @@ function vwRoomView(env, areaId) {
     cards.push(vwHeading(t(`view.group.${g}`, undefined, lng), undefined, 'subtitle'), vwRoom(env, areaId, { kinds, sentence: false, climate: false }));
   }
   if (room.automations.length) cards.push({ type: 'entities', title: t('view.automations', undefined, lng), entities: room.automations.slice() });
-  return vwView([vwSection(cards)]);
+  const sections = [vwSection(cards)];
+  // the room's camera images beside its keys (two columns where the screen has them, under them on a phone)
+  if (vwCameras(env, areaId).length) sections.push(vwSection([vwCamCard(env, { area: areaId })], 2));
+  return vwView(sections);
 }
 
 class GrafitViewStrategy extends GBase {
@@ -161,7 +191,7 @@ class GrafitViewStrategy extends GBase {
       for (const k of VW_CARD_KEYS) if (options[k] != null) planKeys[k] = options[k];
       if (options.favorites != null) planKeys.plan_favorites = options.favorites;   // a card's own `favorites` are media favourites
       const cardKeys = { ...cfg.home, ...planKeys };
-      const env = { id, options, look, plan, cols: { flow: cfg.layout.flow === true, origin: id }, hass, demo: !!cfg.demo, cardKeys, planKeys, roomViews: cfg.room_views && plan.tier !== 'tiny' && !plan.synthetic, lng: lang(hass, cfg), admin: !(hass.user && hass.user.is_admin === false) };
+      const env = { id, options, cfg, look, plan, cols: { flow: cfg.layout.flow === true, origin: id }, hass, demo: !!cfg.demo, cardKeys, planKeys, roomViews: cfg.room_views && plan.tier !== 'tiny' && !plan.synthetic, lng: lang(hass, cfg), admin: !(hass.user && hass.user.is_admin === false) };
       const build = id.startsWith('room-') ? () => vwRoomView(env, id.slice(5)) : VW_VIEWS[id] && (() => VW_VIEWS[id](env));
       const view = build && build();
       if (view && (view.type === 'panel' || view.sections.length)) return view;

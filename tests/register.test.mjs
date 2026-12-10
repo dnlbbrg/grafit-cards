@@ -25,7 +25,7 @@ const load = ({ lang = 'en', customStrategies, registered = [], cards } = {}) =>
   return { defined, window };
 };
 
-const TAGS = ['grafit-card', 'grafit-room', 'grafit-key', 'grafit-glance', 'grafit-media', 'grafit-columns', 'grafit-strategy-editor', 'grafit-form-editor',
+const TAGS = ['grafit-card', 'grafit-room', 'grafit-key', 'grafit-glance', 'grafit-media', 'grafit-cameras', 'grafit-columns', 'grafit-strategy-editor', 'grafit-form-editor',
   'll-strategy-dashboard-grafit', 'll-strategy-view-grafit', 'll-strategy-section-grafit-room', 'grafit-arrange-bar', 'grafit-setup-dialog'];
 
 test('every card, editor and strategy tag is defined once with a constructor', () => {

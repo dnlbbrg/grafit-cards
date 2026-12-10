@@ -39,9 +39,9 @@ class HouseWorld {
       states: {},
       entities: Object.fromEntries(spec.entities.map(e => [e.id, {
         entity_id: e.id, device_id: e.device_id ?? null, area_id: e.area_id ?? null, labels: e.labels ? [...e.labels] : [],
-        hidden: !!e.hidden, entity_category: e.entity_category ?? null, name: e.name ?? null, icon: e.icon ?? null, platform: 'demo',
+        hidden: !!e.hidden, entity_category: e.entity_category ?? null, name: e.name ?? null, icon: e.icon ?? null, platform: e.platform || 'demo',
       }])),
-      devices: Object.fromEntries(spec.devices.map(d => [d.id, { id: d.id, area_id: d.area_id ?? null, name: d.name, name_by_user: null, labels: [] }])),
+      devices: Object.fromEntries(spec.devices.map(d => [d.id, { id: d.id, area_id: d.area_id ?? null, name: d.name, name_by_user: d.name_by_user ?? null, labels: [] }])),
       areas: Object.fromEntries(spec.areas.map(a => [a.area_id, { area_id: a.area_id, name: a.name, floor_id: a.floor_id ?? null, icon: null, labels: [] }])),
       floors: Object.fromEntries(spec.floors.map(f => [f.floor_id, { floor_id: f.floor_id, name: f.name, level: f.level }])),
       language: lang,
@@ -114,7 +114,7 @@ class HouseWorld {
     if (type === 'config/entity_registry/list_for_display') {
       const cats = { config: 0, diagnostic: 1 };
       return Promise.resolve({ entity_categories: { 0: 'config', 1: 'diagnostic' }, entities: spec.entities.map(e => {
-        const r = { ei: e.id, pl: 'demo' };
+        const r = { ei: e.id, pl: e.platform || 'demo' };
         if (e.device_id) r.di = e.device_id;
         if (e.area_id) r.ai = e.area_id;
         if (e.labels && e.labels.length) r.lb = [...e.labels];

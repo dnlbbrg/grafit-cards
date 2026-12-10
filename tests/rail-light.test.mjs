@@ -11,7 +11,7 @@ class FakeBase {}
 FakeBase.prototype.actions = {};
 const ctx = stubContext({ moreInfo() {}, wordRowHtml: () => '', GrafitElement: FakeBase });
 const K = loadSrc(['00-util', '02-config', '03-i18n', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`),
-  '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '16-sentence', '40-key', '41-rail', '43-kind-light'],
+  '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '15b-battery', '16-sentence', '40-key', '41-rail', '43-kind-light'],
   ['KEY_KINDS', 'keyModel', 'HouseWorld', 'buildPlan', 'planCfgOf', 'classify', 'railHtml', 'railDragText', 'roomFacts', 't'], ctx);
 const js = v => JSON.parse(JSON.stringify(v));
 const css = f => readFileSync(new URL(`../card/${f}`, import.meta.url), 'utf8');

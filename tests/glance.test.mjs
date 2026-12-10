@@ -11,7 +11,7 @@ const TOPICS = ['now', 'lights', 'climate', 'security', 'energy', 'media', 'weat
 const dir = new URL('../card/src/', import.meta.url);
 const kindFiles = readdirSync(dir).filter(f => /^4[0-9]-kind/.test(f)).map(f => f.slice(0, -3));
 const api = loadSrc(['00-util', '02-config', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...[...HOUSES, ...HOUSE_FILES].map(h => `08-house-${h}`),
-  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '16-sentence', '18-base', '40-key', '41-rail', ...kindFiles, '70-room', '71-glance'],
+  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15b-battery', '16-sentence', '18-base', '40-key', '41-rail', ...kindFiles, '70-room', '71-glance'],
 ['HouseWorld', 'buildPlan', 'keyModel', 'glanceHtml', 'glRowHtml', 'GrafitGlance', 'normalizeGlance', 'missingKeys', 'GL_KEYS_MAX', 'GL_ROWS_MAX', 'GL_NOW_ROWS_MAX', 'glColumns', 'glKeyModels', 'glList', 't', 'plural'],
 stubContext({ Intl, Date }));
 const { t, plural } = api;
@@ -360,6 +360,26 @@ test('house: state words, never the raw state; the plural of plants', async () =
   assert.equal(api.plural('glance.house.plants_thirsty', 1, undefined, 'de'), '1 braucht Pflege');
   assert.equal(api.plural('glance.house.plants_thirsty', 2, undefined, 'de'), '2 brauchen Pflege');
   assert.ok(one.length > 0);
+});
+
+test('house: low batteries are one row that opens the battery sheet, from the live list, plain on e-ink', async () => {
+  const { hass, plan } = await world('sensors');
+  const spaced = h => plain(h.replace(/<\/span>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const html = api.glanceHtml(ctxOf(hass, plan, cfgOf('house'), 'de'), 'house', {});
+  const rows = html.match(/<li><button class="gi" data-a="batteries"[^>]*>.*?<\/button><\/li>/g) || [];
+  assert.equal(rows.length, 1);
+  assert.match(rows[0], /aria-haspopup="dialog"/);
+  assert.equal(spaced(rows[0]), 'Batterien 5 schwach');
+  assert.ok(!/data-a="sheet-more" data-p="[^"]*battery/.test(html));
+  const live = { ...hass, states: { ...hass.states, 'sensor.office_motion_battery': { ...hass.states['sensor.office_motion_battery'], state: '80' } } };
+  assert.equal(spaced(api.glanceHtml(ctxOf(live, plan, cfgOf('house'), 'de'), 'house', {}).match(/<li><button class="gi" data-a="batteries".*?<\/button>/)[0]), 'Batterien 4 schwach');
+  const ink = api.glanceHtml({ ...ctxOf(hass, plan, cfgOf('house'), 'de'), screen: 'eink' }, 'house', {});
+  assert.ok(!ink.includes('data-a="batteries"') && spaced(ink).includes('Batterien 5 schwach'));
+  const fam = await world('family');
+  assert.ok(!api.glanceHtml(ctxOf(fam.hass, fam.plan, cfgOf('house'), 'de'), 'house', {}).includes('Batterien'));
+  const watch = new api.GrafitGlance().watch(ctxOf(hass, plan, cfgOf('house')));
+  for (const id of ['binary_sensor.living_smoke_battery', 'sensor.office_motion_battery', 'sensor.cellar_window_battery', 'sensor.office_door_battery']) assert.ok(watch.includes(id), id);
+  assert.equal(api.glRowHtml({ name: 'A', value: 'b', entity: 'light.x' }), '<li><button class="gi" data-a="sheet-more" data-p="light.x"><span class="gn">A</span><span class="gv">b</span></button></li>');
 });
 
 test('media: the subtitle counts playbacks, not players', async () => {

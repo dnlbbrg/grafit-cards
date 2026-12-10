@@ -21,6 +21,21 @@
 .room .rm-title[data-hy]{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
 .room .rm-read{flex:none;max-inline-size:100%;white-space:nowrap;color:var(--ink);font-size:.92em;font-weight:600;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 92}
 .room .rm-read > span{white-space:nowrap}
+/* the header as the way into the room (issue #5, 70-room.js roomOpenKind): name and reading are one link (or a button to the sheet).
+   It takes over the head's flex row unchanged and reaches up into the card's top padding, so a one-line header is a 48 px target and
+   no text moves; the chevron has no advance width (its glyph hangs into the gap), so no name wraps, steps down or hyphenates because of it */
+.room .rm-open{--rm-pad:16px;position:relative;flex:1 1 100%;align-self:stretch;min-inline-size:0;box-sizing:border-box;
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;
+  min-block-size:calc(32px + var(--rm-pad));margin-block-start:calc(-1 * var(--rm-pad));padding-block-start:var(--rm-pad);
+  color:inherit;text-decoration:none;cursor:pointer;border-radius:8px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+@container groom (max-width:299.98px){.room .rm-open{--rm-pad:12px}}
+.room .rm-open:active{opacity:.6}
+.room .rm-open:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.room .rm-chev{display:inline-block;inline-size:0;block-size:14px;vertical-align:middle;margin-block-start:-3px}
+.room .rm-chev::before{content:"";position:absolute;inline-size:10px;block-size:14px;margin-inline-start:2px;background:var(--gr);pointer-events:none;
+  -webkit-mask:var(--chev) center/20px 20px no-repeat;mask:var(--chev) center/20px 20px no-repeat}
+@media (forced-colors:active){.room .rm-open:focus-visible{outline-color:Highlight}.room .rm-chev::before{forced-color-adjust:none;background:CanvasText}}
 .room .rm-sent:empty,.room .rm-keys:empty{display:none}
 /* the sentence: two lines at most, no orphan, never larger than a key label; it exists from a 200 px card (70-room.js) */
 .room .rm-sent p{margin:0;overflow-wrap:normal;word-break:normal;text-wrap:pretty;color:var(--gr);font-size:min(1em,var(--body,16px));line-height:1.35;

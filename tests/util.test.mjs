@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../card/src/00-util.js', import.meta.url), 'utf8');
-const { attr, numOf, featureOn, phaseId, logical, esc, numText, unitJoin, tempText } = vm.runInNewContext(`${src}\n({ attr, numOf, featureOn, phaseId, logical, esc, numText, unitJoin, tempText })`, {});
+const { attr, numOf, featureOn, phaseId, logical, esc, numText, unitJoin, tempText, batteryLevel } = vm.runInNewContext(`${src}\n({ attr, numOf, featureOn, phaseId, logical, esc, numText, unitJoin, tempText, batteryLevel })`, {});
 
 test('rule 1: attr never throws on a missing state or attribute', () => {
   for (const s of [undefined, null, {}, { attributes: null }, { attributes: {} }]) assert.equal(attr(s, 'x'), undefined);
@@ -107,4 +107,18 @@ test('numText: a value that rounds to zero never shows a minus', () => {
   assert.equal(numText('-0,5'), '\u22120,5');
   assert.equal(numText('-10'), '\u221210');
   assert.equal(numText('-0,05 °C'), '\u22120,05 °C');
+});
+
+test('batteryLevel: a sensor reads 0..100, a binary sensor on is 0 and off is 100, everything else is null', () => {
+  const st = (state, dc = 'battery') => ({ state, attributes: { device_class: dc } });
+  assert.equal(batteryLevel('sensor.a', st('14.9')), 14.9);
+  assert.equal(batteryLevel('sensor.a', st('0')), 0);
+  assert.equal(batteryLevel('sensor.a', st('100')), 100);
+  for (const v of ['-1', '101', 'unavailable', 'unknown', '', 'abc']) assert.equal(batteryLevel('sensor.a', st(v)), null, v);
+  assert.equal(batteryLevel('binary_sensor.a', st('on')), 0);
+  assert.equal(batteryLevel('binary_sensor.a', st('off')), 100);
+  assert.equal(batteryLevel('binary_sensor.a', st('unavailable')), null);
+  assert.equal(batteryLevel('sensor.a', st('5', 'temperature')), null);
+  assert.equal(batteryLevel('lock.a', st('5')), null);
+  assert.equal(batteryLevel('sensor.a', undefined), null);
 });

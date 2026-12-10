@@ -39,7 +39,7 @@ test('every image in the README lives under docs/images/', () => {
   const imgs = [...text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g), ...text.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)]
     .map(m => m[1]).filter(u => u.startsWith(raw) || !/^https?:/.test(u)).map(u => u.replace(raw, ''));
   assert.ok(imgs.length >= 4);
-  for (const u of imgs) assert.match(u, /^docs\/images\/[a-z-]+\.png$/, u);
+  for (const u of imgs) assert.match(u, /^docs\/images\/[a-z-]+\.(png|webp)$/, u);
 });
 
 test('the validate workflow runs the HACS action for plugins on ubuntu without a schedule', () => {

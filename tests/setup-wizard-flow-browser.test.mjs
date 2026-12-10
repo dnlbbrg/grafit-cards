@@ -228,7 +228,7 @@ test('on a wide screen the phone page of steps 1, 2 and 4 is drawn at scale 1 an
         const f = window.__in('.sd-st .pvf'), sc = new DOMMatrix(getComputedStyle(f).transform).a;
         const names = Object.values(window.__d._model().full.rooms).map(x => x.name);
         let h = 0;
-        const walk = root => { for (const e of root.querySelectorAll('*')) { if (!e.children.length && names.includes(e.textContent.trim())) h = Math.max(h, e.getBoundingClientRect().height); if (e.shadowRoot) walk(e.shadowRoot); } };
+        const walk = root => { for (const e of root.querySelectorAll('*')) { if ([...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) && names.includes(e.textContent.trim())) h = Math.max(h, e.getBoundingClientRect().height); if (e.shadowRoot) walk(e.shadowRoot); } };
         walk(f);
         return { scale: sc, h };
       });

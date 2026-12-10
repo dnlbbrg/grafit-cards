@@ -9,7 +9,7 @@ import { loadSrc, stubContext } from './lib/load.mjs';
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors', 'longnames'];
 const { GrafitDashboardStrategy: Dash, GrafitViewStrategy: View, VW_COLUMNS, demoWorld, Shared, missingKeys, normalizeStrategy, planCfgOf } = loadSrc(
   ['00-util', '02-config', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`), '11-registry', '12-classify', '13-household', '17-reorder',
-    '14-shared', '18-base', '80-strategy', '81-view-strategy'],
+    '14-shared', '18-base', '80-strategy', '40-key', '15b-battery', '81-view-strategy'],
   ['GrafitDashboardStrategy', 'GrafitViewStrategy', 'VW_COLUMNS', 'demoWorld', 'Shared', 'missingKeys', 'normalizeStrategy', 'planCfgOf'], stubContext());
 
 const js = v => JSON.parse(JSON.stringify(v));
@@ -36,7 +36,7 @@ function assertView(stub, view, plan) {
   assert.equal(view.type, stub.type, `${stub.path}: the stub type`);
   assert.ok(view.type === 'panel' ? view.cards.length === 1 : view.sections.length >= 1 && view.sections.every(s => s.type === 'grid' && s.cards.length >= 1));
   for (const c of cardsOf(view)) {
-    assert.ok(['heading', 'markdown', 'entities'].includes(c.type) || /^custom:grafit-(card|room|glance|media)$/.test(c.type), c.type);
+    assert.ok(['heading', 'markdown', 'entities'].includes(c.type) || /^custom:grafit-(card|room|glance|media|cameras)$/.test(c.type), c.type);
     if (c.type.startsWith('custom:')) assert.equal(c._grafit_origin, stub.strategy.view, `${stub.path}: origin on ${c.type}`);
     if (c.type === 'custom:grafit-room') assert.ok(plan.rooms[c.area], `${stub.path}: area ${c.area} is in the plan`);
     if (c.type === 'custom:grafit-glance') assert.ok(c.topic);
@@ -123,6 +123,37 @@ test('system: links to updates, unavailable entities per integration and batteri
   for (const p of Object.keys(plan.system.unavailableByIntegration)) assert.ok(md.includes(`/config/integrations/integration/${p}`), p);
   const de = await build('messy', {}, 'admin', 'de');
   assert.ok(cardsOf(de.out.find(o => o.stub.path === 'system').view)[0].content.includes('nicht verfügbar'));
+});
+
+test('system: low batteries are an entities card of HA on a real house, a markdown list in the demo, never the unfiltered entity link', async () => {
+  const sysOf = b => b.out.find(o => o.stub.path === 'system').view;
+  const real = await build('sensors');
+  const view = sysOf(real), cards = cardsOf(view);
+  assert.ok(!JSON.stringify(view).includes('/config/entities'));
+  const ent = cards.find(c => c.type === 'entities');
+  assert.equal(ent.title, 'Low batteries');
+  assert.deepEqual(ent.entities.map(e => e.entity), ['binary_sensor.living_smoke_battery', 'sensor.pusher_battery', 'sensor.office_motion_battery', 'sensor.cellar_battery', 'sensor.cellar_window_battery']);
+  assert.match(ent.entities[0].name, /^Rauchmelder · /);
+  assert.equal(ent.entities[1].name, 'Tastendrücker · Arbeitszimmer · CR2');
+  const demo = await build('sensors', { demo: 'sensors' });
+  const dcards = cardsOf(sysOf(demo));
+  assert.ok(!dcards.some(c => c.type === 'entities'));
+  const list = dcards.find(c => c.type === 'markdown' && c.content.startsWith('**Schwache Batterien**'));   // the demo speaks the language of its world
+  assert.equal(list.content.split('\n').filter(l => l.startsWith('- ')).length, 5);
+  assert.ok(list.content.replace(/[\u202f\u00a0]/g, ' ').includes('- Sensorbox · Keller · CR2032: 8 %'));
+});
+
+test('system: a snapshot that says low while the live states are fine gives one calm line, never an empty section', async () => {
+  Shared._reset();
+  const hass = hassOf('sensors'), dash = await Dash.generate({ type: 'custom:grafit' }, hass);
+  const fixed = { ...hass, states: { ...hass.states } };
+  for (const [id, st] of Object.entries(hass.states)) if (st.attributes.device_class === 'battery') fixed.states[id] = { ...st, state: id.startsWith('binary_sensor.') ? 'off' : '80' };
+  const stub = dash.views.find(v => v.path === 'system');
+  const view = js(await View.generate(stub.strategy, fixed));
+  assertView(stub, view, Shared.plan(hass, planCfgOf(normalizeStrategy({})), dash.views[0].strategy.extras));
+  const sec = cardsOf(view).filter(c => c.type === 'markdown');
+  assert.ok(sec.some(c => c.content === 'No battery is low.') || sec.some(c => c.content.includes('/config/updates')));
+  assert.ok(!cardsOf(view).some(c => c.type === 'entities'));
 });
 
 test('look and demo options reach every card, language picks the group titles', async () => {
@@ -219,7 +250,8 @@ test('+N on a dashboard without a view segment still lands next to its views', {
 });
 
 for (const [name, extra, opts] of [['a hand-built card without origin', {}, {}], ['a card inside a room sub-view', { _grafit_origin: 'room-x' }, {}],
-  ['the editor preview', { _grafit_origin: 'rooms' }, { preview: true }], ['a card of a dashboard without room views', { _grafit_origin: 'rooms', more: 'sheet' }, {}]]) {
+  ['the editor preview', { _grafit_origin: 'rooms' }, { preview: true }], ['a card of a dashboard without room views', { _grafit_origin: 'rooms', more: 'sheet' }, {}],
+  ['a card of the section strategy', { _grafit_origin: 'section' }, {}]]) {
   test(`+N falls back to the sheet for ${name}`, { skip: !hasJsdom }, async () => {
     const w = boot('http://x.test/grafit/rooms');
     const { el } = await overflowCard(w, extra, opts);
@@ -238,6 +270,7 @@ test('roomViewPath: no sub-view for tiny or synthetic plans, the unassigned room
   assert.equal(roomViewPath({ ...plan, synthetic: true }, room, 'rooms', '/d/rooms'), null);
   assert.equal(roomViewPath(plan, { area_id: '_unassigned' }, 'rooms', '/d/rooms'), null);
   assert.equal(roomViewPath(plan, room, 'rooms', '/'), null);
+  assert.equal(roomViewPath(plan, room, 'section', '/lovelace/0'), null);
   assert.equal(roomViewPath(plan, room, null, '/d/rooms'), null);
   assert.equal(roomViewPath(null, room, 'rooms', '/d/rooms'), null);
 });

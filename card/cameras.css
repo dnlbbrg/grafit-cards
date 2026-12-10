@@ -1,0 +1,22 @@
+/* grafit-cameras: the camera stills of the Security view and the room views (D10). Selects inside .cams only. */
+.screen:has(> .rg > .cams){display:block;height:auto;min-height:0;padding:0;container:cams/inline-size;overflow:visible}
+.cams{box-sizing:border-box;padding:16px;color:var(--ink);font-size:var(--body,17px)}
+.cams .cam-h{margin:0 0 8px;min-block-size:32px;overflow-wrap:normal;word-break:normal;hyphens:manual;text-wrap:balance;font-size:1.2em;font-weight:650;font-variation-settings:"wdth" 92;line-height:1.2}
+.cams .cam-g+.cam-g{margin-block-start:16px}
+.cams .cam-gh{margin:4px 0 8px;font-size:.92em;font-weight:600;color:var(--gr);overflow-wrap:normal;word-break:normal}
+.cams .cam-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;list-style:none;margin:0;padding:0}
+.cams .cam-l>li{display:flex;min-inline-size:0}
+.cams .cam{display:flex;flex-direction:column;inline-size:100%;min-block-size:48px;box-sizing:border-box;padding:0;margin:0;font:inherit;color:inherit;text-align:start;
+  background:var(--cap);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cams .cam:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cams .cam-pic{position:relative;display:block;aspect-ratio:16/9;background:var(--well);overflow:hidden}
+.cams .cam-pic svg{position:absolute;inset:0;margin:auto;inline-size:28px;block-size:28px;fill:none;stroke:var(--tick);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.cams .cam-pic img{position:absolute;inset:0;inline-size:100%;block-size:100%;object-fit:cover;display:block}
+.cams .cam-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:12px;row-gap:2px;padding:10px 12px;border-block-start:1px solid var(--line-s)}
+.cams .cam-n{flex:1 1 8em;min-inline-size:0;font-weight:600;line-height:1.25;font-variation-settings:"wdth" var(--wd,92);overflow-wrap:normal;word-break:normal;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.cams .cam-s{flex:0 0 auto;max-inline-size:100%;font-size:.92em;color:var(--gr);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cams .cam-e{margin:0;color:var(--gr)}
+@container cams (max-width:299px){.cams{padding:12px}}
+.screen[data-screen=eink] .cams .cam{border-width:2px;border-color:#000}
+.screen[data-screen=eink] .cams .cam-cap{border-block-start:0}

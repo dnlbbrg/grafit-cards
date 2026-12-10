@@ -20,7 +20,6 @@ Object.assign(STRINGS.de, {
   'view.group.other': 'Weitere',
   'view.updates_n': { one: '{n} Update verfügbar', other: '{n} Updates verfügbar' },
   'view.unavailable_n': '{integration}: {n} nicht verfügbar',
-  'view.battery_n': { one: '{n} Batterie schwach', other: '{n} Batterien schwach' },
   'wx.sunrise': 'Aufgang',
   'wx.sunset': 'Untergang',
 });

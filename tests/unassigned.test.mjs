@@ -9,7 +9,7 @@ const loadSrcText = n => readFileSync(new URL(`../card/src/${n}.js`, import.meta
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors', 'longnames'];
 const { GrafitDashboardStrategy: Dash, GrafitViewStrategy: View, demoWorld, Shared, normalizeStrategy, planCfgOf, STRINGS } = loadSrc(
   ['00-util', '02-config', '03-i18n', '04-strings-de-unassigned', '04-strings-en-unassigned', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`),
-    '11-registry', '12-classify', '13-household', '17-reorder', '14-shared', '18-base', '80-strategy', '81-view-strategy'],
+    '11-registry', '12-classify', '13-household', '17-reorder', '14-shared', '18-base', '80-strategy', '15b-battery', '81-view-strategy'],
   ['GrafitDashboardStrategy', 'GrafitViewStrategy', 'demoWorld', 'Shared', 'normalizeStrategy', 'planCfgOf', 'STRINGS'], stubContext());
 
 const js = v => JSON.parse(JSON.stringify(v));

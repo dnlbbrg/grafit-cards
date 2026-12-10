@@ -3,7 +3,7 @@
 const REGISTER_URL = 'https://github.com/dnlbbrg/grafit-cards';
 const REGISTER_ELEMENTS = [
   ['grafit-card', GrafitCard], ['grafit-room', GrafitRoom], ['grafit-key', GrafitKey],
-  ['grafit-glance', GrafitGlance], ['grafit-media', GrafitMedia], ['grafit-columns', GrafitColumns], ['grafit-strategy-editor', GrafitStrategyEditor], ['grafit-form-editor', GrafitFormEditor],
+  ['grafit-glance', GrafitGlance], ['grafit-media', GrafitMedia], ['grafit-cameras', GrafitCameras], ['grafit-columns', GrafitColumns], ['grafit-strategy-editor', GrafitStrategyEditor], ['grafit-form-editor', GrafitFormEditor],
   ['ll-strategy-dashboard-grafit', GrafitDashboardStrategy], ['ll-strategy-view-grafit', GrafitViewStrategy],
   ['ll-strategy-section-grafit-room', GrafitRoomSectionStrategy],
   ['grafit-arrange-bar', GrafitArrangeBar], ['grafit-setup-dialog', GrafitSetupDialog],

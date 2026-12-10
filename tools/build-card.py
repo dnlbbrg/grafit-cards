@@ -42,7 +42,8 @@ VERSION = json.loads((ROOT / "package.json").read_text())["version"]
 parts = [f"const GRAFIT_VERSION = '{VERSION}';\n", f"const FONT_DATA = 'data:font/woff2;base64,{font}';\nconst FONT_EXT_DATA = 'data:font/woff2;base64,{font_ext}';\n", f"const CSS_TEXT = {json.dumps(css, ensure_ascii=False)};\n"]
 # whole-line // comments explain the sources like the CSS ones; the device gets none of them (checked: no template literal
 # in card/src has a line that starts with //, so the strip cannot reach string content)
-parts += ["\n".join(l for l in p.read_text().split("\n") if not l.lstrip().startswith("//")) for p in sorted((ROOT / "card/src").glob("*.js"))]
+# blank lines go too (checked: no template literal in card/src has an empty line), about 0.5 KB of gzip
+parts += ["\n".join(l.rstrip() for l in p.read_text().split("\n") if l.strip() and not l.lstrip().startswith("//")) for p in sorted((ROOT / "card/src").glob("*.js"))]
 text = "\n".join(parts)
 subprocess.run(["node", "--check", "--input-type=module"], input=text.encode(), check=True)
 try:

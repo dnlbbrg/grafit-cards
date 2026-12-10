@@ -347,3 +347,12 @@ test('room fact keys', () => {
   assert.equal(KIND_SPEC.contact.fact, 'window_open');
   assert.equal(KIND_SPEC.switch.fact, null);
 });
+
+test('rain is no hazard: a moisture sensor about rain is a measure, a leak word wins', () => {
+  const kind = (id, name) => classify(id, null, { state: 'on', attributes: { device_class: 'moisture', ...(name ? { friendly_name: name } : {}) } }).kind;
+  for (const [id, name] of [['binary_sensor.pool_weather_raining', 'Pool Wetter Regen'], ['binary_sensor.regensensor', 'Regensensor'], ['binary_sensor.s', 'Niederschlag Garten'], ['binary_sensor.rain_sensor']])
+    assert.equal(kind(id, name), 'measure', id);
+  for (const [id, name] of [['binary_sensor.cellar_leak', 'Wassermelder Keller'], ['binary_sensor.kitchen_moisture', 'Küche Wasser'], ['binary_sensor.s', 'Rain shower leak'], ['binary_sensor.s', 'Regenwassertank']])
+    assert.equal(kind(id, name), 'alarm-sensor', name);
+  assert.equal(classify('binary_sensor.s', null, { state: 'on', attributes: { device_class: 'smoke', friendly_name: 'Regal' } }).kind, 'alarm-sensor');
+});

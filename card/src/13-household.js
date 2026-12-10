@@ -535,11 +535,12 @@ function buildPlan(hass, extras, planCfg, now = new Date()) {
     if (attr(st, 'restored') === true && !e.hidden && !e.disabled && !REG_INFRA_DOMAINS.has(e.domain)) system.restored.push(e.entity_id);
   }
   const provisional = [];
+  const gauges = batteryGauges(energy);
   for (const c of cand.values()) {
     if (c.cls.provisional) provisional.push(c.id);
     if (c.st && c.st.state === 'unavailable') { const p = c.e.platform || 'unknown'; system.unavailableByIntegration[p] = (system.unavailableByIntegration[p] || 0) + 1; }
-    const low = c.cls.kind === 'battery' ? numOf(c.st && c.st.state) : c.cls.domain === 'binary_sensor' && attr(c.st, 'device_class') === 'battery' && c.st.state === 'on' ? 0 : null;
-    if (low !== null && low < 15) system.lowBattery.push(c.id);
+    const lv = batteryLevel(c.id, c.st);
+    if (lv !== null && lv < BATTERY_LOW_PCT && !batterySkip(hass, c.id, gauges, c.e)) system.lowBattery.push(c.id);
   }
 
   // ---- G8 tiers, counts, views ----
@@ -554,7 +555,8 @@ function buildPlan(hass, extras, planCfg, now = new Date()) {
     home: true, rooms: !synthetic && roomOrder.filter(id => id !== '_unassigned').length >= 2,
     lights: placed.filter(c => c.cls.kind === 'light').length >= 8,
     climate: any('climate', 'water', 'humidifier', 'fan') || tempAreas >= 2,
-    security: any('lock', 'alarm', 'contact', 'alarm-sensor') || (cfg.cameras && any('camera')),
+    // a camera named in include ids counts like cameras: true (D10); an area or label include alone does not (the rule of glCameraOk)
+    security: any('lock', 'alarm', 'contact', 'alarm-sensor') || shown.some(c => c.cls.kind === 'camera' && (cfg.cameras || cfg.include.ids.includes(c.id))),
     media: any('player', 'tv'), energy: !!energy && energy.src !== 'words', weather: !!weather,
     agenda: any('calendar', 'todo'),
     system: system.updates.length > 0 || Object.keys(system.unavailableByIntegration).length > 0 || system.lowBattery.length > 0,

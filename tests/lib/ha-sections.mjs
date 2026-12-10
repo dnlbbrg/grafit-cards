@@ -46,7 +46,7 @@ body{margin:0;background:#f4f4f4;font-family:sans-serif}
 // the page runs this: the layout of HA. `view` is plain config data (what a strategy returns, or what a view looks like after take control)
 function hostScript() {
   const px = s => parseFloat(s) || 0;
-  const ha = window.__ha = { columns: 1, content: 0, view: null, cards: [], helpers: 0 };
+  const ha = window.__ha = { columns: 1, content: 0, view: null, cards: [], helpers: 0, gridConfig: false };   // gridConfig: a card's grid_options override getGridOptions, as in HA (opt in, older tests place by the class alone)
   const el = (tag, cls, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.append(e); return e; };
   const side = document.getElementById('side'), main = document.getElementById('main'), vw = document.getElementById('vw');
   const sidebar = Number(document.body.dataset.sidebar);
@@ -81,7 +81,7 @@ function hostScript() {
         const type = String(conf.type), card = el('div', 'card', cards);
         let e;
         if (type.startsWith('custom:')) { e = document.createElement(type.slice(7)); e.setConfig(conf); e.hass = hass; } else { e = el('div'); e.textContent = conf.heading || conf.title || type; e.style.cssText = 'min-height:28px;font-weight:600'; }
-        const o = (e.getGridOptions && e.getGridOptions()) || {};
+        const o = { ...((e.getGridOptions && e.getGridOptions()) || {}), ...(ha.gridConfig ? conf.grid_options : {}) };
         if (o.columns === 'full') card.classList.add('full-width'); else card.style.setProperty('--column-size', typeof o.columns === 'number' ? o.columns : 12);
         if (typeof o.rows === 'number') { card.classList.add('fit-rows'); card.style.setProperty('--row-size', o.rows); }
         card.append(e); ha.cards.push(e);

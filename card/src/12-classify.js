@@ -48,6 +48,7 @@ const CLS_RANK = { light: 2, cover: 3, climate: 4, player: 5, tv: 5, fan: 6, out
 
 const kindRank = kind => CLS_RANK[kind] ?? 10;
 
+const CLS_RAIN = /^(?!.*(?:leak|leck|flood|wasser|\xfcberflut|\xfcberschwemm)).*\b(?:rain(?:ing)?|regen(?:sensor|melder|messer)?|niederschlag)\b/is;
 function clsKind(domain, dc) {
   if (domain === 'switch') return dc === 'outlet' ? 'outlet' : 'switch';
   if (domain === 'cover') return CLS_GATE_DC.includes(dc) ? 'gate' : 'cover';
@@ -126,12 +127,13 @@ function clsGlyph(kind, dc) {
   return kind;
 }
 
-// regEntry is accepted for the contract signature; no registry field decides a kind (only state does)
+// regEntry is accepted for the contract signature; no registry field decides a kind (only state does); the entity id and friendly name only decide rain against leak
 function classify(entityId, regEntry, state) {
   const domain = String(entityId || '').split('.')[0];
   if (!domain || NEVER_DOMAINS.has(domain)) return null;
   const dc = attr(state, 'device_class') || null;
-  const kind = clsKind(domain, dc);
+  let kind = clsKind(domain, dc);
+  if (kind === 'alarm-sensor' && dc === 'moisture' && CLS_RAIN.test(entityId.replace(/_/g, ' ') + ' ' + attr(state, 'friendly_name'))) kind = 'measure';
   const s = state?.state;
   const group = (domain === 'light' || domain === 'switch') && clsList(attr(state, 'entity_id')).length ? clsList(attr(state, 'entity_id')).slice() : null;
   return {

@@ -175,8 +175,10 @@ const HomeView = {
     const line = attentionLine(lng, items);
     let text = line.text, view = items[0] && items[0].view;
     if (!text && phase === 'night' && nightAllClosed(plan, hass)) text = ctx.t('attn.all_closed');
-    const path = esc(homeViewPath(plan, view)), tag = view && view !== 'home' ? 'a' : 'p';
-    const go = tag === 'a' ? ` data-a="nav" data-p="${path}" href="${path}"` : '';
+    // a battery line opens the battery sheet on the dashboard (plain text on e-ink), every other line goes to its view
+    const bat = !!text && !!items[0] && items[0].kind === 'battery_low';
+    const path = esc(homeViewPath(plan, view)), tag = bat ? (ctx.screen === 'eink' ? 'p' : 'a') : view && view !== 'home' ? 'a' : 'p';
+    const go = bat ? (tag === 'a' ? ' data-a="batteries" role="button" tabindex="0" aria-haspopup="dialog"' : '') : tag === 'a' ? ` data-a="nav" data-p="${path}" href="${path}"` : '';
     const out = text ? `<${tag} class="attn${line.band ? ' band' : ''}" data-k="attn"${go}>${esc(text)}</${tag}>` : '';
     this._attn = { at, lng, phase, plan, out };
     return out;

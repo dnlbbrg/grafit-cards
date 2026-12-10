@@ -3,7 +3,7 @@
 //
 //   node tools/shot.mjs <out.png> [--view now|rooms|media|weather|energy|house] [--phase morning|day|evening|night] [--click "<css>"] [--eval "<js body, `card` is the element>"] [--fixture tests/fixtures/x.js] [--bundle [path]] [--demo]
 //        [--aspect 16:10|16:9|4:3] [--size 1280x800] [--at 2026-11-23T12:30]
-//        [--house family] [--screen auto|ha|wall|tv|eink] [--palette auto|grafit|ha|phases|eink] [--language auto|de|en] [--dark] [--host panel|wall|ha]   (the last six only with --demo)
+//        [--house family|scripts (with --strategy-view only)] [--cameras (with --strategy-view)] [--screen auto|ha|wall|tv|eink] [--palette auto|grafit|ha|phases|eink] [--language auto|de|en] [--dark] [--host panel|wall|ha]   (the last six only with --demo)
 //
 // --demo renders a synthetic household (--house, default family) on a temporary local HTTP server (127.0.0.1): no token, no
 // Home Assistant. --host: panel (the card fills the page, default), wall (the overlay of a wall tablet), ha (inside the
@@ -28,7 +28,9 @@ const sz = opt('size') ? (opt('size').match(/^(\d+)x(\d+)$/) || []).slice(1).map
 if (sz && sz.length !== 2) { console.error('--size must look like 1280x800'); process.exit(2) }
 const viewport = sz ? { width: sz[0], height: sz[1] } : VIEWPORT[aspect]
 const house = opt('house') || 'family', host = opt('host') || 'panel', dark = args.includes('--dark')
-if (!HOUSES.includes(house)) { console.error(`unknown household ${house} (known: ${HOUSES.join(', ')})`); process.exit(2) }
+// 'scripts' is a demo household outside the gallery: only the strategy view shot takes it (the camera demo)
+const allowed = opt('strategy-view') ? [...HOUSES, 'scripts'] : HOUSES
+if (!allowed.includes(house)) { console.error(`unknown household ${house} (known: ${allowed.join(', ')})`); process.exit(2) }
 if (!['panel', 'wall', 'ha'].includes(host)) { console.error(`unknown host ${host}`); process.exit(2) }
 const cfg = { type: 'custom:grafit-card', demo: house, ...(opt('view') ? { view: opt('view') } : {}), ...(opt('screen') ? { screen: opt('screen') } : {}), ...(opt('palette') ? { palette: opt('palette') } : {}),
   ...(opt('language') ? { language: opt('language') } : {}), ...(host === 'ha' ? {} : { display: host }) }
@@ -45,10 +47,16 @@ if (opt('strategy-view')) {
     b = await chromium.launch({ headless: true })
     const page = await openHa(b, { w: viewport.width, h: viewport.height, sidebar: 'none', bundle: opt('bundle') || new URL('../dist/grafit-card.js', import.meta.url).pathname })
     if (opt('at')) await page.clock.setFixedTime(new Date(opt('at')))
-    await page.evaluate(house => { const q = new URLSearchParams(location.search); q.set('grafit-demo', house); history.replaceState(null, '', `${location.pathname}?${q}`) }, house)
+    // a household of the gallery is switched on by the page switch; one outside it ('scripts') is handed over as the hass itself
+    const gallery = HOUSES.includes(house)
+    if (gallery) await page.evaluate(house => { const q = new URLSearchParams(location.search); q.set('grafit-demo', house); history.replaceState(null, '', `${location.pathname}?${q}`) }, house)
+    if (dark) await page.evaluate(() => { document.body.style.background = '#111' })
     await page.evaluate(() => { window.__hass = { states: {}, themes: { darkMode: false }, locale: { language: 'de' }, language: 'de', user: { is_admin: true, name: 'T' }, callService() {}, callApi: async () => [], callWS: async () => ({}), connection: { subscribeMessage: async () => () => {} } } })
-    const options = { demo: house, ...(opt('language') ? { language: opt('language') } : {}), ...(opt('screen') ? { screen: opt('screen') } : {}) }
+    if (!gallery) await page.evaluate(({ house, dark }) => { window.__hass = { ...demoWorld(house, {}).hass, themes: { darkMode: dark } } }, { house, dark })
+    else if (dark) await page.evaluate(() => { window.__hass.themes.darkMode = true })
+    const options = { ...(gallery ? { demo: house } : {}), ...(args.includes('--cameras') ? { cameras: true } : {}), ...(opt('language') ? { language: opt('language') } : {}), ...(opt('screen') ? { screen: opt('screen') } : {}) }
     const view = await page.evaluate(async ({ id, options }) => JSON.parse(JSON.stringify(await GrafitViewStrategy.generate({ view: id, options }, window.__hass))), { id: opt('strategy-view'), options })
+    await page.evaluate(() => { window.__ha.gridConfig = true })   // a card's grid_options (full width) count, as in Home Assistant
     await mountView(page, view, 3000)
     await page.screenshot({ path: out })
     recordRender(out, `node tools/shot.mjs ${args.join(' ')}`)

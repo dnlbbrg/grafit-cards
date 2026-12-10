@@ -342,7 +342,8 @@ const GL_TOPICS = {
     if (people.length) rows.push(glRow(ctx.t('glance.house.people'), ctx.t('glance.house.people_home', { n: people.filter(id => glIs(ctx, id, 'home')).length, total: people.length })));
     const sys = scope ? null : ctx.plan.system;
     if (sys && sys.updates.length) rows.push(glRow(ctx.t('glance.house.updates'), ctx.t('glance.house.updates_n', { n: sys.updates.length }), sys.updates[0]));
-    if (sys && sys.lowBattery.length) rows.push(glRow(ctx.t('glance.house.batteries'), ctx.t('glance.house.batteries_low', { n: sys.lowBattery.length }), sys.lowBattery[0]));
+    const lows = scope ? [] : lowBatteries(ctx.plan, ctx.hass, ctx.lng);
+    if (lows.length) rows.push(glRow(ctx.t('glance.house.batteries'), ctx.t('glance.house.batteries_low', { n: lows.length }), null, ctx.screen === 'eink' ? null : { act: 'batteries' }));
     const plants = of('plant'), thirsty = plants.filter(pe => glIs(ctx, pe.id, 'problem')).length;
     if (plants.length) rows.push(glRow(ctx.t('glance.house.plants'), ctx.plural('glance.house.plants_thirsty', thirsty), plants[0].id));
     return { rows };
@@ -355,7 +356,8 @@ function glRowHtml(r) {
   const value = r.html || (r.prose ? esc(r.value) : keyStateHtml(r.value));
   const cells = `<span class="gn">${esc(r.name)}</span><span class="gv${r.tone ? ` gv-${r.tone}` : ''}">${mark}${value}</span>`;
   const li = r.sub ? '<li class="gsub">' : '<li>';
-  return r.entity ? `${li}<button class="gi" data-a="sheet-more" data-p="${esc(r.entity)}">${cells}</button></li>` : `${li}<span class="gi">${cells}</span></li>`;
+  const act = r.act || (r.entity ? 'sheet-more' : null);
+  return act ? `${li}<button class="gi" data-a="${esc(act)}"${r.entity ? ` data-p="${esc(r.entity)}"` : ''}${r.act ? ' aria-haspopup="dialog"' : ''}>${cells}</button></li>` : `${li}<span class="gi">${cells}</span></li>`;
 }
 
 // the topic views of the dashboard strategy put room cards with the keys below the glance: there it is the overview, no key grid
@@ -437,7 +439,7 @@ class GrafitGlance extends GrafitElement {
     const topic = ctx.cfg.topic, e = ctx.plan && ctx.plan.home.energy;
     const ids = glEnts(ctx, GL_KINDS[topic]).map(pe => pe.id);
     if (ctx.plan && topic === 'weather' && ctx.plan.home.weather) ids.push(ctx.plan.home.weather);
-    if (ctx.plan && topic === 'house') ids.push(...ctx.plan.home.persons);
+    if (ctx.plan && topic === 'house') ids.push(...ctx.plan.home.persons, ...batteryIds(ctx.plan, ctx.hass));
     if (e && topic === 'energy') ids.push(e.home, e.grid, e.solarTotal, e.battery, e.soc, ...e.solar.map(s => s.id), ...e.batteries.map(b => b.id), ...e.consumers,
       ...(e.gridParts || []).map(p => p.id), ...(e.batteryParts || []).map(p => p.id));
     if (e && topic === 'energy') { const es = (ctx.hass && ctx.hass.entities) || {}; for (const id of e.consumers) { const dev = es[id] && es[id].device_id; if (dev) ids.push(...Object.values(es).filter(x => x.device_id === dev && x.entity_id !== id).map(x => x.entity_id)); } }

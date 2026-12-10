@@ -11,13 +11,14 @@
 <img alt="Home Assistant 2025.7 or newer" src="https://img.shields.io/badge/Home%20Assistant-2025.7%2B-41BDF5?style=flat-square">
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/dnlbbrg/grafit-cards?style=flat-square"></a>
 <img alt="Languages: German and English" src="https://img.shields.io/badge/languages-DE%20%C2%B7%20EN-555?style=flat-square">
+<a href="https://www.youtube.com/watch?v=yj47a5Sptlk"><img alt="Watch the video on YouTube, 14 minutes, German" src="https://img.shields.io/badge/video-14%20min-FF0000?style=flat-square&logo=youtube&logoColor=white"></a>
 <a href="https://ko-fi.com/allesautomatisch"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?style=flat-square&logo=kofi&logoColor=white"></a>
 <a href="https://www.youtube.com/@alles-automatisch/join"><img alt="Join the YouTube channel" src="https://img.shields.io/badge/YouTube-join-FF0000?style=flat-square&logo=youtube&logoColor=white"></a>
 </p>
 
 <p align="center"><img width="900" alt="Grafit Home on a wall tablet at midday: a large clock, the weather sentence, a notice, the next events and a scene button" src="https://raw.githubusercontent.com/dnlbbrg/grafit-cards/main/docs/images/home-day.png"></p>
 
-<p align="center"><sub><a href="#why-grafit-cards">Why</a> · <a href="#screenshots">Screenshots</a> · <a href="#install">Install</a> · <a href="#quick-start">Quick start</a> · <a href="#setup-wizard-and-arrange-mode">Wizard and arrange mode</a> · <a href="#cards">Cards</a> · <a href="#screens">Screens</a> · <a href="#configuration-reference">Configuration</a> · <a href="#what-is-checked-and-how">Checks</a> · <a href="#honest-limits">Limits</a> · <a href="#uninstall">Uninstall</a> · <a href="#support-the-project">Support</a></sub></p>
+<p align="center"><sub><a href="#why-grafit-cards">Why</a> · <a href="#screenshots">Screenshots</a> · <a href="#videos">Videos</a> · <a href="#install">Install</a> · <a href="#quick-start">Quick start</a> · <a href="#setup-wizard-and-arrange-mode">Wizard and arrange mode</a> · <a href="#cards">Cards</a> · <a href="#screens">Screens</a> · <a href="#configuration-reference">Configuration</a> · <a href="#what-is-checked-and-how">Checks</a> · <a href="#honest-limits">Limits</a> · <a href="#uninstall">Uninstall</a> · <a href="#support-the-project">Support</a></sub></p>
 
 ## Why Grafit Cards
 
@@ -67,6 +68,17 @@ All screenshots show the German interface: the demo home is German, and the card
 </tr></table>
 
 The demo homes have no devices without a room, so the **No room** shot adds two loose devices (a garden lamp and a terrace outlet) to the demo home in the page; the card treats them like real ones. The wizard and arrange shots are rendered on a test page that draws Home Assistant's own buttons and switches itself, so those controls look a little different in Home Assistant.
+
+## Videos
+
+Grafit Cards has its own video on the Alles Automatisch YouTube channel: install from the Marketplace, let the dashboard build itself from your rooms, set it up with the wizard, put it on the wall. The videos are in German; every step is also written up on the guide page below each one.
+
+<p align="center"><a href="https://www.youtube.com/watch?v=yj47a5Sptlk"><img width="760" alt="Video on YouTube, 14:14, German: Grafit Cards: Home Assistant Dashboard ohne YAML bauen" src="https://raw.githubusercontent.com/dnlbbrg/grafit-cards/main/docs/images/video-grafit.webp"></a><br><sub><b>The Grafit Cards walkthrough</b> · <a href="https://www.youtube.com/watch?v=yj47a5Sptlk">watch on YouTube</a> · <a href="https://alles-automatisch.de/videos/grafit-cards-dashboard">written guide</a></sub></p>
+
+<table align="center"><tr>
+<td align="center" valign="top" width="50%"><a href="https://www.youtube.com/watch?v=MZOmLSD3GLg"><img width="380" alt="Video on YouTube, 19:49, German: Home Assistant Wandtablet mit Fully Kiosk einrichten" src="https://raw.githubusercontent.com/dnlbbrg/grafit-cards/main/docs/images/video-wall-tablet.webp"></a><br><sub><b>The wall tablet around the card</b>: Fully Kiosk, a user of its own, brightness by time of day · <a href="https://alles-automatisch.de/videos/wandtablet-fully-kiosk-dashboard">written guide</a></sub></td>
+<td align="center" valign="top" width="50%"><a href="https://www.youtube.com/watch?v=_bFEeBWryGs"><img width="380" alt="Video on YouTube, 7:31, German: HACS wird Marketplace: Das ändert sich in HA 2026.11" src="https://raw.githubusercontent.com/dnlbbrg/grafit-cards/main/docs/images/video-marketplace.webp"></a><br><sub><b>The Marketplace</b>, where Grafit Cards is installed from: what changed when HACS moved into Home Assistant · <a href="https://alles-automatisch.de/videos/hacs-marketplace-home-assistant">written guide</a></sub></td>
+</tr></table>
 
 ## Install
 
