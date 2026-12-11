@@ -11,6 +11,11 @@
 .sheet .pp-go svg{width:24px;height:24px;fill:currentColor;margin-inline-end:-4px}
 .sheet .pp-row:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sheet .pp-empty{margin:0;font-size:16px;color:var(--gr)}
-/* the people clause of the masthead opens the sheet: it reads like the sentence around it (a link looks like its text, pages.css), the block padding widens the touch area without moving a line */
+/* the people clause of the masthead opens the sheet: it reads like the sentence around it (a link looks like its text, pages.css).
+   A target inside a sentence keeps the sentence's lines (WCAG 2.5.8 inline exception, the layout guard allows it for guard 3);
+   the full 48 px target to the same sheet is the People row of the house glance. The block padding widens the touch area
+   without moving a line. Below the last line it would reach past the clock section (.4em of the mast minus its half leading,
+   .3 of the body), so the section takes that much padding and gives it back as a negative margin: nothing under it moves. */
 .home .mast .mast-pp{cursor:pointer;padding-block:.4em}
+.home .clock:has(.mast-pp){padding-bottom:calc(var(--body,16px) * .32);margin-bottom:calc(var(--body,16px) * -.32)}
 @media (hover:hover){.home .mast .mast-pp:hover{color:var(--ink)}}

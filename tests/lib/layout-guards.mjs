@@ -8,6 +8,7 @@ export const ALLOW = [
   { name: 'leaving', gone: true, reason: 'a node that animates out keeps its box until the animation ends (morph leave marks it _gone)' },
   { name: 'toast', selector: '[data-r="toast"]', guards: [2, 18], reason: 'a toast is a transient layer drawn over the view on purpose' },
   { name: 'tab row', selector: '[data-r="head"] .nav', guards: [1, 2], reason: 'a tab row wider than the screen scrolls and snaps on purpose (pages.css, the wall head), a fade at the edge tells it' },
+  { name: 'people clause', selector: '.mast .mast-pp', guards: [3], reason: 'a link inside the masthead sentence keeps the line height of the sentence (WCAG 2.5.8 inline exception); the 48 px target to the same sheet is the People row of the house glance' },
   { name: 'layers', selector: '[data-r="ov"], [data-r="dlg"], .sheet-scrim', guards: [2, 7, 18, 19], reason: 'sheets and dialogs are layers over the view and scroll their long text on purpose' },
 ]
 
