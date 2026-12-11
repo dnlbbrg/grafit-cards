@@ -28,12 +28,13 @@ const CLS = { 'grafit-card': X.GrafitCard, 'grafit-room': X.GrafitRoom, 'grafit-
 const hassOf = (language = 'de') => ({ language });
 
 // every field of a schema with its dotted path (grids and nameless expandables do not nest)
-const walk = (schema, prefix = [], out = []) => {
+const walk = (schema, prefix = [], out = [], after = []) => {
   schema.forEach((f, i) => {
     if (f.type === 'constant') return;   // the helper line under a list or text field
-    if (f.schema) walk(f.schema, f.name ? [...prefix, f.name] : prefix, out);
+    // the helper lines of a grid follow the grid (a line inside it would take the cell beside the field)
+    if (f.schema) walk(f.schema, f.name ? [...prefix, f.name] : prefix, out, f.type === 'grid' ? schema.slice(i + 1).filter(x => x.type === 'constant') : []);
     // helperLine and labelLine: the lines Grafit draws for a text field instead of HA's helper and label
-    else out.push({ ...f, path: [...prefix, f.name].join('.'), helperLine: schema[i + 1] && schema[i + 1].name === `${f.name}_helper` ? schema[i + 1] : null, labelLine: schema[i - 1] && schema[i - 1].name === `${f.name}_label` ? schema[i - 1] : null });
+    else out.push({ ...f, path: [...prefix, f.name].join('.'), helperLine: (schema[i + 1] && schema[i + 1].name === `${f.name}_helper` ? schema[i + 1] : null) || after.find(x => x.name === `${f.name}_helper`) || null, labelLine: schema[i - 1] && schema[i - 1].name === `${f.name}_label` ? schema[i - 1] : null });
   });
   return out;
 };
@@ -136,6 +137,16 @@ test('helpers: every field has one except list items and the sibling times, list
       if (list && f.path !== 'name_parts' && f.path !== 'parts') assert.match(h, lng === 'de' ? /^Leer lassen/ : /^Leave empty/, `${type} ${f.path}`);
     }
   }
+});
+
+test('no helper or label line sits inside a grid: it would take the cell beside its field (Aufstehzeit, house round 2026-12-11)', () => {
+  const inGrid = (schema, grid) => schema.flatMap(f => f.schema ? inGrid(f.schema, f.type === 'grid') : grid && f.type === 'constant' ? [f.name] : []);
+  for (const lng of ['de', 'en']) for (const type of TYPES) {
+    const form = X.editorForm(type, hassOf(lng), type === 'grafit-card' ? FULL : BASES[type]);
+    assert.equal(inGrid(form.schema, false).join(', '), '', `${lng} ${type}`);
+  }
+  const de = X.editorForm('grafit-card', hassOf('de'), FULL), flat = JSON.stringify(de.schema);
+  assert.ok(flat.includes('"wake_time_helper"'), 'the wake time keeps its helper line, after the grid');
 });
 
 test('helper texts: the times group names itself once, kinds and favourites explain themselves', () => {

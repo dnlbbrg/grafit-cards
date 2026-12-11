@@ -188,3 +188,32 @@ for (const [mode, th] of Object.entries(THEMES)) {
     assert.ok(g.off.min >= 3, `off ${g.off.min.toFixed(2)}`);
   });
 }
+
+// ---------- T16: a hidden group names its reason in full (house round 2026-12-11: "1 von einer Art, die Grafit nicht von selbst …" cut on a phone) ----------
+for (const w of [976, 342]) {
+  test(`T16 ${w} px: every hidden group heading wraps instead of ending in an ellipsis`, async () => {
+    const r = await at(w, { config: { type: 'custom:grafit', demo: 'family' } }, `(async () => { await window.__open(['hidden']);
+      const heads = [...window.__ed.shadowRoot.querySelectorAll('details.sub > summary .t')];
+      return { n: heads.length, cut: heads.filter(t => t.scrollWidth - t.clientWidth >= 1 || getComputedStyle(t).textOverflow === 'ellipsis').map(t => t.textContent) }; })()`);
+    assert.ok(r.n > 0, 'the demo house has hidden groups');
+    assert.deepEqual(r.cut, []);
+  });
+}
+
+// ---------- T17: a text button standing alone on its line starts at the text column (house round 2026-12-11: "Räume zusammenlegen" 8 px in) ----------
+for (const w of [976, 402]) {
+  test(`T17 ${w} px: a lone text button lines its label up with the text above it`, async () => {
+    const r = await at(w, { config: { type: 'custom:grafit', demo: 'family' } }, `(async () => { await window.__open(${JSON.stringify(ALL)});
+      const root = window.__ed.shadowRoot, out = [];
+      for (const b of root.querySelectorAll('.tb')) {
+        const p = b.parentElement;
+        if (p.children.length !== 1 || p.matches('.tr') || !b.offsetWidth) continue;
+        const rg = document.createRange(); rg.selectNodeContents(b);
+        const text = rg.getBoundingClientRect().left, col = p.getBoundingClientRect().left;
+        out.push({ k: b.dataset.a, d: Math.round((text - col) * 10) / 10 });
+      }
+      return out; })()`);
+    assert.ok(r.some(x => x.k === 'merge-open'), 'the merge button is there');
+    assert.deepEqual(r.filter(x => Math.abs(x.d) > 0.5), []);
+  });
+}

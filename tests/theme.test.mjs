@@ -170,3 +170,21 @@ test('theme.css: the card screen has the HA radius and border for every palette 
   }
   assert.equal(shapeOf('grafit-night', 'night').includes('border-radius:0'), false, 'the reset is only under :host([data-surface])');
 });
+
+// No cream, beige or warm paper in a light interface. The evening palette was #FBF8F2; every surface, line and grey of a
+// light grafit palette is a neutral grey (red and blue channel within 2 of each other), in the palette table, theme.css and base.css.
+// The night palette keeps its dimmed warm greys on near black on purpose: less blue light from a wall at night
+test('no light grafit palette has a yellowish tint in its surfaces, lines or greys', () => {
+  const NEUTRAL = ['--bg', '--cap', '--well', '--line', '--line-s', '--tick', '--edge', '--gr', '--ink', '--filled', '--dim'];
+  const warm = hex => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex); return !!m && parseInt(m[1], 16) - parseInt(m[3], 16) > 2; };
+  const light = v => v['--bg'] && parseInt(v['--bg'].slice(1, 3), 16) > 128;
+  const lights = Object.entries(T.THEME_VALUES).filter(([, v]) => light(v));
+  assert.ok(lights.some(([n]) => n === 'grafit-evening') && lights.some(([n]) => n === 'grafit-day'));
+  for (const [name, v] of lights) for (const k of NEUTRAL) if (v[k]) assert.ok(!warm(v[k]), `${name} ${k} ${v[k]}`);
+  for (const f of ['card/theme.css', 'card/base.css', 'card/pages.css']) {
+    const css = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').replace(/(\.nacht|grafit-night|grafit-dark)[^{]*\{[^}]*\}/g, '');
+    for (const [, k, hex] of css.matchAll(/(--(?:bg|cap|well|line|line-s|tick|edge|gr|ink|filled|dim)):\s*(#[0-9a-f]{6})\b/gi)) assert.ok(!warm(hex), `${f} ${k} ${hex}`);
+  }
+  const el = readFileSync(new URL('../card/src/90-element.js', import.meta.url), 'utf8');
+  for (const [hex] of el.matchAll(/#[0-9a-f]{6}\b/gi)) assert.ok(!warm(hex), `90-element.js ${hex}`);
+});

@@ -211,6 +211,11 @@ function withLabelLines(schema, labelOf, lined) {
 // for one indent); drop it once HA draws the helper itself. Fields inside an object selector keep HA's own
 function withListHelpers(schema, helperOf) {
   return schema.flatMap(f => {
+    if (f.schema && f.type === 'grid') {
+      // a line inside a grid would take the next cell (beside the field, above its label: Aufstehzeit, house round 2026-12-11): the lines of a grid follow the grid
+      const inner = withListHelpers(f.schema, helperOf), lines = inner.filter(x => x.type === 'constant' && /_helper$/.test(x.name));
+      return [{ ...f, schema: inner.filter(x => !lines.includes(x)) }, ...lines];
+    }
     if (f.schema) return [{ ...f, schema: withListHelpers(f.schema, helperOf) }];
     const h = edOwnLines(f) && helperOf(f.name);
     if (!h) return [f];

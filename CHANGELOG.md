@@ -4,6 +4,17 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-11
+
+### Changed
+
+- Evening palette and the night view in a light profile: neutral greys instead of a warm tint.
+
+### Fixed
+
+- Alarm and other option sheets: a long mode name such as "Abwesend" stays inside its button.
+- Editor: the wake time hint sits below its field, hidden group headings wrap, and lone text buttons line up with the text.
+
 ## [0.1.4] - 2026-12-11
 
 ### Added
@@ -67,7 +78,8 @@ First release: a Home Assistant dashboard and cards for wall tablets, phones and
 - Looks: four day phases and a night view, light and dark, German and English.
 - Layouts for phone, tablet and wall tablet, plus a demo home at `?grafit-demo`.
 
-[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.1...v0.1.2

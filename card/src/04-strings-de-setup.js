@@ -27,7 +27,7 @@ Object.assign(STRINGS.de, {
   'setup.pal_auto_sub': 'Grafit-Farben, auf dem Wandtablet nach Tageszeit.',
   'setup.pal_grafit_sub': 'Immer die Grafit-Farben.',
   'setup.pal_ha_sub': 'Die Farben deines Themes.',
-  'setup.pal_phases_sub': 'Morgens hell, abends warm, nachts dunkel.',
+  'setup.pal_phases_sub': 'Morgens hell, abends gedämpft, nachts dunkel.',
   'setup.font_archivo_sub': 'Die schmale Schrift von Grafit.',
   'setup.font_ha_sub': 'Die Schrift deines Themes.',
   'setup.done_title': 'Grafit ist eingerichtet',

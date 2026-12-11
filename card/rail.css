@@ -40,7 +40,7 @@
 .dial-key{min-width:56px;min-height:48px;font-size:24px}
 .words,.opts{display:grid;gap:8px;min-inline-size:0;align-self:stretch;width:100%}
 .words-l{color:var(--gr);font-size:15px}
-.word-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:8px}
+.word-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(5.5em,var(--wmin,0px))),1fr));gap:8px}   /* --wmin: the widest label with its padding, set by fitWords */
 .word{appearance:none;box-sizing:border-box;min-height:48px;padding:8px 12px;font:inherit;font-weight:550;color:var(--ink);background:var(--cap);border:1px solid var(--line);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 li>.word{overflow-wrap:anywhere}   /* free text (a todo item, a URL) may break anywhere; mode labels in a .word-g break only at a space or after a slash */
 .word:disabled{color:var(--gr);cursor:default;transform:none}

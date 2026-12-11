@@ -27,7 +27,7 @@ Object.assign(STRINGS.en, {
   'setup.pal_auto_sub': 'Grafit colours, by time of day on the wall tablet.',
   'setup.pal_grafit_sub': 'Always Grafit\'s colours.',
   'setup.pal_ha_sub': 'Your theme\'s colours.',
-  'setup.pal_phases_sub': 'Bright in the morning, warm in the evening, dark at night.',
+  'setup.pal_phases_sub': 'Bright in the morning, softer in the evening, dark at night.',
   'setup.font_archivo_sub': 'Grafit\'s narrow typeface.',
   'setup.font_ha_sub': 'Your theme\'s font.',
   'setup.done_title': 'Grafit is set up',

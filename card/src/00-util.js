@@ -265,6 +265,17 @@ function fitWords(root) {
   keys.forEach(k => k.removeAttribute('data-nosg'));
   const long = keys.map(k => { const s = k.querySelector('.ks'); return !!s && !!s.querySelector('.sg') && getComputedStyle(s).whiteSpace === 'nowrap' && s.scrollWidth - s.clientWidth >= 1; });
   keys.forEach((k, i) => { if (long[i]) k.setAttribute('data-nosg', ''); });
+  // a row of mode buttons (.word-g) keeps every label inside its padding: the column minimum (5.5em in rail.css) grows to the
+  // widest label plus its padding ("Abwesend" in four phone columns ran into the border), so the grid takes fewer columns instead.
+  // A label measures at the current column width (a label with a space may wrap), so a later resize refits through the screen's
+  // ResizeObserver; every width is read before the first write
+  const groups = [...root.querySelectorAll('.word-g')];
+  const need = groups.map(g => Math.max(0, ...[...g.children].filter(b => b.matches('.word:not(.ic)')).map(b => {
+    const cs = getComputedStyle(b), r = b.ownerDocument.createRange(); r.selectNodeContents(b);
+    if (typeof r.getBoundingClientRect !== 'function') return 0;   // a DOM without layout (jsdom) measures nothing
+    return Math.ceil(r.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth));
+  })));
+  groups.forEach((g, i) => g.style.setProperty('--wmin', `${need[i]}px`));
   if (typeof fitAgendaLists === "function") fitAgendaLists(root);   // 20-jetzt.js (absent when a test loads only the util files)
   const els = [...root.querySelectorAll(FIT_WORDS)];
   for (const el of els) { el.removeAttribute('data-hy'); el.removeAttribute('data-sm'); el.removeAttribute('data-bw'); hyText(el, t => t.replace(/\u00AD/g, '')); el.style.removeProperty('hyphens'); }

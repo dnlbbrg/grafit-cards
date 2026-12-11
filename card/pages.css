@@ -336,7 +336,7 @@ button.key.sw.narrow{text-align:center}
  
 
 /* ---------- Nacht: "Der Morgen auf einen Blick" ---------- */
-.screen.v-nacht{--dim:#66625C}
+.screen.v-nacht{--dim:#646464}
 .v-nacht .digits{color:var(--ink)}
 .v-nacht .cap{color:var(--dim)}
 .v-nacht .cap b{color:var(--gr)}

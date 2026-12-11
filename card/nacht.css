@@ -4,7 +4,7 @@
 .v-nacht .main:has(.hs){grid-template-columns:470px minmax(0,1fr) 360px;grid-template-areas:"clock tmr hs"}
 .v-nacht.a-169 .main:has(.hs){grid-template-columns:470px minmax(0,1fr) 400px}
 /* the ruler numbers, captions and values need 4.5:1 on the night ground (#66625C gave 3.25:1). Only a dark ground gets the lighter grey:
-   the night view in a light profile keeps a day or evening palette, and #8C8780 on white is 3.56:1 (pages.css has #66625C, 6:1 there); the ha palette names its ground in data-ground (86-theme.js applyTheme) */
+   the night view in a light profile keeps a day or evening palette, and #8C8780 on white is 3.56:1 (pages.css has the neutral #646464, 5.9:1 there); the ha palette names its ground in data-ground (86-theme.js applyTheme) */
 .screen.v-nacht:not([data-palette=grafit-day],[data-palette=grafit-evening],[data-palette=grafit-eink],[data-ground=light]){--dim:#8C8780}
 /* interactive rows keep 8 px between their boxes */
 .v-nacht .state{display:flex;flex-direction:column;gap:8px}

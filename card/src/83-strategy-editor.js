@@ -640,7 +640,7 @@ class GrafitStrategyEditor extends GBase {
       const items = list.slice(0, cap).map(r => this._hiddenRow(r, T, lng)).join('')
         + (rest > 0 ? `<div class="li one nosort mre">${this._tb('more', plural('strategy.more_n', Math.min(rest, STRAT_ED_ROW_CAP), { c: this._n(Math.min(rest, STRAT_ED_ROW_CAP)) }, lng), ` data-k="${reason}"`)}</div>` : '');
       const why = reason === 'restored' ? `<p class="hp">${esc(T('strategy.restored_help'))}</p>` : '';
-      out.push(`<details class="sub" data-sub="${reason}"${filtering || this._subOpen[reason] ? ' open' : ''}><summary class="li one nosort"><div class="tx"><span class="t">${esc(head)}</span></div><div class="tr"><span class="chv">${edIcon('chevronDown')}</span></div></summary><div class="subb">${why}<div class="ls">${items}</div></div></details>`);
+      out.push(`<details class="sub" data-sub="${reason}"${filtering || this._subOpen[reason] ? ' open' : ''}><summary class="li one nosort wrap"><div class="tx"><span class="t">${esc(head)}</span></div><div class="tr"><span class="chv">${edIcon('chevronDown')}</span></div></summary><div class="subb">${why}<div class="ls">${items}</div></div></details>`);
     }
     return out.join('') || `<p class="hp">${esc(T('strategy.hidden_none'))}</p>`;
   }

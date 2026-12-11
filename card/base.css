@@ -25,11 +25,11 @@
   --sun-3:#94CDA8;   /* energy Zaun   (1.8:1, always labelled with its value) */
 }
 .abend{
-  /* warmer white, same object; dimming comes from Fully brightness */
-  --bg:#FBF8F2; --cap:#FFFEFB; --well:#F1EDE5; --line:#C4BEB4; --line-s:#E2DCD2; --tick:#9C958B;
-  --edge:#B0A99E; --gr:#4E4943; --ink:#1B1915;
+  /* a softer grey ground, same object; dimming comes from Fully brightness (neutral grey, no warm tint) */
+  --bg:#F5F5F5; --cap:#FAFAFA; --well:#EAEAEA; --line:#BDBDBD; --line-s:#DADADA; --tick:#999999;
+  --edge:#ADADAD; --gr:#4A4A4A; --ink:#1A1A1A;
   --signal:#E5531A; --signal-halo:rgba(229,83,26,.16);
-  --accent:#2A5BD7; --outline:#1D8A56; --filled:#4E4943; --sun-1:#1D8A56; --sun-2:#4FAE78; --sun-3:#94CDA8;
+  --accent:#2A5BD7; --outline:#1D8A56; --filled:#4A4A4A; --sun-1:#1D8A56; --sun-2:#4FAE78; --sun-3:#94CDA8;
 }
 .nacht{
   /* dark; hues dimmed so nothing glows in a dark room */

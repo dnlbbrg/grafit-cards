@@ -321,11 +321,11 @@ class GrafitCard extends GrafitElement {
     el.style.gridTemplateAreas = one ? '"main"' : '';
     el.style.gridTemplateRows = one ? (key === 'home' && ctx.host === 'card' ? 'auto' : 'minmax(0,1fr)') : '';
     if (this.host !== this) {
-      const bg = (THEME_VALUES[ctx.palette] || {})['--bg'] || (legacy ? (dark ? '#0B0B0A' : warm ? '#FBF8F2' : '#FFFFFF') : '');
+      const bg = (THEME_VALUES[ctx.palette] || {})['--bg'] || (legacy ? (dark ? '#0B0B0A' : warm ? '#F5F5F5' : '#FFFFFF') : '');
       if (bg && this.host.style.background !== bg) this.host.style.background = bg;
     } else {
       // a plan card paints its own rounded screen: a host colour behind it shows as bright corners in dark (the white of the mount)
-      const bg = legacy ? (dark ? '#0B0B0A' : warm ? '#FBF8F2' : '#FFFFFF') : 'transparent';
+      const bg = legacy ? (dark ? '#0B0B0A' : warm ? '#F5F5F5' : '#FFFFFF') : 'transparent';
       if (this.style.background !== bg) this.style.background = bg;
     }
   }

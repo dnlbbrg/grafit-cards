@@ -55,6 +55,7 @@ font-family:var(--grafit-font,Archivo,system-ui,sans-serif);color:var(--ge-ink)}
 .addr .qrb{box-sizing:border-box;width:96px;height:96px;margin:0;padding:var(--ge-s2);border-radius:8px;background:#fff}.addr .qrb svg{display:block;width:100%;height:100%}
 .addr .ax{min-width:0}.addr .ax>*{display:block;margin:0}.addr .ax>*+*{margin-top:var(--ge-s2)}
 .addr .ax>.tb{display:inline-flex;margin-top:var(--ge-s1);padding-inline-start:0}
+div:not(.tr)>.tb:only-child{padding-inline-start:0}   /* a text button alone on its line starts at the text column, like the copy button of an address */
 .addr .at{font-size:14px;line-height:20px;font-weight:400}
 .addr .url{font:400 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ge-ink)}.addr .url .nb{white-space:nowrap}
 @container (max-width:399px){.addr{grid-template-columns:minmax(0,1fr)}.addr .qrb{justify-self:start}.addr .ax{margin-top:var(--ge-s2)}}
