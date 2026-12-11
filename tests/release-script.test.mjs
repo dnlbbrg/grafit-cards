@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { deflateSync, crc32 } from 'node:zlib';
 import { readFileSync } from 'node:fs';
-import { hacsProblems, notesOf, releaseCalls, releaseTitle, versionProblems } from '../tools/release.mjs';
+import { hacsProblems, notesOf, releaseCalls, releaseRunOf, releaseTitle, versionProblems } from '../tools/release.mjs';
 import { notesProblems } from '../tools/release-notes-lint.mjs';
 import { previewProblems, stripTextChunks, TITLE, SUBLINE } from '../tools/social-preview.mjs';
 
@@ -58,6 +58,17 @@ test('release: the draft carries no discussion category, publishing the draft st
   const [create, edit] = releaseCalls('v0.1.0', 'abc', 'v0.1.0', '/tmp/notes.md');
   assert.ok(create.includes('--draft') && !create.includes('--discussion-category'));
   assert.deepEqual(edit.slice(edit.indexOf('--discussion-category')), ['--discussion-category', 'Announcements']);
+});
+
+test('release: step 10 takes the Validate run of this release commit, never the newest of an earlier release', () => {
+  const runs = [
+    { headSha: 'new', status: 'in_progress', conclusion: '', url: 'u-new-running' },
+    { headSha: 'old', status: 'completed', conclusion: 'success', url: 'u-old' },
+  ];
+  assert.equal(releaseRunOf(runs, 'new'), null);
+  assert.equal(releaseRunOf([{ ...runs[0], status: 'completed', conclusion: 'failure' }, runs[1]], 'new').url, 'u-new-running');
+  assert.equal(releaseRunOf(runs, 'old').url, 'u-old');
+  assert.equal(releaseRunOf([], 'new'), null);
 });
 
 test('release: the script without a version prints its usage and exits 2', () => {

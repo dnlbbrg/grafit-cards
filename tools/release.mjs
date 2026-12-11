@@ -156,8 +156,7 @@ function main(argv) {
   const url = out('gh', ['release', 'view', tag, '--json', 'url', '--jq', '.url']);
   let event = null;
   for (let i = 0; i < 40 && !event; i++) {
-    const list = JSON.parse(out('gh', ['run', 'list', '--workflow', 'validate.yml', '--event', 'release', '--json', 'status,conclusion,url']) || '[]');
-    event = list.find(r => r.status === 'completed');
+    event = releaseRunOf(JSON.parse(out('gh', ['run', 'list', '--workflow', 'validate.yml', '--event', 'release', '--json', 'status,conclusion,url,headSha']) || '[]'), sha);
     if (!event) spawnSync('sleep', ['15']);
   }
   console.log(`release: ${url}`);
@@ -166,6 +165,10 @@ function main(argv) {
   if (event.conclusion !== 'success') stop(10, `the Validate run of the release event concluded ${event.conclusion}`);
   ok(10, 'done');
 }
+
+// Step 10: the completed Validate run of this release, found by its commit. The newest completed release run can be
+// the previous release's while this one is still queued (v0.1.4 printed the run of v0.1.3 as its own).
+export const releaseRunOf = (runs, sha) => runs.find(r => r.headSha === sha && r.status === 'completed') || null;
 
 // Home Assistant's update dialog prints "# <tag>  - <title>" per release when the two differ, so the title is the tag.
 export const releaseTitle = version => `v${version}`;
