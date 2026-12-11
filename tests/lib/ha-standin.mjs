@@ -16,9 +16,11 @@ if (!customElements.get('ha-form')) customElements.define('ha-form', class exten
   set hass(v) {}
   _draw() {
     const s = this._s || []; if (!s.length) return;
-    const one = s[0], sel = one.selector || {}, v = this._data[one.name];
+    // HA draws values as text: a name or id never becomes markup here either
+    const t = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const one = s[0], sel = one.selector || {}, raw = this._data[one.name], v = raw == null ? raw : t(raw);
+    const place = one.required ? undefined : (one.default == null ? one.default : t(one.default));
     const multi = sel.area && sel.area.multiple, num = !!sel.number;
-    const place = one.required ? undefined : one.default;
     const box = (inner) => '<div class="box" style="height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 16px">' + inner + '</div>';
     let body;
     if (sel.boolean) body = '<div style="height:56px"><span class="track" style="display:block;width:40px;height:24px"></span></div>';

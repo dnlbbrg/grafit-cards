@@ -129,7 +129,7 @@ const Musik = {
       // a station on air: the same view for every station, Stopp goes back to the dial at once (pending stop)
       const st = this.stations(), x = st[m.station], nx = (m.station + 1) % st.length, now = this.radioNow(m), art = this.mediaArt(m);
       const vol = m.a.volume_level != null ? ` · <span data-tw>${Math.round(m.a.volume_level * 100)} %</span>` : '';
-      return `<div class="radio" data-k="ll-radio" data-in="rise" data-out="gone"><div class="lbl"><span class="cap">${EQ}<b>${this.tt('media.playing')}</b> · ${tx(fxText(`lb-${x.name}`, esc(x.name)))}</span><span class="cap">${this.rooms()}${vol}</span></div>` +
+      return `<div class="radio" data-k="ll-radio" data-in="rise" data-out="gone"><div class="lbl"><span class="cap">${EQ}<b>${this.tt('media.playing')}</b> · ${tx(fxText(`lb-${x.name}`, esc(x.name)))}</span><span class="cap">${esc(this.rooms())}${vol}</span></div>` +
         `<div class="np"><div class="art${art.cls}" data-k="art-${m.station}" data-in="pop" data-out="gone">${art.html}</div>` +
         `<div class="meta"><h4 data-k="${esc(`t-${now.title}`)}" data-in="rise" data-out="fade">${esc(now.title)}</h4>` +
         `<div class="by" data-k="${esc(`by-${now.by}`)}" data-in="rise" data-out="fade">${esc(now.by)}</div>` +
@@ -139,7 +139,7 @@ const Musik = {
     }
     if (m && m.active && m.station < 0) {
       const art = this.mediaArt(m);
-      return `<div class="np-wrap" data-k="ll-np" data-in="rise" data-out="gone"><div class="lbl"><span class="cap">${m.playing ? `${EQ}<b>${this.tt('media.playing')}</b>` : `<b>${this.tt('media.paused')}</b>`} · ${tx(fxText(`lb-${m.label}`, esc(m.label)))}</span><span class="cap">${this.rooms()}</span></div>` +
+      return `<div class="np-wrap" data-k="ll-np" data-in="rise" data-out="gone"><div class="lbl"><span class="cap">${m.playing ? `${EQ}<b>${this.tt('media.playing')}</b>` : `<b>${this.tt('media.paused')}</b>`} · ${tx(fxText(`lb-${m.label}`, esc(m.label)))}</span><span class="cap">${esc(this.rooms())}</span></div>` +
         `<div class="np"><div class="art${art.cls}">${art.html}</div><div class="meta"><h4 data-k="${esc(`t-${m.a.media_title || m.label}`)}" data-in="rise" data-out="fade">${esc(m.a.media_title || m.label)}</h4>` +
         `<div class="by" ${by(m.a)}>${esc([m.a.media_artist, m.a.media_album_name].filter(Boolean).join(' · '))}</div>` +
         `<div class="bot"><button type="button" class="key btn" data-k="np-play" data-a="mp" data-p="${m.playing ? 'media_pause' : 'media_play'}" aria-label="${m.playing ? this.tt('media.pause') : this.tt('media.resume')}">${m.playing ? fxIcon('i-pause', ICON.pause) : fxIcon('i-play', ICON.play)}</button>` +

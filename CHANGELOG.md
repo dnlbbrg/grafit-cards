@@ -4,43 +4,57 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-11
+
+> [!IMPORTANT]
+> Security update: please install it. A media player name could carry markup into the Musik view.
+
+### Security
+
+- Music: the media player name is now shown as text in the Musik view and its header. A device that names itself could inject markup there before.
+- Home card: a cover position that is not a number shows as a dash instead of being placed in the page.
+
+### Fixed
+
+- Home card: a tap on a weather key or on a key with a `navigate` tap action now opens its view. It did nothing before.
+
 ## [0.1.2] - 2026-12-10
 
 ### Added
 
-- "N batteries low" now shows which ones: a tap on the line under the clock, on the House row or in the System view lists each device once with its room, its charge and, with Battery Notes, its battery type, weakest first. A tap on a device opens it in Home Assistant.
-- With `cameras: true`, camera images appear in their room view and in the Security view, grouped by room. A tap opens the live view ([#4](https://github.com/dnlbbrg/grafit-cards/issues/4)).
-- The room name on a room card opens the room view, so small rooms are reachable without "+N" ([#5](https://github.com/dnlbbrg/grafit-cards/issues/5)).
-- The README shows the videos about Grafit Cards on the Alles Automatisch YouTube channel, each with its written guide.
+- Batteries: "N batteries low" now lists each device once with room and charge, weakest first, and the battery type with Battery Notes. Tap a device to open it.
+- Cameras: with `cameras: true`, camera images show in their room view and in the Security view, grouped by room. Tap for live view ([#4](https://github.com/dnlbbrg/grafit-cards/issues/4)).
+- Room card: the room name opens the room view, so small rooms are reachable without "+N" ([#5](https://github.com/dnlbbrg/grafit-cards/issues/5)).
 
 ### Fixed
 
-- Home batteries, power stations and phones no longer count as low batteries, and a device with several battery sensors counts once.
-- A rain sensor (moisture sensor named rain or Regen) is no longer announced as a water hazard.
+- Batteries: home batteries, power stations and phones no longer count as low, and a device with several battery sensors counts once.
+- Water alarm: a rain sensor (moisture sensor named rain or Regen) is no longer announced as a water hazard.
 
 ## [0.1.1] - 2026-11-30
 
-### Fixed
-
-- The documentation link of the Grafit dashboard and of the cards in the Home Assistant pickers opened a missing page. It now opens https://github.com/dnlbbrg/grafit-cards.
-
 ### Changed
 
-- The install instructions start with the Marketplace of Home Assistant 2026.11 and newer. HACS stays for older versions, and the manual install is unchanged.
+- Install: the instructions start with the Home Assistant Marketplace (2026.11 and newer). HACS stays for older versions, manual install is unchanged.
+
+### Fixed
+
+- Documentation link: in the Home Assistant card and dashboard pickers it opened a missing page. It now opens the Grafit Cards page on GitHub.
 
 ## [0.1.0] - 2026-11-30
 
-First public release.
+First release: a Home Assistant dashboard and cards for wall tablets, phones and tablets.
 
 ### Added
 
-- Grafit dashboard (`custom:grafit`): builds itself from your areas, with Home, Rooms, Lights, Climate, Security, Media, Energy, Weather, Agenda and House views.
-- Setup wizard with live preview, arrange mode and visual editor.
+- Dashboard: `custom:grafit` builds itself from your areas, with Home, Rooms, Lights, Climate, Security, Media, Energy, Weather, Agenda and House views.
+- Setup: a wizard with live preview, an arrange mode and a visual editor.
 - Cards for your own dashboards: `grafit-card` (Home), `grafit-room`, `grafit-key`, `grafit-glance` and `grafit-media`.
-- Four day phases and a night view, light and dark, German and English.
-- Layouts for phone, tablet and wall tablet, and a demo home (`?grafit-demo`).
+- Looks: four day phases and a night view, light and dark, German and English.
+- Layouts for phone, tablet and wall tablet, plus a demo home at `?grafit-demo`.
 
-[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/dnlbbrg/grafit-cards/releases/tag/v0.1.0

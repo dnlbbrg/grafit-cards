@@ -225,3 +225,16 @@ test('Gute Nacht calls the script or scene of night.scene and toasts', () => {
   ok(none.c, 'gute-nacht', '');
   assert.equal(none.calls.length, 0);
 });
+
+// a navigate action (weather keys, tap_action navigate) runs the card's own nav with the card as `this`; before 0.1.3 it ran
+// on the actions object and threw in cfgOf(this). Outside a wall tablet the card hands the path to Home Assistant.
+test('a navigate action reaches the nav of the card it was tapped on', async () => {
+  const pushed = [], events = [];
+  ctx.history = { pushState: (s, t, path) => pushed.push(path) };
+  ctx.CustomEvent = class { constructor(type) { this.type = type; } };
+  ctx.window.dispatchEvent = e => events.push(e.type);
+  const { c } = make({ weather: 'weather.home' }, { 'weather.home': st('sunny', { temperature: 20 }) });
+  await vm.runInContext('runAction', ctx)(c, { type: 'navigate', path: 'weather' }, 'weather.home');
+  assert.deepEqual(pushed, ['weather']);
+  assert.deepEqual(events, ['location-changed']);
+});

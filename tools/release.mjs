@@ -5,7 +5,7 @@
 //   node tools/release.mjs 0.1.0 --publish  does it
 //
 // Steps, each one a hard stop: 1 account, clean tree, main equals origin/main. 2 version in package.json, CHANGELOG and
-// bundle, valid heading date, no placeholder date, tag free. 3 fresh build equals dist/. 4 npm test, layout, browser
+// bundle, valid heading date, no placeholder date, tag free, notes that pass tools/release-notes-lint.mjs. 3 fresh build equals dist/. 4 npm test, layout, browser
 // (the two browser commands behind GRAFIT_TEST_WRAPPER when it is set). 5 private scan. 6 hacs.json keys, green Validate
 // run on HEAD. 7 to 10 draft release with the asset, hash check, publish, Validate run of the release event.
 // A dry run in a clone that does not come from the public repository reports steps 1 and 6 as "not pushed" and goes on.
@@ -15,6 +15,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { notesProblems } from './release-notes-lint.mjs';
 
 const OWNER = 'dnlbbrg', REPO = 'grafit-cards';
 const HACS_KEYS = ['name', 'content_in_root', 'zip_release', 'filename', 'hide_default_branch', 'homeassistant', 'country', 'persistent_directory', 'render_readme'];
@@ -87,6 +88,7 @@ function main(argv) {
   if (pushed && run('gh', ['api', `repos/${OWNER}/${REPO}/git/ref/tags/${tag}`]).status === 0) problems.push(`tag ${tag} exists on GitHub`);
   const notes = notesOf(changelog, version);
   if (!notes) problems.push(`the CHANGELOG section of ${version} is missing or empty`);
+  else problems.push(...notesProblems(notes, { tag: `v${version}`, title: releaseTitle(version) }).map(p => `release notes: ${p}`));
   if (problems.length) stop(2, problems.join('; '));
   ok(2, `version ${version} agrees in package.json, CHANGELOG and bundle, tag is free`);
 
@@ -130,7 +132,7 @@ function main(argv) {
 
   const notesFile = join(tmp, 'notes.md');
   writeFileSync(notesFile, notes + '\n');
-  const title = `Grafit Cards ${tag}`;
+  const title = releaseTitle(version);
   const calls = releaseCalls(tag, sha, title, notesFile);
   if (!publish) {
     console.log(`\nrelease notes of ${tag}:\n${notes}\n\nwith --publish these gh calls run:`);
@@ -164,6 +166,9 @@ function main(argv) {
   if (event.conclusion !== 'success') stop(10, `the Validate run of the release event concluded ${event.conclusion}`);
   ok(10, 'done');
 }
+
+// Home Assistant's update dialog prints "# <tag>  - <title>" per release when the two differ, so the title is the tag.
+export const releaseTitle = version => `v${version}`;
 
 // The gh calls of steps 7 and 9. GitHub refuses a discussion category on a draft, so the announcement discussion
 // starts when the draft is published.

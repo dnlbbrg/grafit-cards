@@ -248,7 +248,7 @@ function keysArrange(card, o) {
 async function runAction(el, action, entityId) {
   if (!action) return;
   if (action.type === 'service') { await el.call(action.domain, action.service, action.data); return; }
-  if (action.type === 'navigate') { el.actions.nav(action.path); return; }
+  if (action.type === 'navigate') { el.actions.nav.call(el, action.path); return; }
   if (action.type === 'sheet') {
     const kctx = el.ctx.kctx, st = kctx.hass.states[entityId];
     const cls = classify(entityId, kctx.hass.entities && kctx.hass.entities[entityId], st);

@@ -61,11 +61,11 @@ test('the build fails above each budget', () => {
   }
 });
 
-test('the default budgets are 120 KB of font, 320 KB of code gzip and 1400 KB raw', () => {
+test('the default budgets are 120 KB of font, 330 KB of code gzip and 1400 KB raw', () => {
   const py = readFileSync(`${root}tools/build-card.py`, 'utf8');
   const dflt = flag => Number(py.match(new RegExp(`"${flag}", type=float, default=(\\d+)`))?.[1]);
   assert.equal(dflt('--font-kb'), 120);
-  assert.equal(dflt('--code-gzip-kb'), 320);
+  assert.equal(dflt('--code-gzip-kb'), 330);
   assert.equal(dflt('--raw-kb'), 1400);
 });
 

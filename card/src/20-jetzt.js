@@ -76,7 +76,7 @@ const HomeView = {
     if (active === 'musik') {
       const rooms = this.rooms();
       status = this.statusItems('musik', [
-        ['c', 'span class="cap"', rooms ? tv(this, 'nav.playing_in') : tv(this, 'nav.music')], ['r', 'b', rooms || tv(this, 'media.idle')], ['s', 'i class="sep"', ''],
+        ['c', 'span class="cap"', rooms ? tv(this, 'nav.playing_in') : tv(this, 'nav.music')], ['r', 'b', rooms ? esc(rooms) : tv(this, 'media.idle')], ['s', 'i class="sep"', ''],
         ['t', 'b class="time"', clockSpans(new Date(), ':')]]);
     } else if (active === 'wetter') {
       status = this.wtStatus();
@@ -730,7 +730,7 @@ const HomeView = {
       const r = this.st(cfg.cover.id);
       if (r) {
         const p = r.attributes.current_position;
-        rl = r.state === 'opening' ? tv(this, 'home.cover_opening') : r.state === 'closing' ? tv(this, 'home.cover_closing') : p === 100 || (p == null && r.state === 'open') ? tv(this, 'state.open') : p === 0 || r.state === 'closed' ? tv(this, 'state.closed') : `${p} %`;
+        rl = r.state === 'opening' ? tv(this, 'home.cover_opening') : r.state === 'closing' ? tv(this, 'home.cover_closing') : p === 100 || (p == null && r.state === 'open') ? tv(this, 'state.open') : p === 0 || r.state === 'closed' ? tv(this, 'state.closed') : p != null && p !== '' && Number.isFinite(Number(p)) ? `${Math.round(Number(p))} %` : '–';
       }
       const moving = r && (r.state === 'opening' || r.state === 'closing');
       const rk = (dir, icon, label) => `<button type="button" class="key sw narrow" data-k="rollo-${dir}" data-a="rollo" data-p="${moving ? 'stop' : dir}">${moving ? fxIcon('i-stop', ICON.stop) : fxIcon(`i-${dir}`, icon)}<div class="name">${fxText(moving ? 'l-stop' : `l-${dir}`, moving ? tv(this, 'common.stop') : label)}</div></button>`;
