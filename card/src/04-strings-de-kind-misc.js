@@ -41,7 +41,7 @@ Object.assign(STRINGS.de, {
   'kind.plant.conductivity': 'Leitfähigkeit',
   'kind.plant.brightness': 'Helligkeit',
   'kind.plant.battery': 'Akku',
-  'kind.person.home': 'Zuhause',
+  'kind.person.home': 'Zu Hause',
   'kind.person.away': 'Unterwegs',
   'kind.scene.last': 'Zuletzt aktiviert {ago}',
   'kind.scene.last_on': 'Zuletzt aktiviert am {date}',

@@ -11,7 +11,7 @@ const ids = Object.keys(h.states);
 const dom = d => ids.filter(i => i.startsWith(`${d}.`));
 const KEYS = {
   entities: ['area_id', 'device_id', 'entity_category', 'entity_id', 'hidden', 'icon', 'labels', 'name', 'platform'],
-  devices: ['area_id', 'id', 'labels', 'name', 'name_by_user'], areas: ['area_id', 'floor_id', 'icon', 'labels', 'name'], floors: ['floor_id', 'level', 'name'],
+  devices: ['area_id', 'id', 'labels', 'name', 'name_by_user'], areas: ['area_id', 'floor_id', 'humidity_entity_id', 'icon', 'labels', 'name', 'temperature_entity_id'], floors: ['floor_id', 'level', 'name'],
 };
 
 test('us is registered lazily, even when its file comes before family', () => {

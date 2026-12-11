@@ -9,6 +9,7 @@ const LABEL_ALIASES = { 'grafit-hide': 'grafit_hide', no_dboard: 'grafit_hide', 
 const REG_INFRA_DOMAINS = new Set(['sun', 'zone', 'conversation', 'tts', 'stt', 'notify', 'ai_task', 'assist_satellite',
   'tag', 'wake_word', 'persistent_notification', 'device_tracker', 'update', 'remote']);
 
+const regSid = v => (typeof v === 'string' && v ? v : null);   // an area sensor setting: a missing, null or non-string value is not set
 const regNorm = s => String(s == null ? '' : s).trim().toLowerCase().replace(/[\s-]+/g, '_');
 
 // normalised id, alias or localised name -> GrafitLabel; rebuilt when the string tables change (cheap, 11 + few)
@@ -99,7 +100,8 @@ function readRegistry(hass, extras) {
     const a = areaObj[k];
     const id = a.area_id || k;
     areas.set(id, { area_id: id, name: a.name || '', floor_id: a.floor_id || null, icon: a.icon || null,
-      labels: Array.isArray(a.labels) ? a.labels.slice() : [], order: i });
+      labels: Array.isArray(a.labels) ? a.labels.slice() : [], order: i,
+      temperature_entity_id: regSid(a.temperature_entity_id), humidity_entity_id: regSid(a.humidity_entity_id) });
   });
 
   const devices = new Map();
@@ -191,7 +193,8 @@ function registryKey(hass, labelCount, cfgKey) {
     add(e.entity_category); add(e.name); add(e.icon); add(e.platform);
   }
   for (const k of dKeys) { const d = devices[k]; add(d.id || k); add(d.area_id); add(d.name); add(d.name_by_user); add(labs(d.labels)); }
-  for (const k of aKeys) { const a = areas[k]; add(a.area_id || k); add(a.floor_id); add(a.name); add(a.icon); add(labs(a.labels)); }
+  for (const k of aKeys) { const a = areas[k]; add(a.area_id || k); add(a.floor_id); add(a.name); add(a.icon); add(labs(a.labels));
+    if (a.temperature_entity_id || a.humidity_entity_id) { add(a.temperature_entity_id); add(a.humidity_entity_id); } }
   for (const k of fKeys) { const f = floors[k]; add(f.floor_id || k); add(f.name); add(f.level); }
   add(labelCount); add(cfgKey);
   return `e${eKeys.length}.d${dKeys.length}.a${aKeys.length}.f${fKeys.length}.s${sCount}.${(h >>> 0).toString(16).padStart(8, '0')}`;

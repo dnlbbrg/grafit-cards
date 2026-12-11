@@ -234,7 +234,7 @@ test('a scene shows its second line while it runs: Läuft for a script, An for a
 // ---------- Home blocks from the household plan (attention, lead, keys, Jetzt an, wall arrangements) ----------
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors'];
 const H = loadSrc(['00-util', '02-config', '05-motion', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`),
-  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '15b-battery', '16-sentence', '18-base', '20-jetzt', '40-key', '41-rail', '43-kind-light', '44-kind-cover',
+  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15-attention', '15b-battery', '15c-people', '16-sentence', '18-base', '20-jetzt', '40-key', '41-rail', '43-kind-light', '44-kind-cover',
   '45-kind-climate', '46-kind-security', '48-kind-misc', '49-kind-media', '84-layout'],
 ['HomeView', 'Jetzt', 'capEnd', 'sameName', 'subLine', 'srcCap', 'dateShort', 'glue', 'wholeDeg', 'Data', 'HouseWorld', 'buildPlan', 'sizeOf', 'homeTabs', 'homeReading', 'HOME_TAB_WORD', 'JETZT_ACTIONS', 'GrafitElement', 'STRINGS', 'missingKeys', 't', 'plural', 'tr'],
 stubContext({ morph() {} }));
@@ -922,4 +922,38 @@ test('measured fit: a cut agenda at its smallest first unstacks the phone hero, 
   el.homeSettle();
   assert.deepEqual([attrs.has('data-flat'), el.renders], [true, 0], 'unstacked, nothing dropped');
   assert.equal(cuts.get('f|s'), 1, 'remembered for the situation');
+});
+
+// ---------- the people clause of the masthead opens the people sheet ----------
+test('masthead: the people clause is the one link, the paragraph reads like the sentence, plain text on e-ink', () => {
+  const hass = world('family'), plan = planOf(hass), el = home(plan);
+  const text = h => h.match(/<p class="mast">(.*?)<\/p>/)[1].replace(/<[^>]*>/g, '').replace(/&#39;/g, "'");
+  for (const lng of ['de', 'en']) {
+    const ctx = rctx(hass, plan, { lng, phase: 'day' }), parts = el.homeMastParts(ctx), html = el.homeMasthead(ctx);
+    assert.ok(parts.mastPeople, 'the family has a people clause');
+    assert.equal((html.match(/<a class="mast-pp" data-a="people" role="button" tabindex="0" aria-haspopup="dialog">/g) || []).length, 1);
+    assert.equal(html.match(/<a class="mast-pp"[^>]*>(.*?)<\/a>/)[1], parts.mastPeople);
+    assert.equal(text(html), parts.mast);
+    const ink = el.homeMasthead(rctx(hass, plan, { lng, phase: 'day', screen: 'eink' }));
+    assert.ok(!ink.includes('data-a="people"') && !ink.includes('mast-pp'));
+    assert.equal(text(ink), parts.mast);
+  }
+});
+
+test('masthead: the greeting and parts without a people clause stay plain text', () => {
+  const plan = lockPlan(), el = home(plan), hass = lockHass('locked');
+  assert.match(el.homeMasthead(rctx(hass, plan, { phase: 'day' })), /<p class="mast">Guten Tag\.<\/p>/);
+  const parts = el.homeMastParts(rctx(hass, plan, { phase: 'day' }));
+  assert.equal(parts.mastPeople, '');
+  const fam = world('family'), fp = planOf(fam), fe = home(fp), ctx = rctx(fam, fp);
+  assert.match(fe.homeMasthead(ctx, { o: 5, wx: null, mast: 'Plain & simple.' }), /<p class="mast">Plain &amp; simple\.<\/p>/);
+});
+
+test('masthead: fewer than two known persons have no people clause', () => {
+  const hass = world('family');
+  hass.states['person.mika'] = { ...hass.states['person.mika'], state: 'unavailable' };
+  hass.states['person.tom'] = { ...hass.states['person.tom'], state: 'unknown' };
+  const plan = planOf(world('family')), el = home(plan), ctx = rctx(hass, plan, { phase: 'day' });
+  assert.equal(el.homeMastParts(ctx).mastPeople, '');
+  assert.ok(!el.homeMasthead(ctx).includes('data-a="people"'));
 });

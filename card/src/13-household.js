@@ -405,15 +405,31 @@ function buildPlan(hass, extras, planCfg, now = new Date()) {
   const power = placed.filter(c => c.cls.kind === 'power');
   const primaryDevices = new Set(placed.filter(o => o.cls.primary && o.e.device_id).map(o => o.e.device_id));
   const hasOtherPrimary = c => !!c.e.device_id && primaryDevices.has(c.e.device_id);   // a sensor itself is never primary
-  const readingOf = (list, kind, climateAttr) => {
+  // G6 (issue #8): the area's own sensor setting in HA first, then a live room sensor that reads the room, then the thermostat.
+  // A sensor that does not read the room (outdoor or hardware words, a device whose primary is something else, such as the
+  // thermostat's own sensor) counts only when nothing else reads it. So a room without a thermostat keeps exactly its old reading:
+  // the first live good sensor is what the old find(good) returned, and otherwise the old fallback expression runs unchanged.
+  const areaReading = (areaIds, field) => {
+    for (const a of areaIds) {
+      const ar = reg.areas.get(a), id = ar && ar[field];
+      if (id && numOf(states[id] && states[id].state) !== null) return { entity: id, attr: null };
+    }
+    return null;
+  };
+  const readingOf = (list, kind, climateAttr, areaIds) => {
+    const set = areaReading(areaIds, kind === 'temp' ? 'temperature_entity_id' : 'humidity_entity_id');
+    if (set) return set;
+    const live = c => numOf(c.st && c.st.state) !== null;
+    const reads = c => !hhWord('tempExclude', c.name) && !hhWord('tempHardware', c.name) && !hasOtherPrimary(c);
+    const sensors = list.filter(c => c.cls.kind === kind).sort((a, b) => !live(a) - !live(b) || a.ord - b.ord);
+    const best = sensors.find(c => live(c) && reads(c));
+    if (best) return { entity: best.id, attr: null };
     const climate = list.find(c => c.cls.kind === 'climate' && numOf(attr(c.st, climateAttr)) !== null);
     if (climate) return { entity: climate.id, attr: climateAttr };
-    const sensors = list.filter(c => c.cls.kind === kind).sort((a, b) => (numOf(a.st && a.st.state) === null) - (numOf(b.st && b.st.state) === null) || a.ord - b.ord);
-    const good = sensors.find(c => !hhWord('tempExclude', c.name) && !hhWord('tempHardware', c.name) && !hasOtherPrimary(c));
-    const any = good || sensors[0];
+    const any = sensors.find(reads) || sensors[0];
     return any ? { entity: any.id, attr: null } : null;
   };
-  const makeRoom = (id, name, floorId, icon, list, mergedIds, facts) => {
+  const makeRoom = (id, name, floorId, icon, list, mergedIds, facts, areaIds) => {
     // offline and unknown keys last (the stable fallback; the card orders by live state at render)
     const off = c => !c.st || c.st.state === 'unavailable' || c.st.state === 'unknown';
     const sorted = list.filter(isKey).sort((a, b) => off(a) - off(b) || a.rank - b.rank || a.ord - b.ord);
@@ -424,22 +440,23 @@ function buildPlan(hass, extras, planCfg, now = new Date()) {
     const of = kind => ids(list.filter(c => c.cls.kind === kind));
     rooms[id] = { area_id: id, name, floor_id: floorId, icon, keys: reading ? [] : k.map(c => c.id),
       primary: reading ? [] : k.filter(c => c.cls.primary).map(c => c.id), secondary: reading ? [] : k.filter(c => !c.cls.primary).map(c => c.id),
-      temp: facts ? readingOf(list, 'temp', 'current_temperature') : null, humidity: facts ? readingOf(list, 'humidity', 'current_humidity') : null,
+      temp: facts ? readingOf(list, 'temp', 'current_temperature', areaIds) : null, humidity: facts ? readingOf(list, 'humidity', 'current_humidity', areaIds) : null,
       presence: of('presence'), contacts: of('contact'), air: of('air'), automations: of('automation'),
       attention: ids(list.filter(attnOf)), reading, merged: mergedIds, arranged: !!stored };
   };
   let roomOrder;
   if (synthetic) {
-    makeRoom('home', '', null, null, placed, [], true);
+    makeRoom('home', '', null, null, placed, [], true, ordered);
     roomOrder = ['home'];
   } else {
     for (const a of ordered) {
       const ar = reg.areas.get(a);
-      makeRoom(a, ar.name, ar.floor_id, ar.icon, byArea.get(a), cfg.areas.merge.filter(m => m.into === a).flatMap(m => m.from.filter(f => f !== a)), true);
+      const merged = cfg.areas.merge.filter(m => m.into === a).flatMap(m => m.from.filter(f => f !== a));
+      makeRoom(a, ar.name, ar.floor_id, ar.icon, byArea.get(a), merged, true, [a, ...merged]);
     }
     roomOrder = ordered.slice();
     const loose = placed.filter(c => !c.e.area_id && (isKey(c) || [...HH_ATTN].includes(c.cls.kind) || ['presence', 'air', 'automation'].includes(c.cls.kind)));
-    if (loose.length) { makeRoom('_unassigned', '', null, null, loose, [], false); roomOrder.push('_unassigned'); }
+    if (loose.length) { makeRoom('_unassigned', '', null, null, loose, [], false, []); roomOrder.push('_unassigned'); }
   }
   for (const id of Object.keys(rooms)) for (const m of rooms[id].merged.slice()) if (!reg.areas.has(m)) rooms[id].merged.splice(rooms[id].merged.indexOf(m), 1);
 
@@ -485,8 +502,8 @@ function buildPlan(hass, extras, planCfg, now = new Date()) {
     if (!r.temp) return false;
     const fl = reg.floors.get(r.floor_id);
     if (outdoorPlace(r.name) || (fl && outdoorPlace(fl.name))) return false;
-    const c = byId.get(r.temp.entity), raw = c && numOf(r.temp.attr ? attr(c.st, r.temp.attr) : c.st && c.st.state);
-    const unit = r.temp.attr ? hhObj(hhObj(hass.config).unit_system).temperature : attr(c && c.st, 'unit_of_measurement');
+    const st = states[r.temp.entity], raw = numOf(r.temp.attr ? attr(st, r.temp.attr) : st && st.state);
+    const unit = r.temp.attr ? hhObj(hhObj(hass.config).unit_system).temperature : attr(st, 'unit_of_measurement');
     const v = raw !== null && unit === '°F' ? (raw - 32) / 1.8 : raw;
     indoorVal.set(r, v);
     return v !== null && v >= 5 && v <= 35;

@@ -33,7 +33,7 @@ test('registries use the short form fields of contracts 5.1 only', () => {
   const keys = o => Object.keys(Object.values(o)[0]).sort();
   assert.deepEqual(keys(hass.entities), ['area_id', 'device_id', 'entity_category', 'entity_id', 'hidden', 'icon', 'labels', 'name', 'platform']);
   assert.deepEqual(keys(hass.devices), ['area_id', 'id', 'labels', 'name', 'name_by_user']);
-  assert.deepEqual(keys(hass.areas), ['area_id', 'floor_id', 'icon', 'labels', 'name']);
+  assert.deepEqual(keys(hass.areas), ['area_id', 'floor_id', 'humidity_entity_id', 'icon', 'labels', 'name', 'temperature_entity_id']);
 });
 
 test('names are invented and German, with an English table of the same keys', () => {

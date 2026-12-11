@@ -233,6 +233,7 @@ class GrafitElement extends GBase {
     } finally { MORPH_STILL = was; }
     this._rendered = true;
     if (typeof batteryFollow === 'function') batteryFollow(this);
+    if (typeof peopleFollow === 'function') peopleFollow(this);
     if (painted) fitWords(this.screenEl);
     // a render that moves a lifted key (lines above its row changed) re-measures the lift now, so the key stays under the pointer in this very
     // frame and not only after the container's next layout or the next pointer move
@@ -476,6 +477,7 @@ GrafitElement.prototype.actions = {
   'key-hold'(id) { runAction(this, baseKey(this, id).hold, id); },
   'sheet-close'() { this.closeSheet(); },
   batteries() { if (typeof batteryOpen === 'function') batteryOpen(this); },
+  people() { if (typeof peopleOpen === 'function') peopleOpen(this); },
   'sheet-more'(id) { if (!this._arr) moreInfo(this, id); },
   // a path of this Home Assistant, the way its own links navigate
   nav(path) {

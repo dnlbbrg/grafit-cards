@@ -43,7 +43,7 @@ test('hass is valid: every entity has a state, registry entries reference existi
 test('registries are short form: only the fields of contracts §5.1', () => {
   assert.deepEqual(Object.keys(hass.entities['light.lounge_bulb']).sort(),
     ['area_id', 'device_id', 'entity_category', 'entity_id', 'hidden', 'icon', 'labels', 'name', 'platform']);
-  assert.deepEqual(Object.keys(hass.areas.lounge).sort(), ['area_id', 'floor_id', 'icon', 'labels', 'name']);
+  assert.deepEqual(Object.keys(hass.areas.lounge).sort(), ['area_id', 'floor_id', 'humidity_entity_id', 'icon', 'labels', 'name', 'temperature_entity_id']);
   assert.deepEqual(Object.keys(hass.floors.ground).sort(), ['floor_id', 'level', 'name']);
 });
 

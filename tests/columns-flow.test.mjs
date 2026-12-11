@@ -9,7 +9,7 @@ import { loadSrc, stubContext } from './lib/load.mjs';
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors', 'longnames'];
 const { colFlow, colAssign, colLayout, GrafitViewStrategy: View, GrafitDashboardStrategy: Dash, demoWorld, Shared, normalizeStrategy, planCfgOf } = loadSrc(
   ['00-util', '02-config', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`), '11-registry', '12-classify', '13-household', '17-reorder',
-    '14-shared', '18-base', '80-strategy', '15b-battery', '81-view-strategy', '88-columns'],
+    '14-shared', '18-base', '80-strategy', '15b-battery', '15c-people', '81-view-strategy', '88-columns'],
   ['colFlow', 'colAssign', 'colLayout', 'GrafitViewStrategy', 'GrafitDashboardStrategy', 'demoWorld', 'Shared', 'normalizeStrategy', 'planCfgOf'], stubContext({ GBase: class {} }));
 
 const js = v => JSON.parse(JSON.stringify(v));

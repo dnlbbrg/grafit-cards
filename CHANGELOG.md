@@ -4,6 +4,20 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-11
+
+### Added
+
+- People: a tap on "N people away" or on the People row of the house glance opens a list of everyone with picture, name and where they are: at home, away or the name of their zone ([#7](https://github.com/dnlbbrg/grafit-cards/issues/7)).
+
+### Changed
+
+- Rooms: the temperature and humidity of a room come from the sensors set for the area in Home Assistant first, then from a sensor in the room, and only then from the thermostat. The thermostat key still shows the thermostat's own reading ([#8](https://github.com/dnlbbrg/grafit-cards/issues/8)).
+
+### Fixed
+
+- House glance: a person whose state is unknown or unavailable no longer counts in "N of M at home" ([#7](https://github.com/dnlbbrg/grafit-cards/issues/7)).
+
 ## [0.1.3] - 2026-12-11
 
 > [!IMPORTANT]
@@ -53,7 +67,8 @@ First release: a Home Assistant dashboard and cards for wall tablets, phones and
 - Looks: four day phases and a night view, light and dark, German and English.
 - Layouts for phone, tablet and wall tablet, plus a demo home at `?grafit-demo`.
 
-[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.0...v0.1.1

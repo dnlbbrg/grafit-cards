@@ -425,7 +425,7 @@ test('HouseWorld publishes the short-form registries, locale, user and a boolean
   assert.deepEqual(Object.keys(h.entities['light.hall']).sort(), ['area_id', 'device_id', 'entity_category', 'entity_id', 'hidden', 'icon', 'labels', 'name', 'platform']);
   assert.equal(h.entities['light.hall'].entity_category, 'diagnostic');
   assert.deepEqual(Object.keys(h.devices.d1).sort(), ['area_id', 'id', 'labels', 'name', 'name_by_user']);
-  assert.deepEqual(Object.keys(h.areas.a1).sort(), ['area_id', 'floor_id', 'icon', 'labels', 'name']);
+  assert.deepEqual(Object.keys(h.areas.a1).sort(), ['area_id', 'floor_id', 'humidity_entity_id', 'icon', 'labels', 'name', 'temperature_entity_id']);
   assert.deepEqual(Object.keys(h.floors.f1).sort(), ['floor_id', 'level', 'name']);
   assert.equal(h.themes.darkMode, false);
   assert.equal(h.user.is_admin, true);

@@ -10,7 +10,7 @@ const ids = Object.keys(h.states);
 const dom = d => ids.filter(i => i.startsWith(`${d}.`));
 const KEYS = {
   entities: ['area_id', 'device_id', 'entity_category', 'entity_id', 'hidden', 'icon', 'labels', 'name', 'platform'],
-  devices: ['area_id', 'id', 'labels', 'name', 'name_by_user'], areas: ['area_id', 'floor_id', 'icon', 'labels', 'name'], floors: ['floor_id', 'level', 'name'],
+  devices: ['area_id', 'id', 'labels', 'name', 'name_by_user'], areas: ['area_id', 'floor_id', 'humidity_entity_id', 'icon', 'labels', 'name', 'temperature_entity_id'], floors: ['floor_id', 'level', 'name'],
 };
 
 test('family has the row shape: 2 floors, 12 areas, 40 lights, 10 covers incl. the garage door', () => {
@@ -49,6 +49,15 @@ test('family hass is valid: states for every entity, references resolve, short f
   for (const d of Object.values(h.devices)) { assert.deepEqual(Object.keys(d).sort(), KEYS.devices); assert.ok(!d.area_id || h.areas[d.area_id]); }
   for (const a of Object.values(h.areas)) { assert.deepEqual(Object.keys(a).sort(), KEYS.areas); assert.ok(h.floors[a.floor_id]); }
   for (const f of Object.values(h.floors)) assert.deepEqual(Object.keys(f).sort(), KEYS.floors);
+});
+
+test('family office: the area setting points at two hidden sensors outside the room', () => {
+  for (const [field, id] of [['temperature_entity_id', 'sensor.office_air_temperature'], ['humidity_entity_id', 'sensor.office_air_humidity']]) {
+    assert.equal(h.areas.office[field], id);
+    assert.equal(h.entities[id].hidden, true); assert.equal(h.entities[id].area_id, null); assert.equal(h.entities[id].device_id, null);
+  }
+  for (const a of Object.values(h.areas)) for (const id of [a.temperature_entity_id, a.humidity_entity_id]) if (id) assert.ok(h.states[id], `state of ${id}`);
+  assert.equal(h.areas.kids.temperature_entity_id, null, 'kids stays the thermostat only room');
 });
 
 test('family names are German, resolved from demo.family keys, none empty', () => {

@@ -27,7 +27,8 @@ function mk({ states = [], devices = [], areas = [], floors = null, config = {} 
       entity_category: reg.entity_category ?? null, name: reg.name ?? null, icon: null, platform: reg.platform || 'test' };
   }
   for (const d of devices) hass.devices[d.id] = { id: d.id, area_id: d.area_id ?? null, name: d.name, name_by_user: null, labels: [] };
-  for (const a of areas) hass.areas[a.id] = { area_id: a.id, name: a.name, floor_id: a.floor ?? null, icon: null, labels: [] };
+  for (const a of areas) hass.areas[a.id] = { area_id: a.id, name: a.name, floor_id: a.floor ?? null, icon: null, labels: [],
+    ...(a.temp !== undefined && { temperature_entity_id: a.temp }), ...(a.hum !== undefined && { humidity_entity_id: a.hum }) };
   if (floors) { hass.floors = {}; for (const f of floors) hass.floors[f.id] = { floor_id: f.id, name: f.name, level: f.level }; }
   return hass;
 }
@@ -307,17 +308,98 @@ test('G5 key order: attention label, grafit_main, light groups, lights, covers, 
   assert.deepEqual([p.entities['lock.door'].rank, p.entities['light.main'].rank], [-1, 0]);
 });
 
-test('G6 room temperature: climate, then a sensor that is no outdoor or hardware reading on its own device, then any', () => {
+test('G6 room temperature: a live room sensor beats the thermostat, a sensor that is no reading only comes after it, then any', () => {
   const t = (id, v, area, extra = {}) => [id, v, { device_class: 'temperature', friendly_name: extra.name || id }, { area_id: area, device_id: extra.device }];
   const states = [...base(), t('sensor.cpu_temp', '55', 'a1', { name: 'CPU temperature' }), t('sensor.air_t', '21', 'a1', { name: 'Air' }), t('sensor.on_stat', '20', 'a1', { device: 'dt' }),
     ['climate.a2', 'heat', { current_temperature: 19.5, current_humidity: 44 }, { area_id: 'a2', device_id: 'dt2' }], t('sensor.a2_t', '30', 'a2'),
     t('sensor.only_out', '9', 'a3', { name: 'Outside' }), ...[1, 2, 3].map(i => L(`light.x${i}`, 'on', 'a3'))];
   const p = plan(mk({ states, areas: A('a1', 'a2', 'a3'), devices: [{ id: 'dt', area_id: 'a1', name: 'Stat' }, { id: 'dt2', area_id: 'a2', name: 'Thermo' }] }));
   assert.deepEqual(p.rooms.a1.temp, { entity: 'sensor.air_t', attr: null });
-  assert.deepEqual(p.rooms.a2.temp, { entity: 'climate.a2', attr: 'current_temperature' });
-  assert.deepEqual(p.rooms.a2.humidity, { entity: 'climate.a2', attr: 'current_humidity' });
+  // issue #8: a live room sensor now beats the thermostat (the thermostat read first before)
+  assert.deepEqual(p.rooms.a2.temp, { entity: 'sensor.a2_t', attr: null });
+  assert.deepEqual(p.rooms.a2.humidity, { entity: 'climate.a2', attr: 'current_humidity' }, 'no humidity sensor: the thermostat');
   assert.deepEqual(p.rooms.a3.temp, { entity: 'sensor.only_out', attr: null }, 'any sensor beats none');
-  assert.deepEqual(p.home.indoor, { entity: 'climate.a2', attr: 'current_temperature' }, 'median of 21, 19.5 and 9');
+  assert.deepEqual(p.home.indoor, { entity: 'sensor.air_t', attr: null }, 'median of 21, 30 and 9');
+});
+
+// issue #8: the order of a room's reading. Worlds of rooms a1 and a2 (two rooms, so no synthetic Home); a2 carries the reading under test.
+const roomsWith = (extra, area = {}, cfg = {}, areaList = null) => plan(mk({
+  states: [...base(), ...extra], areas: areaList || [{ id: 'a1', name: 'A1' }, { id: 'a2', name: 'A2', ...area }],
+  devices: [{ id: 'dt', area_id: 'a2', name: 'Thermo' }] }), cfg);
+const TS = (id, v, area, extra = {}) => [id, v, { device_class: 'temperature', friendly_name: extra.name || id }, { area_id: area, ...extra.reg }];
+const HS = (id, v, area, extra = {}) => [id, v, { device_class: 'humidity', friendly_name: id }, { area_id: area, ...extra.reg }];
+const CL = (extra = {}) => ['climate.a2', 'heat', { current_temperature: 19.5, current_humidity: 44, ...extra }, { area_id: 'a2', device_id: 'dt' }];
+
+test('G6 #8 tier 1: the area setting wins, even hidden, in another area, unassigned or excluded', () => {
+  const extra = [CL(), TS('sensor.a2_t', '21', 'a2'), HS('sensor.a2_h', '50', 'a2'), TS('sensor.set_t', '22.5', 'a1', { reg: { hidden: true } }), HS('sensor.set_h', '48', null, { reg: { hidden: true } })];
+  const area = { temp: 'sensor.set_t', hum: 'sensor.set_h' };
+  const p = roomsWith(extra, area);
+  assert.deepEqual(p.rooms.a2.temp, { entity: 'sensor.set_t', attr: null });
+  assert.deepEqual(p.rooms.a2.humidity, { entity: 'sensor.set_h', attr: null });
+  assert.ok(!('sensor.set_t' in p.entities), 'the hidden sensor is no entity of the plan');
+  assert.equal(p.hidden.find(h => h.entity_id === 'sensor.set_t').reason, 'ha_hidden');
+  const ex = roomsWith(extra, area, { exclude: { ids: ['sensor.set_t'] } });
+  assert.deepEqual(ex.rooms.a2.temp, { entity: 'sensor.set_t', attr: null }, 'excluded keys still feed the setting');
+});
+
+test('G6 #8 tier 1 is skipped when the setting names nothing usable', () => {
+  const bad = [[null, 'missing'], ['unavailable', 'sensor.set_t'], ['unknown', 'sensor.set_t'], ['abc', 'sensor.set_t'], ['21', 42]];
+  for (const [state, id] of bad) {
+    const set = state === null ? [] : [TS('sensor.set_t', state, null)];
+    const withSensor = roomsWith([CL(), TS('sensor.a2_t', '21', 'a2'), ...set], { temp: id });
+    assert.deepEqual(withSensor.rooms.a2.temp, { entity: 'sensor.a2_t', attr: null }, `${state}/${id}: falls to the room sensor`);
+    const only = roomsWith([CL(), ...set], { temp: id });
+    assert.deepEqual(only.rooms.a2.temp, { entity: 'climate.a2', attr: 'current_temperature' }, `${state}/${id}: falls to the thermostat`);
+  }
+});
+
+test('G6 #8 tier 2 beats the thermostat, a sensor that is no reading does not', () => {
+  const both = roomsWith([CL(), TS('sensor.a2_t', '21', 'a2'), HS('sensor.a2_h', '50', 'a2')]);
+  assert.deepEqual(both.rooms.a2.temp, { entity: 'sensor.a2_t', attr: null });
+  assert.deepEqual(both.rooms.a2.humidity, { entity: 'sensor.a2_h', attr: null });
+  const climate = { entity: 'climate.a2', attr: 'current_temperature' };
+  for (const [what, sensor] of [['hardware', TS('sensor.cpu', '55', 'a2', { name: 'CPU temperature' })], ['outdoor', TS('sensor.out', '9', 'a2', { name: 'Outside' })],
+    ['the thermostat own sensor', TS('sensor.on_stat', '20', 'a2', { reg: { device_id: 'dt' } })], ['an unavailable sensor', TS('sensor.dead', 'unavailable', 'a2')]]) {
+    assert.deepEqual(roomsWith([CL(), sensor]).rooms.a2.temp, climate, `${what} alone never beats the thermostat`);
+  }
+});
+
+test('G6 #8 regression: a thermostat alone keeps its reading; without a thermostat the old rule holds', () => {
+  const only = roomsWith([CL({ current_temperature: 20, current_humidity: 50 })]);
+  assert.deepEqual(only.rooms.a2.temp, { entity: 'climate.a2', attr: 'current_temperature' });
+  assert.deepEqual(only.rooms.a2.humidity, { entity: 'climate.a2', attr: 'current_humidity' });
+  const nonGood = roomsWith([TS('sensor.out', '9', 'a2', { name: 'Outside' }), TS('sensor.cpu', '55', 'a2', { name: 'CPU temperature' })]);
+  assert.deepEqual(nonGood.rooms.a2.temp, { entity: 'sensor.out', attr: null }, 'any sensor beats none, the first by order');
+  const dead = roomsWith([TS('sensor.dead', 'unavailable', 'a2'), TS('sensor.cpu', '55', 'a2', { name: 'CPU temperature' })]);
+  assert.deepEqual(dead.rooms.a2.temp, { entity: 'sensor.dead', attr: null }, 'the old find(good) picked the good one even when it was down');
+});
+
+test('G6 #8 merged rooms: the target setting first, then the merged areas in config order, then the merged sensors', () => {
+  const areas = (set = {}) => ['a1', 'a2', 'a3', 'a4'].map(id => ({ id, name: id.toUpperCase(), ...set[id] }));   // a4 stays a room of its own, so Home is not synthetic
+  const merge = { areas: { merge: [{ into: 'a1', from: ['a2', 'a3'] }] } };
+  const T = (id, v = '20') => TS(id, v, null, { reg: { hidden: true } });
+  const run = (set, extra, cfg = merge) => plan(mk({ states: [...base(), L('light.k1', 'on', 'a3'), L('light.k2', 'on', 'a3'), L('light.k3', 'on', 'a3'), ...[1, 2, 3].map(i => L(`light.q${i}`, 'on', 'a4')), ...extra], areas: areas(set) }), cfg).rooms.a1.temp;
+  const t = (e) => ({ entity: e, attr: null });
+  assert.deepEqual(run({ a2: { temp: 'sensor.t2' }, a3: { temp: 'sensor.t3' } }, [T('sensor.t2'), T('sensor.t3')]), t('sensor.t2'));
+  assert.deepEqual(run({ a1: { temp: 'sensor.t1' }, a2: { temp: 'sensor.t2' } }, [T('sensor.t1'), T('sensor.t2')]), t('sensor.t1'));
+  assert.deepEqual(run({ a2: { temp: 'sensor.t2' }, a3: { temp: 'sensor.t3' } }, [T('sensor.t2', 'unavailable'), T('sensor.t3')]), t('sensor.t3'));
+  const mixed = [['climate.a1', 'heat', { current_temperature: 19 }, { area_id: 'a1' }], TS('sensor.m2', '22', 'a2')];
+  assert.deepEqual(run({}, mixed), t('sensor.m2'), 'no settings: the sensor of the merged area beats the thermostat');
+  const byName = { areas: { merge: [{ into: 'A1', from: ['a2', 'A3'] }] } };
+  assert.deepEqual(run({ a2: { temp: 'sensor.t2' } }, [T('sensor.t2')], byName), t('sensor.t2'), 'merge named by area name');
+});
+
+test('G6 #8 synthetic Home room uses the setting of its only room area', () => {
+  const p = plan(mk({ states: [L('light.l1', 'on', 'a1'), TS('sensor.set_t', '21', null, { reg: { hidden: true } })], areas: [{ id: 'a1', name: 'A1', temp: 'sensor.set_t' }] }));
+  assert.deepEqual(p.roomOrder, ['home']);
+  assert.deepEqual(p.rooms.home.temp, { entity: 'sensor.set_t', attr: null });
+});
+
+test('G10 #8 indoor median counts a hidden area setting sensor', () => {
+  const lights = ['a1', 'a2', 'a3'].flatMap(a => [1, 2, 3].map(i => L(`light.${a}${i}`, 'on', a)));
+  const states = [...lights, TS('sensor.a1_t', '20', 'a1'), TS('sensor.set_t', '21', null, { reg: { hidden: true } }), TS('sensor.a3_t', '22', 'a3')];
+  const areas = [{ id: 'a1', name: 'A1' }, { id: 'a2', name: 'A2', temp: 'sensor.set_t' }, { id: 'a3', name: 'A3' }];
+  assert.deepEqual(plan(mk({ states, areas })).home.indoor, { entity: 'sensor.set_t', attr: null });
 });
 
 test('G10 indoor: outdoor floors and rooms, and readings outside 5 to 35 degrees, never count; the median room speaks', () => {

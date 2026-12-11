@@ -11,7 +11,7 @@ const TOPICS = ['now', 'lights', 'climate', 'security', 'energy', 'media', 'weat
 const dir = new URL('../card/src/', import.meta.url);
 const kindFiles = readdirSync(dir).filter(f => /^4[0-9]-kind/.test(f)).map(f => f.slice(0, -3));
 const api = loadSrc(['00-util', '02-config', '06-glyphs', '07-demo-config', '08-demo', '08-demo-world', ...[...HOUSES, ...HOUSE_FILES].map(h => `08-house-${h}`),
-  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15b-battery', '16-sentence', '18-base', '40-key', '41-rail', ...kindFiles, '70-room', '71-glance'],
+  '10-data', '11-registry', '12-classify', '13-household', '17-reorder', '15b-battery', '15c-people', '16-sentence', '18-base', '40-key', '41-rail', ...kindFiles, '70-room', '71-glance'],
 ['HouseWorld', 'buildPlan', 'keyModel', 'glanceHtml', 'glRowHtml', 'GrafitGlance', 'normalizeGlance', 'missingKeys', 'GL_KEYS_MAX', 'GL_ROWS_MAX', 'GL_NOW_ROWS_MAX', 'glColumns', 'glKeyModels', 'glList', 't', 'plural'],
 stubContext({ Intl, Date }));
 const { t, plural } = api;
@@ -145,6 +145,9 @@ test('element: config, grid, stub, watch set, card size', async () => {
   const { hass, plan } = await world('family');
   const watch = new GrafitGlance().watch(ctxOf(hass, plan, cfgOf('lights')));
   assert.ok(watch.length > 0 && watch.every(id => id.startsWith('light.')));
+  const climate = new GrafitGlance().watch(ctxOf(hass, plan, cfgOf('climate')));
+  assert.ok(climate.includes('sensor.office_air_temperature') && climate.includes('sensor.office_air_humidity'), 'the hidden area setting sensors of the office are watched');
+  assert.ok(!watch.includes('sensor.office_air_temperature'));
   const sizes = TOPICS.map(tp => GrafitGlance.cardSize(plan, cfgOf(tp)));
   assert.ok(sizes.every(n => n >= 3 && n <= 8), String(sizes));
   assert.equal(GrafitGlance.cardSize(null, cfgOf('now')), 3);
@@ -679,4 +682,23 @@ test('security: every open row says the same word, a gate or garage door include
   const rows = [...api.glanceHtml(ctxOf(hass, plan, cfgOf('security'), 'de'), 'security', {}).matchAll(/class="gv"><i class="gd gd-signal"[^>]*><\/i>([^<]*)</g)].map(m => m[1]);
   assert.ok(rows.length >= 2, JSON.stringify(rows));
   assert.deepEqual([...new Set(rows)], ['Offen'], JSON.stringify(rows));
+});
+
+test('house: the people row counts only persons with a known state, opens the people sheet, plain on e-ink', async () => {
+  const { hass, plan } = await world('family');
+  const spaced = h => plain(h.replace(/<\/span>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const row = h => (h.match(/<li>(?:<button class="gi" data-a="people"[^>]*>|<span class="gi">)<span class="gn">Personen.*?<\/li>/) || [''])[0];
+  const html = api.glanceHtml(ctxOf(hass, plan, cfgOf('house'), 'de'), 'house', {});
+  assert.match(row(html), /^<li><button class="gi" data-a="people" aria-haspopup="dialog">/);
+  assert.equal(spaced(row(html)), 'Personen 2 von 3 zu Hause');
+  const withState = (id, state) => ({ ...hass, states: { ...hass.states, [id]: { ...hass.states[id], state } } });
+  const one = withState('person.lena', 'unavailable');
+  assert.equal(spaced(row(api.glanceHtml(ctxOf(one, plan, cfgOf('house'), 'de'), 'house', {}))), 'Personen 1 von 2 zu Hause');
+  const none = { ...hass, states: { ...hass.states } };
+  for (const id of plan.home.persons) none.states[id] = { ...none.states[id], state: id === 'person.tom' ? 'unknown' : 'unavailable' };
+  assert.equal(row(api.glanceHtml(ctxOf(none, plan, cfgOf('house'), 'de'), 'house', {})), '');
+  const ink = api.glanceHtml({ ...ctxOf(hass, plan, cfgOf('house'), 'de'), screen: 'eink' }, 'house', {});
+  assert.ok(!ink.includes('data-a="people"'));
+  assert.equal(spaced(row(ink)), 'Personen 2 von 3 zu Hause');
+  assert.equal(row(api.glanceHtml(ctxOf(hass, plan, cfgOf('house', { area: 'living' }), 'de'), 'house', {})), '');
 });

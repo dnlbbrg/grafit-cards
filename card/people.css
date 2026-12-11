@@ -1,0 +1,16 @@
+/* the people sheet (15c-people.js): one full-width button per person, avatar left, name over the place, HA chevron right */
+.sheet .pp-list{list-style:none;margin:0;padding:0}
+.sheet .pp-row{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:0 12px;width:100%;min-height:56px;box-sizing:border-box;margin:0;padding:8px 0;border:0;border-top:1px solid var(--line-s);border-radius:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.sheet .pp-list>li:first-child>.pp-row{border-top:0}
+.sheet .pp-av{position:relative;display:grid;place-items:center;width:40px;height:40px;box-sizing:border-box;border:1px solid var(--line);border-radius:50%;overflow:hidden;background:var(--cap);color:var(--ink);font-size:15px;font-weight:600;line-height:1;letter-spacing:.02em}
+.sheet .pp-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet .pp-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sheet .pp-n{font-size:16px;font-weight:500;line-height:1.3;color:var(--ink);overflow-wrap:break-word}
+.sheet .pp-s{font-size:14px;line-height:1.3;color:var(--gr);overflow-wrap:break-word}
+.sheet .pp-go{display:flex;color:var(--gr)}
+.sheet .pp-go svg{width:24px;height:24px;fill:currentColor;margin-inline-end:-4px}
+.sheet .pp-row:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sheet .pp-empty{margin:0;font-size:16px;color:var(--gr)}
+/* the people clause of the masthead opens the sheet: it reads like the sentence around it (a link looks like its text, pages.css), the block padding widens the touch area without moving a line */
+.home .mast .mast-pp{cursor:pointer;padding-block:.4em}
+@media (hover:hover){.home .mast .mast-pp:hover{color:var(--ink)}}

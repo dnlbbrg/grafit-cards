@@ -338,8 +338,8 @@ const GL_TOPICS = {
     const covers = of('cover');
     if (covers.length) rows.push(glRow(ctx.t('glance.house.covers'), ctx.t('glance.house.covers_open', { n: covers.filter(pe => !glIs(ctx, pe.id, 'closed')).length, total: covers.length })));
     for (const pe of of('robot')) rows.push(glRow(glName(ctx, pe), word(pe), pe.id));
-    const people = scope ? [] : (ctx.plan.home.persons || []);
-    if (people.length) rows.push(glRow(ctx.t('glance.house.people'), ctx.t('glance.house.people_home', { n: people.filter(id => glIs(ctx, id, 'home')).length, total: people.length })));
+    const people = scope ? [] : peopleList(ctx.plan, ctx.hass, ctx.lng);
+    if (people.length) rows.push(glRow(ctx.t('glance.house.people'), ctx.t('glance.house.people_home', { n: people.filter(p => p.home).length, total: people.length }), null, ctx.screen === 'eink' ? null : { act: 'people' }));
     const sys = scope ? null : ctx.plan.system;
     if (sys && sys.updates.length) rows.push(glRow(ctx.t('glance.house.updates'), ctx.t('glance.house.updates_n', { n: sys.updates.length }), sys.updates[0]));
     const lows = scope ? [] : lowBatteries(ctx.plan, ctx.hass, ctx.lng);
@@ -438,6 +438,8 @@ class GrafitGlance extends GrafitElement {
   watch(ctx) {
     const topic = ctx.cfg.topic, e = ctx.plan && ctx.plan.home.energy;
     const ids = glEnts(ctx, GL_KINDS[topic]).map(pe => pe.id);
+    // a room's reading may be an area setting sensor that is hidden and so not in plan.entities
+    if (ctx.plan && topic === 'climate') for (const r of Object.values(ctx.plan.rooms)) for (const x of [r.temp, r.humidity]) if (x) ids.push(x.entity);
     if (ctx.plan && topic === 'weather' && ctx.plan.home.weather) ids.push(ctx.plan.home.weather);
     if (ctx.plan && topic === 'house') ids.push(...ctx.plan.home.persons, ...batteryIds(ctx.plan, ctx.hass));
     if (e && topic === 'energy') ids.push(e.home, e.grid, e.solarTotal, e.battery, e.soc, ...e.solar.map(s => s.id), ...e.batteries.map(b => b.id), ...e.consumers,

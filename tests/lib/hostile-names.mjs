@@ -126,7 +126,9 @@ function hostileSpec(base, pass) {
   };
   const spec = { ...base, id: `hostile-${pass}` };
   spec.floors = base.floors.map(f => ({ ...f, name: P('floor.name', f.floor_id) }));
-  spec.areas = base.areas.map(a => ({ ...a, name: P('area.name', a.area_id) }));
+  // the garage has no sensor of its own: its area setting names two hidden readings outside every area (issue #8)
+  const garageSet = { temperature_entity_id: 'sensor.hostile_area_temperature', humidity_entity_id: 'sensor.hostile_area_humidity' };
+  spec.areas = base.areas.map(a => ({ ...a, name: P('area.name', a.area_id), ...(a.area_id === 'garage' ? garageSet : {}) }));
   spec.devices = base.devices.map(d => ({ ...d, name: P('device.name', d.id), name_by_user: P('device.name_by_user', d.id) }));
   spec.labels = [{ label_id: 'hostile', name: P('label.name', 'hostile') }, { label_id: 'grafit_attention', name: P('label.attention', 'x') }];
   const entities = base.entities.map(e => {
@@ -138,6 +140,8 @@ function hostileSpec(base, pass) {
     return { ...e, name: e.name ? P('registry.name', e.id) : e.name, icon: e.icon ? P('registry.icon', e.id) : e.icon, state, attributes, labels: [...(e.labels || []), 'hostile'] };
   });
   const byId = id => entities.find(e => e.id === id);
+  // a local path: the card keeps it and puts the payload into an img src of the people sheet (person.hostile keeps its raw payload picture, which falls back to initials)
+  byId('person.lena').attributes.entity_picture = `/api/image/serve/${P('entity_picture', 'person.lena')}`;
   // the family's players: the first plays a station (its source is a station of the card config), the second idles
   Object.assign(byId('media_player.living').attributes, { source: P('src', 0), media_title: P('media_title', 'living'), media_artist: P('media_artist', 'living'), media_channel: P('media_channel', 'living'),
     media_album_name: P('media_album_name', 'living'), app_name: P('app_name', 'living'), entity_picture: P('entity_picture', 'living'), sound_mode: P('sound_mode', 'living'),
@@ -168,6 +172,10 @@ function hostileSpec(base, pass) {
     fat(`${dom}.hostile_${dc}`, state, { device_class: dc, supported_features: FEATURES[dom] || 0, ...(dc === 'battery' ? { battery_type: SHORT[pass] } : {}) });
   }
   // text that is the state itself: a text sensor, an enum sensor, selects, a tracker, a person at a place
+  fat('sensor.hostile_area_temperature', '19.5', { device_class: 'temperature' });
+  fat('sensor.hostile_area_humidity', '48', { device_class: 'humidity' });
+  Object.assign(byId('sensor.hostile_area_temperature'), { area_id: null, hidden: true });
+  Object.assign(byId('sensor.hostile_area_humidity'), { area_id: null, hidden: true });
   fat('sensor.hostile_text', P('state.text', 'sensor.hostile_text'));
   fat('sensor.hostile_enum', P('state.enum', 'sensor.hostile_enum'), { device_class: 'enum', options: [P('state.enum', 'sensor.hostile_enum')] });
   fat('select.hostile_mode', P('state.select', 'select'), { options: [P('state.select', 'select'), P('option2', 'select')] });
@@ -176,7 +184,7 @@ function hostileSpec(base, pass) {
   fat('text.hostile_text', P('state.text2', 'text'));
   fat('device_tracker.hostile', P('state.tracker', 'device_tracker'));
   fat('person.hostile', P('state.person', 'person.hostile'));
-  fat('zone.work', '0');
+  // the family household has its own zone.work (Tom's place): it is tainted with the rest and the people sheet shows its name
   fat('lock.hostile_code', 'locked', { code_format: 'number', supported_features: 1 });
   fat('alarm_control_panel.hostile_code', 'armed_home', { code_format: 'number', supported_features: 63, code_arm_required: false });
   fat('update.hostile_x', 'on', { supported_features: 7 });
@@ -361,6 +369,46 @@ test('grafit-card: one attention line per rule, the battery sheet', eachPass(asy
   }
 }));
 
+// ---------- the people sheet: the masthead clause and the house glance row ----------
+test('grafit-card and glance: the people sheet', eachPass(async E => {
+  const { pass } = E;
+  // the payload is on the sheet as text or (while a sink leaks it) as the element it made; either way the sheet had it
+  const reach = (el, marker) => (!!el && textOf(el).includes(`${pass}:${marker}`)) || [...found].some(f => f.startsWith(`${pass} / people sheet`) && f.includes(`${pass}:${marker}`));
+  await E.guard('people sheet from the masthead', async () => {
+    E.fresh();
+    const c = await E.mount('grafit-card', { palette: 'grafit', screen: 'ha', auto: true, view: 'now' });
+    E.check('people masthead');
+    E.proof('the masthead people clause is a link', !!(c.shadowRoot || c).querySelector('.mast [data-a="people"]'));
+    c.actions.people.call(c);
+    await settle(E.w, 1);
+    scanOpen(E, 'people sheet');
+    const sheet = E.A.SHEET_NOW.el;
+    E.proof('a person name reaches the people sheet', reach(sheet, 'friendly_name:person.mika'));
+    E.proof('a raw place reaches the people sheet', reach(sheet, 'person.state:person.mika'));
+    E.proof('a zone name reaches the people sheet', reach(sheet, 'friendly_name:zone.work'));
+    E.proof('a picture reaches the people sheet', (!!sheet && [...sheet.querySelectorAll('img')].some(i => (i.getAttribute('src') || '').includes(`${pass}:entity_picture:person.lena`))) || reach(null, 'entity_picture:person.lena'));
+    E.close(c);
+    c.remove();
+  });
+  await E.guard('people sheet from the glance', async () => {
+    E.fresh();
+    const c = await E.mount('grafit-glance', { topic: 'house', palette: 'grafit' });
+    (c.shadowRoot || c).querySelector('.gi[data-a="people"]').click();
+    await settle(E.w, 1);
+    scanOpen(E, 'people sheet from glance');
+    E.proof('the glance row opens the people sheet', !!E.A.SHEET_NOW.el && reach(E.A.SHEET_NOW.el, 'friendly_name:person.mika'));
+    E.close(c);
+    c.remove();
+  });
+  await E.guard('people e-ink', async () => {
+    E.fresh();
+    const c = await E.mount('grafit-card', { palette: 'grafit', screen: 'eink', auto: true, view: 'now' });
+    E.check('people e-ink');
+    E.proof('e-ink has no people tap', !(c.shadowRoot || c).querySelector('[data-a="people"]'));
+    c.remove();
+  });
+}));
+
 // ---------- the legacy card: v1 config, every string of it is the user's ----------
 const legacyConfig = E => {
   const P = E.P;
@@ -476,11 +524,12 @@ test('grafit-room, grafit-key, grafit-glance, grafit-media, grafit-cameras', eac
     }
   }
   for (const topic of ['now', 'lights', 'climate', 'security', 'energy', 'media', 'weather', 'agenda', 'house']) {
-    for (const extra of [{}, { area: 'kitchen' }, { floor: 'ground' }]) {
+    for (const extra of [{}, { area: 'kitchen' }, { floor: 'ground' }, ...(topic === 'climate' ? [{ area: 'garage' }] : [])]) {
       await E.guard(`glance ${topic}`, async () => {
         const c = await E.mount('grafit-glance', { topic, palette: 'grafit', cameras: true, ...extra });
         E.check(`glance ${topic} ${JSON.stringify(extra)}`);
         if (!Object.keys(extra).length) await E.crawl(c, `glance ${topic}`, 1, 20);
+        if (extra.area === 'garage') E.proof('the area temperature setting reaches the climate overview', E.shows(c, 'unit_of_measurement:sensor.hostile_area_temperature'));
         c.remove();
       });
     }

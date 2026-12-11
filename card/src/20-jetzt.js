@@ -153,16 +153,23 @@ const HomeView = {
   homeMastParts(ctx) {
     const { plan, hass, now, phase, lng } = ctx, today = dayStart(now), tmr = dayStart(addDays(now, 1));
     const w = plan.home.weather ? (phase === 'evening' ? this.weatherSentence(tmr, { tomorrow: true }) : this.weatherSentence(today, { from: now })) : null;
-    let mast = sentence(lng, 'masthead', mastheadFacts(plan, hass, now, phase));
+    const split = mastPeopleSplit(lng, mastheadFacts(plan, hass, now, phase));
+    let mast = split.text, mastPeople = split.people, mastRest = split.rest;
     // a wall shows a sentence under its clock even when the house has nothing to say: the greeting of the phase
-    if (!mast && !w && ctx.host === 'wall') mast = ctx.t(`nav.greet_${phase}`);
-    return { o: this.homeOutdoor(ctx), wx: w ? w.text : null, mast };
+    if (!mast && !w && ctx.host === 'wall') { mast = ctx.t(`nav.greet_${phase}`); mastPeople = ''; mastRest = mast; }
+    return { o: this.homeOutdoor(ctx), wx: w ? w.text : null, mast, mastPeople, mastRest };
   },
 
   homeMasthead(ctx, parts) {
-    const { o, wx, mast } = parts || this.homeMastParts(ctx);
+    const { o, wx, mast, mastPeople, mastRest } = parts || this.homeMastParts(ctx);
     const w = wx == null ? '' : `<div class="wx"><div class="t" data-tw>${o != null ? `${wholeDeg(o)}°` : ''}</div><p>${esc(wx)}</p></div>`;
-    return this.clockBlock(ctx.now, `${w}${mast ? `<p class="mast">${esc(mast)}</p>` : ''}`);
+    // the people clause opens the people sheet (plain text on e-ink); the rest of the sentence stays text
+    let inner = esc(mast);
+    if (mast && mastPeople) {
+      const who = ctx.screen === 'eink' ? esc(mastPeople) : `<a class="mast-pp" data-a="people" role="button" tabindex="0" aria-haspopup="dialog">${esc(mastPeople)}</a>`;
+      inner = who + (mastRest ? ` ${esc(mastRest)}` : '');
+    }
+    return this.clockBlock(ctx.now, `${w}${mast ? `<p class="mast">${inner}</p>` : ''}`);
   },
 
   // the attention line, re-read at most every 30 s (contracts 7.3). Items are cached with the language and phase they were built for.

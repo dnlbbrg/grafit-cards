@@ -105,6 +105,18 @@ test('G3 ordering: floors 0, positive, negative; areas by HA order', () => {
   assert.deepEqual(plain(R.orderedAreas(reg).map(a => a.area_id)), ['b', 'a']);
 });
 
+test('readRegistry carries the area sensor settings, and reads anything but a non-empty string as not set', () => {
+  const w = world();
+  w.areas.hall.temperature_entity_id = 'sensor.t'; w.areas.hall.humidity_entity_id = 'sensor.h';
+  w.areas.kitchen.temperature_entity_id = null; w.areas.kitchen.humidity_entity_id = 42;
+  const reg = R.readRegistry(w, null);
+  assert.deepEqual([reg.areas.get('hall').temperature_entity_id, reg.areas.get('hall').humidity_entity_id], ['sensor.t', 'sensor.h']);
+  assert.deepEqual([reg.areas.get('kitchen').temperature_entity_id, reg.areas.get('kitchen').humidity_entity_id], [null, null]);
+  w.areas.kitchen.temperature_entity_id = '';
+  assert.equal(R.readRegistry(w, null).areas.get('kitchen').temperature_entity_id, null);
+  assert.equal(R.readRegistry(world(), null).areas.get('hall').temperature_entity_id, null, 'an older HA without the field');
+});
+
 test('key: stable for state changes, changes on every registry field it names', () => {
   const k = w => R.registryKey(w, 3, 'c');
   const base = k(world());
@@ -129,9 +141,13 @@ test('key: stable for state changes, changes on every registry field it names', 
     w => { w.devices.d1.labels = []; },
     w => { w.areas.hall.icon = 'mdi:y'; },
     w => { w.areas.kitchen.labels = []; },
+    w => { w.areas.hall.temperature_entity_id = 'sensor.t'; },
+    w => { w.areas.hall.humidity_entity_id = 'sensor.h'; },
     w => { w.states['sensor.new'] = { state: '1', attributes: {} }; },
   ];
   for (const [i, m] of mut.entries()) { const x = world(); m(x); assert.notEqual(k(x), base, `mutation ${i}`); }
+  const unset = world(); for (const a of Object.values(unset.areas)) { a.temperature_entity_id = null; a.humidity_entity_id = null; }
+  assert.equal(k(unset), base, 'areas without a sensor setting keep their old key');
   assert.notEqual(R.registryKey(world(), 4, 'c'), base);
   assert.notEqual(R.registryKey(world(), 3, 'd'), base);
   const lab = world(); lab.entities['light.a'].labels = ['b', 'a'];
@@ -246,7 +262,7 @@ test('only the probed fields are read', () => {
   const allowed = {
     entities: ['entity_id', 'device_id', 'area_id', 'labels', 'hidden', 'entity_category', 'name', 'icon', 'platform'],
     devices: ['id', 'area_id', 'name', 'name_by_user', 'labels'],
-    areas: ['area_id', 'name', 'floor_id', 'icon', 'labels'],
+    areas: ['area_id', 'name', 'floor_id', 'icon', 'labels', 'temperature_entity_id', 'humidity_entity_id'],
     floors: ['floor_id', 'name', 'level'],
   };
   const w = world();

@@ -680,8 +680,8 @@
   },
   "holiday": null,
   "indoor": {
-   "attr": "current_temperature",
-   "entity": "climate.thermostat_main"
+   "attr": null,
+   "entity": "sensor.temp_living"
   },
   "keys": [
    {
@@ -844,8 +844,8 @@
     "vacuum.robot"
    ],
    "temp": {
-    "attr": "current_temperature",
-    "entity": "climate.thermostat_main"
+    "attr": null,
+    "entity": "sensor.temp_living"
    }
   }
  },

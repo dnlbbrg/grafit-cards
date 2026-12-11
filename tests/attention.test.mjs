@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { loadSrc, stubContext } from './lib/load.mjs';
 
 const S = loadSrc(['08-demo-world', '08-demo', '08-house-family', '08-house-messy', '08-house-sensors', '08-house-estate',
-  '12-classify', '40-key', '15-attention', '15b-battery', '16-sentence'], ['demoWorld', 'classify', 'attentionItems', 'attentionLine', 'nightAllClosed', 'missingKeys', 't'], stubContext());
+  '12-classify', '40-key', '15-attention', '15b-battery', '15c-people', '16-sentence'], ['demoWorld', 'classify', 'attentionItems', 'attentionLine', 'nightAllClosed', 'missingKeys', 't'], stubContext());
 const now = new Date(2026, 10, 24, 22, 30);
 const clone = o => JSON.parse(JSON.stringify(o));
 const world = id => clone(S.demoWorld(id, { now }).hass);

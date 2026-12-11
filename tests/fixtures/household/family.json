@@ -28,8 +28,8 @@
   },
   "calendars": 2,
   "floors": 2,
-  "hidden": 0,
-  "never": 2,
+  "hidden": 2,
+  "never": 3,
   "rooms": 12,
   "unassignedDevices": 0,
   "weather": 1
@@ -1274,7 +1274,16 @@
    ]
   }
  ],
- "hidden": [],
+ "hidden": [
+  {
+   "entity_id": "sensor.office_air_humidity",
+   "reason": "ha_hidden"
+  },
+  {
+   "entity_id": "sensor.office_air_temperature",
+   "reason": "ha_hidden"
+  }
+ ],
  "home": {
   "arranged": false,
   "calendars": [
@@ -1315,8 +1324,8 @@
   },
   "holiday": null,
   "indoor": {
-   "attr": "current_temperature",
-   "entity": "climate.kids"
+   "attr": null,
+   "entity": "sensor.office_air_temperature"
   },
   "keys": [
    {
@@ -1433,7 +1442,7 @@
   "wallArea": null,
   "weather": "weather.home"
  },
- "key": "e95.d61.a12.f2.s95.e4b9a23a",
+ "key": "e98.d61.a12.f2.s98.9e658943",
  "provisional": [],
  "roomOrder": [
   "living",
@@ -1526,8 +1535,8 @@
     "media_player.bedroom"
    ],
    "temp": {
-    "attr": "current_temperature",
-    "entity": "climate.bedroom"
+    "attr": null,
+    "entity": "sensor.bedroom_temperature"
    }
   },
   "dining": {
@@ -1786,8 +1795,8 @@
     "vacuum.robot"
    ],
    "temp": {
-    "attr": "current_temperature",
-    "entity": "climate.living"
+    "attr": null,
+    "entity": "sensor.living_temperature"
    }
   },
   "nursery": {
@@ -1827,7 +1836,10 @@
    "automations": [],
    "contacts": [],
    "floor_id": "ground",
-   "humidity": null,
+   "humidity": {
+    "attr": null,
+    "entity": "sensor.office_air_humidity"
+   },
    "icon": null,
    "keys": [
     "light.office_ceiling",
@@ -1851,7 +1863,10 @@
     "media_player.office",
     "switch.office_desk"
    ],
-   "temp": null
+   "temp": {
+    "attr": null,
+    "entity": "sensor.office_air_temperature"
+   }
   },
   "studio": {
    "air": [],

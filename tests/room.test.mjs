@@ -116,7 +116,7 @@ test('renders title, climate reading, sentence and the plan keys in plan order',
   const w = boot(), { id, room, hass } = fullest(w);
   const el = await card(w, { area: id }, { hass, width: 2000 });
   assert.equal(q(el, '.rm-title')[0].textContent.replace(/\u00ad/g, ''), room.name);
-  assert.match(q(el, '.rm-read')[0].textContent, /^21\.5° · 47%$/);
+  assert.match(q(el, '.rm-read')[0].textContent, /^21\.4° · 47%$/);
   assert.equal(q(el, '.rm-sent p')[0].textContent.replace(/\u00ad/g, ''), 'One\u00A0blind open. Playing Abendlied. Two\u00A0lights on.');
   const plain = room.keys.filter(k => !planOf(el).entities[k].secondaryOf);
   assert.deepEqual(keyIds(el).slice().sort(), plain.slice().sort());
@@ -233,7 +233,7 @@ test('config: hide, kinds, show list order, sentence and climate switches', { sk
 test('German: reading and sentence follow the language', { skip: !hasJsdom }, async () => {
   const w = boot(), { id, hass } = fullest(w);
   const de = await card(w, { area: id }, { hass: { ...hass, locale: { language: 'de' } }, width: 2000 });
-  assert.equal(q(de, '.rm-read')[0].textContent, '21,5° · 47\u202F%');
+  assert.equal(q(de, '.rm-read')[0].textContent, '21,4° · 47\u202F%');
   assert.match(q(de, '.rm-sent p')[0].textContent, /Lichter an/);
   assert.match(q(await card(w, { area: id }, { hass: { ...hass, locale: { language: 'de' } }, width: 300 }), '.rm-more')[0].getAttribute('aria-label'), /weitere in Wohnzimmer zeigen$/);
 });

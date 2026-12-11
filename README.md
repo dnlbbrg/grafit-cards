@@ -475,6 +475,10 @@ template:
 Devices with these labels in Home Assistant steer the automatic setup: `grafit_hide` (leave out), `grafit_favorite` (key at the top of Home), `grafit_scene`, `grafit_morning`, `grafit_day`, `grafit_evening`, `grafit_night` (scenes for a phase), `grafit_main`, `grafit_night_check`, `grafit_attention` and `grafit_wall`.
 
 
+### Room temperature
+
+A room shows the temperature and humidity sensor that is set for its area in Home Assistant (Settings, Areas, the area, Temperature sensor and Humidity sensor), even when that sensor is hidden. Without such a setting it shows a temperature sensor in the room, and only then the thermostat's own reading. The heating key always shows the thermostat.
+
 ## What is checked and how
 
 Everything below runs on the built-in demo homes in headless Chromium (or in jsdom), with no Home Assistant and no token. It runs locally; this repository has no test workflow in GitHub Actions, and the one workflow only validates the repository for HACS. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the commands.

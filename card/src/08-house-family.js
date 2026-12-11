@@ -9,7 +9,10 @@ HOUSES.family = (() => {
     living: ['ground', 6, 2], kitchen: ['ground', 5, 1], dining: ['ground', 3, 1], hall: ['ground', 3, 0], office: ['ground', 3, 1], garage: ['ground', 2, 0],
     bedroom: ['upper', 4, 1], nursery: ['upper', 3, 1], kids: ['upper', 4, 2], bath: ['upper', 3, 0], landing: ['upper', 2, 0], studio: ['upper', 2, 0],
   };
-  const areas = Object.entries(plan).map(([area_id, [floor_id]]) => ({ area_id, name: n(`area.${area_id}`), floor_id }));
+  // the office has no sensor of its own: its area setting in HA points at two hidden readings (issue #8)
+  const SET = { office: ['sensor.office_air_temperature', 'sensor.office_air_humidity'] };
+  const areas = Object.entries(plan).map(([area_id, [floor_id]]) => ({ area_id, name: n(`area.${area_id}`), floor_id,
+    temperature_entity_id: SET[area_id] ? SET[area_id][0] : null, humidity_entity_id: SET[area_id] ? SET[area_id][1] : null }));
   const devices = [], entities = [];
   const dev = (id, area_id, name) => { devices.push({ id, area_id, name }); return id; };
   const add = (id, state, attributes, extra = {}) => entities.push({ id, state, attributes, ...extra });
@@ -69,6 +72,8 @@ HOUSES.family = (() => {
     add(`plant.${id}`, state, { friendly_name: n(`plant.${id}`), moisture: state === 'ok' ? 42 : 9, problem: state === 'ok' ? 'none' : 'moisture low' }, { area_id });
   }
   for (const [id, state] of [['lena', 'home'], ['tom', 'work'], ['mika', 'home']]) add(`person.${id}`, state, { friendly_name: n(`person.${id}`) });
+  // the zone Tom is in, so the people sheet reads its name and not the raw state
+  add('zone.work', '0', { friendly_name: n('zone.work'), latitude: 54.31, longitude: 8.62, radius: 100, passive: false, icon: 'mdi:briefcase' });
 
   // the rest of a lived-in house: weather, sun, readings, outlets, scenes, a fan, a doorbell
   add('weather.home', 'partlycloudy', { friendly_name: n('weather.home'), temperature: 8, humidity: 81, pressure: 1011, wind_speed: 22, wind_bearing: 250, supported_features: 3 });
@@ -77,6 +82,8 @@ HOUSES.family = (() => {
     add(`sensor.${area_id}_temperature`, String(temp), { friendly_name: `${n(`area.${area_id}`)} ${n('sensor.temperature')}`, device_class: 'temperature', unit_of_measurement: '°C' }, { area_id });
     add(`sensor.${area_id}_humidity`, String(hum), { friendly_name: `${n(`area.${area_id}`)} ${n('sensor.humidity')}`, device_class: 'humidity', unit_of_measurement: '%' }, { area_id });
   }
+  add('sensor.office_air_temperature', '20.8', { friendly_name: `${n('area.office')} ${n('sensor.temperature')}`, device_class: 'temperature', unit_of_measurement: '°C' }, { hidden: true });
+  add('sensor.office_air_humidity', '44', { friendly_name: `${n('area.office')} ${n('sensor.humidity')}`, device_class: 'humidity', unit_of_measurement: '%' }, { hidden: true });
   add('sensor.front_door_battery', '88', { friendly_name: n('sensor.lock_battery'), device_class: 'battery', unit_of_measurement: '%' }, { area_id: 'hall', entity_category: 'diagnostic' });
   add('binary_sensor.kitchen_window', 'off', { friendly_name: n('sensor.window'), device_class: 'window' }, { area_id: 'kitchen' });
   add('binary_sensor.front_doorbell', 'off', { friendly_name: n('sensor.doorbell'), device_class: 'occupancy' }, { area_id: 'hall' });

@@ -250,7 +250,7 @@ test('appliance: running or off, plant: good, thirsty, problem and its readings'
 test('person: initial or picture, Home, Away and the zone name, more-info tap', () => {
   const p = st('person.lena', 'home', { friendly_name: 'Lena' });
   let m = model([p], 'person.lena', 'de');
-  assert.deepEqual([m.kind, m.state, m.on, m.tap.type, m.led], ['person', 'Zuhause', true, 'more-info', null]);
+  assert.deepEqual([m.kind, m.state, m.on, m.tap.type, m.led], ['person', 'Zu Hause', true, 'more-info', null]);
   assert.match(m.glyph, /^<svg/);
   assert.match(m.glyph, />L<\/text>/);
   assert.equal(model([st('person.lena', 'not_home', { friendly_name: 'Lena' })], 'person.lena').state, 'Away');

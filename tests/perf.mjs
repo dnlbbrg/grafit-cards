@@ -47,7 +47,7 @@ async function timedAsync(fn, { warm = 3, runs = 9 } = {}) {
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors'];
 const { GrafitDashboardStrategy: Dash, GrafitViewStrategy: View, demoWorld, Shared, buildPlan, normalizeStrategy, planCfgOf } = loadSrc(
   ['00-util', '02-config', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`), '11-registry', '12-classify', '13-household', '17-reorder',
-    '14-shared', '18-base', '80-strategy', '15b-battery', '81-view-strategy'],
+    '14-shared', '18-base', '80-strategy', '15b-battery', '15c-people', '81-view-strategy'],
   ['GrafitDashboardStrategy', 'GrafitViewStrategy', 'demoWorld', 'Shared', 'buildPlan', 'normalizeStrategy', 'planCfgOf'], stubContext());
 const NOW = new Date('2026-11-24T10:00:00Z');
 const hassOf = house => ({ ...demoWorld(house, { now: NOW }).hass, locale: { language: 'en' } });
