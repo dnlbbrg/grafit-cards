@@ -8,11 +8,11 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ### Added
 
-- People: a tap on "N people away" or on the People row of the house glance opens a list of everyone with picture, name and where they are: at home, away or the name of their zone ([#7](https://github.com/dnlbbrg/grafit-cards/issues/7)).
+- People: tap "N people away" or the People row to see who is home, who is away and in which zone ([#7](https://github.com/dnlbbrg/grafit-cards/issues/7)).
 
 ### Changed
 
-- Rooms: the temperature and humidity of a room come from the sensors set for the area in Home Assistant first, then from a sensor in the room, and only then from the thermostat. The thermostat key still shows the thermostat's own reading ([#8](https://github.com/dnlbbrg/grafit-cards/issues/8)).
+- Rooms: temperature and humidity come from the area's sensors in Home Assistant first, then a room sensor, the thermostat last ([#8](https://github.com/dnlbbrg/grafit-cards/issues/8)).
 
 ### Fixed
 
