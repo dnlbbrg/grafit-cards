@@ -8,7 +8,8 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ### Added
 
-- Home view: choose and order its blocks (Home card, Now, weather forecast, energy, agenda, media, rooms), set which are full width, pick the parts of the Home card and the rooms shown. New Start page panel in the editor ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
+- Home view: show, hide, order and widen its blocks, including the weather forecast, in the new Start page panel of the editor ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
+- Home view: pick the parts of the Home card and which rooms appear on Home ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
 - Landing page: Home can be ordered and hidden like any view, and the first visible view is where the dashboard opens ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
 
 ### Fixed
