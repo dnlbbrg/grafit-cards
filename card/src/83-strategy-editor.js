@@ -12,7 +12,7 @@ const STRAT_ED_ROW_CAP = 100;      // rows drawn at most while a search is activ
 const STRAT_ED_SHOWABLE = ['category', 'exclude', 'domain', 'switch_rule', 'camera_rule', 'group_member', 'device_dup', 'area_hidden'];
 const STRAT_ED_RULE = { switch_rule: ['switches', 'all'], camera_rule: ['cameras', true] };
 // the views of the editor's own panels: which preview view and screen an opened panel shows (plan 3.8)
-const STRAT_ED_FOLLOW = { rooms: ['rooms', 'phone'], favs: ['home', 'phone'], eink: ['home', 'phone'] };
+const STRAT_ED_FOLLOW = { home: ['home', 'phone'], rooms: ['rooms', 'phone'], favs: ['home', 'phone'], eink: ['home', 'phone'] };
 
 const stratEdList = v => (Array.isArray(v) ? v.slice() : typeof v === 'string' && v ? [v] : []);
 // a URL as spans that never break inside, with a break chance only after "/" or "?"
@@ -266,7 +266,7 @@ class GrafitStrategyEditor extends GBase {
     this._narrowSeen = this._narrow();
     const wallOn = this._cfg.wall.view !== false;
     if (!wallOn && this._screen === 'wall') this._setPv(this._pvView === 'wall' ? 'home' : this._pvView, 'phone', true);
-    const panels = [this._pnViews(ctx), this._pnRooms(ctx), this._pnFavs(ctx), this._pnWall(ctx), this._pnLook(ctx), this._pnHidden(ctx), this._pnEink(ctx)].join('');
+    const panels = [this._pnViews(ctx), this._pnHome(ctx), this._pnRooms(ctx), this._pnFavs(ctx), this._pnWall(ctx), this._pnLook(ctx), this._pnHidden(ctx), this._pnEink(ctx)].join('');
     const pvPanel = this._narrowSeen ? edPanel('preview', T('strategy.preview'), '', this._pvBody(T, true), !!this._opened.preview) : '';
     const side = this._narrowSeen ? '' : `<div class="pvcol">${this._pvBody(T, false)}</div>`;
     const html = `${edDragHelp(lng)}<div class="lay"><div class="main">${this._intro(ctx)}${this._actions(ctx)}${pvPanel}${panels}${this._footer(ctx)}</div>${side}</div>`;
@@ -325,6 +325,9 @@ class GrafitStrategyEditor extends GBase {
       const auto = this._plan({ views: { order: [] } }).views.filter(v => v.id !== 'wall').map(v => v.id);
       const out = orderWrite(ids, order);
       this._put('views.order', stratEdSame(out, auto) ? null : out);
+    } else if (listId === 'home') {
+      const blocks = this._cfg.homeView.blocks;
+      this._write(this._homeSet('blocks', order.concat(blocks.filter(b => !order.includes(b))), CFG_HOME_DEFAULT.blocks));
     } else if (listId.startsWith('rooms:')) {
       const full = this._plan({}), ids = full.roomOrder.filter(x => x !== '_unassigned' && full.rooms[x]);
       const auto = this._plan({ areas: { order: [] } }), autoIds = auto.roomOrder.filter(x => x !== '_unassigned' && auto.rooms[x]);
@@ -427,9 +430,16 @@ class GrafitStrategyEditor extends GBase {
     for (const n of names) { const v = edGet(this._cfg, STRAT_ED_PATH[n]); d[n] = v == null ? '' : v; }
     return d;
   }
-  _eye(act, k, name, off, T) {
-    const label = T(off ? 'strategy.show_n' : 'strategy.hide_n', { name });
-    return `<button type="button" class="ib" data-a="${act}" data-k="${esc(k)}" aria-label="${esc(label)}" title="${esc(label)}">${edIcon(off ? 'eyeOff' : 'eye')}</button>`;
+  // lock: the last visible one of a list stays on, its eye is aria-disabled and says why (a header or a Home is never empty)
+  _eye(act, k, name, off, T, lock) {
+    const label = lock || T(off ? 'strategy.show_n' : 'strategy.hide_n', { name });
+    return `<button type="button" class="ib" data-a="${act}" data-k="${esc(k)}" aria-label="${esc(label)}" title="${esc(label)}"${lock ? ' aria-disabled="true"' : ''}>${edIcon(off ? 'eyeOff' : 'eye')}</button>`;
+  }
+  // the config with home.<key> set; equal to the default or null deletes the key (and an emptied home). An empty list is kept: `rooms: []` and `parts: []` are choices
+  _homeSet(key, value, def) {
+    const next = JSON.parse(JSON.stringify(this._raw));
+    edPut(next, `home.${key}`, value == null || stratEdSame(value, def) ? undefined : value);
+    return next;
   }
   _tb(act, text, extra = '') { return `<button type="button" class="tb" data-a="${act}"${extra}>${esc(text)}</button>`; }
 
@@ -481,14 +491,60 @@ class GrafitStrategyEditor extends GBase {
   _pnViews({ plan, full, T, P, lng }) {
     const ids = full.views.filter(v => v.id !== 'wall').map(v => v.id);
     const hide = stratEdList(edGet(this._raw, 'views.hide'));
-    const isOff = id => id !== 'home' && hide.includes(id), nameOf = id => T(`strategy.view_${id}`) || id;
-    const shown = ids.filter(id => !isOff(id));
+    const isOff = id => hide.includes(id), nameOf = id => T(`strategy.view_${id}`) || id;
+    const shown = ids.filter(id => !isOff(id)), last = shown.length === 1 ? T('strategy.views_last') : '';
     const row = id => {
-      const off = isOff(id), home = id === 'home', title = nameOf(id);
-      return edRow({ k: id, title, sub: edRowSub('view', { title, home, summary: this._viewSummary(id, plan, P) }, lng), trailing: home ? '' : this._eye('view-hide', id, title, off, T), handle: !home, off, lng });
+      const off = isOff(id), title = nameOf(id);
+      // the Home row says so while it is the first view, which is where the dashboard opens
+      return edRow({ k: id, title, sub: edRowSub('view', { title, home: id === 'home' && shown[0] === 'home', summary: this._viewSummary(id, plan, P) }, lng), trailing: this._eye('view-hide', id, title, off, T, !off && last), handle: true, off, lng });
     };
     const summary = T('strategy.views_summary', { shown: this._n(shown.length), all: this._n(ids.length), names: shown.slice(0, 3).map(nameOf).join(', ') });
-    return edPanel('views', T('strategy.views'), summary, `<p class="hp">${esc(T('strategy.views_help'))}</p><div class="ls" data-list="views">${shown.concat(ids.filter(isOff)).map(row).join('')}</div>`, !!this._opened.views);
+    return edPanel('views', T('strategy.views'), summary, `<p class="hp">${esc(T('strategy.views_help'))}</p><div class="ls" data-list="views">${shown.concat(ids.filter(isOff)).map(row).join('')}</div>${last ? `<p class="hp">${esc(last)}</p>` : ''}`, !!this._opened.views);
+  }
+
+  // why a Home block cannot show in this house: the reason (text), or '' when it can (the same tests as vwHomeBlock)
+  _homeWhy(plan, T) {
+    const kinds = Object.values(plan.entities).map(pe => pe.kind), en = plan.home.energy;
+    return {
+      main: '', now: '',
+      weather: plan.home.weather ? '' : T('strategy.home_e_weather'),
+      energy: en && en.src !== 'words' ? '' : T('strategy.home_e_energy'),
+      agenda: kinds.some(k => k === 'calendar' || k === 'todo') ? '' : T('strategy.home_e_agenda'),
+      media: kinds.some(k => k === 'player' || k === 'tv') ? '' : T('strategy.home_e_media'),
+      rooms: vwHomeRooms({ plan, cfg: this._cfg }).length ? '' : T('strategy.home_e_rooms'),
+    };
+  }
+  _pnHome({ plan, T, P, lng }) {
+    const hv = this._cfg.homeView, why = this._homeWhy(plan, T), nameOf = id => T(`strategy.home_b_${id}`);
+    const live = CFG_HOME_BLOCKS.filter(id => !why[id]), on = hv.blocks.filter(id => live.includes(id));
+    const parts = hv.parts.filter(p => p !== 'energy' || plan.home.energy);
+    const lock = on.length === 1 ? T('strategy.home_last') : '';
+    const shownIds = new Set(vwHomeRooms({ plan, cfg: this._cfg })), floor = vwHomeFloor(plan);
+    const row = id => {
+      const title = nameOf(id), isOn = on.includes(id);
+      if (why[id]) return edRow({ k: id, title, sub: why[id], empty: true, lng });
+      const w = hv.wide.includes(id), wl = T('strategy.home_wide');
+      const wide = `<button type="button" class="ib${w ? ' on' : ''}" data-a="home-wide" data-k="${id}" aria-pressed="${w}" aria-label="${esc(wl)}" title="${esc(wl)}">${edIcon('arrowExpand')}</button>`;
+      return edRow({ k: id, title, sub: id === 'main' && isOn && !parts.length ? T('strategy.home_main_off') : T(`strategy.home_s_${id}`), trailing: wide + this._eye('home-block', id, title, !isOn, T, isOn && lock), handle: true, off: !isOn, lng });
+    };
+    const rows = on.concat(live.filter(id => !on.includes(id)), CFG_HOME_BLOCKS.filter(id => why[id])).map(row).join('');
+    const sw = p => edSwitchRow({ label: T(`strategy.home_p_${p}`), form: this._form(`home_part_${p}`, [{ name: 'on', selector: { boolean: {} } }], { on: hv.parts.includes(p) }) });
+    const card = on.includes('main') ? `<div class="gh">${esc(T('strategy.home_group_card'))}</div>${CFG_HOME_PARTS.filter(p => p !== 'energy' || plan.home.energy).map(sw).join('')}` : '';
+    // the rooms with content by floor (the sub line names the floor when there are several), the eyes show the automatic choice until one is tapped
+    const fls = plan.floors.filter(f => f.rooms.some(id => vwHomeRoom(plan, id))), many = fls.length > 1;
+    const rooms = fls.map(f => f.rooms.filter(id => vwHomeRoom(plan, id)).map(id => {
+      const r = plan.rooms[id], off = !shownIds.has(id);
+      const sub = [many && f.name, edRowSub('room', { title: r.name, n: r.keys.length, merged: [] }, lng)].filter(Boolean).join(' · ');
+      return edRow({ k: id, title: r.name, sub, trailing: this._eye('home-room', id, r.name, off, T), nosort: true, off, lng });
+    }).join('')).join('');
+    const wallRoom = plan.home.wallArea && vwCamRoom(plan, plan.home.wallArea);
+    const auto = !floor ? T('strategy.home_rooms_auto_all') : wallRoom && floor.rooms.includes(wallRoom) ? T('strategy.home_rooms_auto_wall', { floor: floor.name }) : T('strategy.home_rooms_auto', { floor: floor.name });
+    const reset = hv.rooms ? `<div>${this._tb('home-rooms-auto', T('strategy.home_rooms_reset'))}</div>` : '';
+    const body = `<div class="gh">${esc(T('strategy.home_group_blocks'))}</div><p class="hp">${esc(T('strategy.home_help'))}</p><div class="ls" data-list="home">${rows}</div>${card}`
+      + `<div class="gh">${esc(T('strategy.home_group_rooms'))}</div><p class="hp">${esc(hv.rooms ? T('strategy.home_rooms_help_set') : auto)}</p>${rooms ? `<div class="ls">${rooms}</div>` : ''}${reset}`;
+    const roomsName = hv.rooms ? this._n(shownIds.size) : floor ? floor.name : this._n(shownIds.size);
+    const summary = on.filter(id => id !== 'main' || parts.length).map(id => id === 'rooms' ? T('strategy.home_summary_rooms', { rooms: roomsName }) : nameOf(id)).join(', ');
+    return edPanel('home', T('strategy.home'), summary, body, !!this._opened.home);
   }
 
   _pnRooms({ plan, full, h, T, P, lng }) {
@@ -694,6 +750,9 @@ class GrafitStrategyEditor extends GBase {
     const value = (e.detail && e.detail.value) || {};
     if (id === 'favadd') {
       if (value.entity) this._put('favorites', stratEdList(this._raw.favorites).concat(value.entity));
+    } else if (id.startsWith('home_part_')) {
+      const p = id.slice(10), cur = this._cfg.homeView.parts, on = value.on === true;
+      if (CFG_HOME_PARTS.includes(p) && cur.includes(p) !== on) this._write(this._homeSet('parts', CFG_HOME_PARTS.filter(x => (x === p ? on : cur.includes(x))), CFG_HOME_DEFAULT.parts));
     } else if (id === 'hsearch') {
       this._q = typeof value.q === 'string' ? value.q : '';
       this._refreshHidden();
@@ -719,7 +778,7 @@ class GrafitStrategyEditor extends GBase {
     const el = e.target && e.target.closest ? e.target.closest('[data-a]') : null;
     const row = e.target && e.target.closest ? e.target.closest('[data-list="views"] .li[data-k]') : null;
     if (row && row.dataset.k !== 'wall') { this._viewTouched = row.dataset.k; if (this._opened.views) this._setPv(row.dataset.k, 'phone'); }
-    if (!el) return;
+    if (!el || el.getAttribute('aria-disabled') === 'true') return;
     const act = this._acts[el.dataset.a];
     if (act) act.call(this, el.dataset.k, el);
   }
@@ -734,6 +793,20 @@ GrafitStrategyEditor.prototype._acts = {
     const hide = stratEdList(edGet(this._raw, 'views.hide'));
     this._put('views.hide', hide.includes(k) ? hide.filter(x => x !== k) : hide.concat(k));
   },
+  'home-block'(k) {
+    const hv = this._cfg.homeView, blocks = hv.blocks;
+    this._write(this._homeSet('blocks', blocks.includes(k) ? blocks.filter(x => x !== k) : blocks.concat(k), CFG_HOME_DEFAULT.blocks));
+  },
+  'home-wide'(k) {
+    const wide = this._cfg.homeView.wide;
+    this._write(this._homeSet('wide', wide.includes(k) ? wide.filter(x => x !== k) : wide.concat(k), []));
+  },
+  // the first tap writes the whole list as it stands (the eyes showed the automatic choice), later taps change it
+  'home-room'(k) {
+    const plan = this._plan(), env = { plan, cfg: this._cfg }, cur = vwHomeRooms(env), base = this._cfg.homeView.rooms || cur;
+    this._write(this._homeSet('rooms', cur.includes(k) ? base.filter(a => vwCamRoom(plan, a) !== k) : base.concat(k), null));
+  },
+  'home-rooms-auto'() { this._write(this._homeSet('rooms', null, null)); },
   'room-hide'(k) {
     const hide = stratEdList(edGet(this._raw, 'areas.hide'));
     this._put('areas.hide', hide.includes(k) ? hide.filter(x => x !== k) : hide.concat(k));

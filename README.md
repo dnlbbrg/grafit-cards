@@ -152,7 +152,8 @@ To look around without any setup, add `?grafit-demo` to the dashboard address. T
 |---|---|
 | Grafit has read your home | What was found: rooms, floors, lights, blinds, thermostats, weather, calendars. |
 | Preview | The dashboard live as phone, tablet or wall. |
-| Views | Which views sit in the top bar and in which order. Home is always shown. |
+| Views | Which views sit in the top bar and in which order, Home included. The top view is where the dashboard opens, and at least one view stays visible. |
+| Start page | The sections of Home (home card, now, weather, energy, agenda, media, rooms): shown or hidden, their order and full width, the parts of the home card, and which rooms appear on Home. |
 | Rooms | Which rooms appear, their order per floor, merging small rooms into larger ones. |
 | Favourites | Keys at the top of the start page. |
 | Wall tablet | Its room, the good night scene, dim time, the address with a QR code. |
@@ -181,7 +182,7 @@ type: custom:grafit-room
 area: living_room
 ```
 
-The dashboard has these views, each only when there is something to show: **Home** (clock, weather, notices, events and the rooms of the first floor), **Rooms** (every floor, every room, and a **No room** card for devices that have no area in Home Assistant yet), **Lights**, **Climate**, **Security**, **Media**, **Energy**, **Weather**, **Agenda**, **House** and one view per room.
+The dashboard has these views, each only when there is something to show: **Home** (clock, weather, notices, events and the rooms of the wall tablet's floor or the ground floor, or the rooms you pick; the blocks are yours to choose, see below), **Rooms** (every floor, every room, and a **No room** card for devices that have no area in Home Assistant yet), **Lights**, **Climate**, **Security**, **Media**, **Energy**, **Weather**, **Agenda**, **House** and one view per room.
 
 ## Screens
 
@@ -431,13 +432,13 @@ The dashboard editor and arrange mode write these for you, and only what differs
 
 | Key | Default | Description |
 |---|---|---|
-| `views.hide`, `views.order` | none | Views to leave out and their order. |
+| `views.hide`, `views.order` | none | Views to leave out and their order. `home` can be in both. The first visible view is where the dashboard opens. A hidden Home stays reachable by its path. |
 | `areas.order`, `areas.hide`, `areas.merge` | none | Rooms, as for the card. |
 | `favorites` | none | Entities shown as keys at the top of the start page. |
-| `favorites_auto`, `layout`, `plan_favorites` | as for the card | What arrange mode and the strategy store. |
+| `favorites_auto`, `layout`, `plan_favorites`, `plan_views` | as for the card | What arrange mode and the strategy store (`plan_views`: the strategy's `views`, so every card reads the same tabs). |
 | `include`, `exclude`, `switches`, `cameras` | as for the card | What Grafit finds. |
 | `room_views` | `true` | One view per room. |
-| `home` | none | Options of the Home card on the Home view, the same keys as for `grafit-card`. |
+| `home` | none | Options of the Home card on the Home view, the same keys as for `grafit-card`. Four keys belong to the view: `blocks`, `wide`, `rooms` and `parts`, see below. |
 | `wall.view` | `true` | Generate the wall tablet view. |
 | `wall.dim_after` | `10` | Minutes without motion until the wall dims, 0 means never. |
 | `wall.area` | none | Room of the wall tablet. |
@@ -447,6 +448,29 @@ The dashboard editor and arrange mode write these for you, and only what differs
 | `eink.refresh` | `15` | Minutes between e-ink refreshes. |
 | `setup` | none | Version stamp of the setup wizard; the wizard writes it. |
 | `screen`, `language`, `palette`, `font`, `demo` | as for the card | Look. |
+
+### Home view and landing page
+
+HA opens a dashboard on its first view, so the first visible view is the landing page. Home takes part in that order and can be hidden; without a stored order it stays first. The Home view is a list of blocks:
+
+```yaml
+strategy:
+  type: custom:grafit
+  views:
+    order: [weather, home, rooms]      # Weather is the landing page
+  home:
+    blocks: [main, weather, now, energy, rooms]
+    wide: [weather]
+    rooms: [living_room, kitchen]
+    parts: [masthead, lead, keys]
+```
+
+| Key | Default | Description |
+|---|---|---|
+| `home.blocks` | `[main, now, rooms]` | Blocks in order: `main` (the Home card), `now` (Now), `weather` (forecast), `energy`, `agenda`, `media`, `rooms`. A block with nothing to show is left out. |
+| `home.wide` | none | Blocks shown over the full width. |
+| `home.parts` | `[masthead, attention, lead, keys]` | Parts of the Home card: `masthead`, `attention`, `lead`, `keys`, `energy`. |
+| `home.rooms` | automatic | Rooms on Home, by area id. Automatic: the rooms of the wall tablet's floor, else of the ground floor (level 0). The order is the dashboard's room order. An empty list shows no rooms. |
 
 ### Phases
 

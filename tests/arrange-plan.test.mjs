@@ -118,12 +118,13 @@ test('planCfgOf passes layout through and is idempotent', () => {
   assert.deepEqual(js(planCfgOf(c)), c);
 });
 
-test('views.order is read anchored: Home first, an unlisted view follows its table predecessor', () => {
+test('views.order is read anchored: an unlisted view follows its table predecessor, Home orders like the others', () => {
   const states = [...houseStates(), ['weather.w', 'sunny', { friendly_name: 'W' }, {}]];
   const ids = cfg => plan(world(states, AREAS), cfg).views.map(v => v.id).filter(id => id !== 'wall');
   assert.deepEqual(ids({}), ['home', 'rooms', 'lights', 'climate', 'weather']);
   // stored [lights, rooms]: climate and weather hang behind lights (their predecessor), rooms keeps the stored place
   assert.deepEqual(ids({ views: { hide: [], order: ['lights', 'rooms'] } }), ['home', 'lights', 'climate', 'weather', 'rooms']);
   assert.deepEqual(ids({ views: { hide: [], order: ['weather', 'rooms'] } }), ['home', 'weather', 'rooms', 'lights', 'climate'], 'weather moves up, the rest keeps its order');
-  assert.deepEqual(ids({ views: { hide: [], order: ['home', 'lights'] } }).slice(0, 2), ['home', 'rooms'], 'a stored home does not move it');
+  assert.deepEqual(ids({ views: { hide: [], order: ['home', 'lights'] } }).slice(0, 2), ['home', 'rooms'], 'home first stays first, rooms follows its predecessor');
+  assert.deepEqual(ids({ views: { hide: [], order: ['rooms', 'home', 'lights', 'climate', 'weather'] } }), ['rooms', 'home', 'lights', 'climate', 'weather'], 'a stored home moves like any view');
 });

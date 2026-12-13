@@ -6,7 +6,7 @@ const CONFIG_KEYS = ['weather', 'temperature_outside', 'temperature_inside', 'do
   'scenes', 'lights', 'cover', 'media_player', 'media_name', 'favorites', 'volume_start', 'volume_step', 'phase_entity',
   'phase_times', 'night_entity', 'alarm', 'wake_time', 'night', 'warnings', 'energy', 'aspect', 'display', 'demo',
   'auto', 'view', 'views', 'screen', 'language', 'palette', 'font', 'motion', 'include', 'exclude', 'switches', 'cameras', 'areas', 'parts',
-  'layout', 'favorites_auto', '_grafit_origin', '_grafit_setup', '_grafit_preview', '_grafit_phase'];
+  'layout', 'favorites_auto', 'plan_favorites', 'plan_views', '_grafit_origin', '_grafit_setup', '_grafit_preview', '_grafit_phase'];
 const CONFIG_HA_KEYS = ['type', 'grid_options', 'layout_options', 'view_layout', 'visibility']; // added by Home Assistant itself
 const CFG_ENUMS = {
   screen: ['auto', 'ha', 'wall', 'tv', 'eink'], language: ['auto', 'de', 'en'], palette: ['auto', 'grafit', 'ha', 'phases', 'eink'],
@@ -274,7 +274,12 @@ const cfgTop = (raw, keys, unknown, label) => {
   return raw;
 };
 // the options that change the plan; a strategy hands them to every card of its views so all cards read the same plan
-const CFG_PLAN_KEYS = ['include', 'exclude', 'switches', 'cameras', 'areas', 'layout', 'favorites_auto', 'plan_favorites'];   // plan_favorites: the strategy's favorites {id, name, icon} (on a card `favorites` are media favourites)
+// plan_favorites: the strategy's favorites {id, name, icon} (on a card `favorites` are media favourites); plan_views: the strategy's {hide, order, fold} (on a card `views` is the wall tab list)
+const CFG_PLAN_KEYS = ['include', 'exclude', 'switches', 'cameras', 'areas', 'layout', 'favorites_auto', 'plan_favorites', 'plan_views'];
+function cfgPlanViews(v, unknown) {
+  const o = cfgBlock(v, 'plan_views', ['hide', 'order', 'fold'], unknown);
+  return { hide: cfgTexts(o.hide, 'plan_views.hide', unknown), order: cfgTexts(o.order, 'plan_views.order', unknown), fold: cfgSoftBool(o.fold, 'plan_views.fold', unknown, true) };
+}
 function cfgPlanKeys(raw, unknown) {
   const areas = cfgBlock(raw.areas, 'areas', ['order', 'hide', 'merge'], unknown), merge = [];
   cfgList(areas.merge, 'areas.merge').forEach((m, i) => {
@@ -292,10 +297,34 @@ function cfgPlanKeys(raw, unknown) {
     switches: cfgSoftEnum(raw.switches, 'switches', unknown, CFG_ENUMS.switches, DEFAULTS.switches),
     cameras: cfgSoftBool(raw.cameras, 'cameras', unknown, false),   // D2: cameras are off unless asked for
     planFavorites: entityItems(raw.plan_favorites, 'plan_favorites', null, unknown),
+    planViews: raw.plan_views == null ? null : cfgPlanViews(raw.plan_views, unknown),
     areas: { order: cfgTexts(areas.order, 'areas.order', unknown).slice(0, CFG_ORDER_CAPS.ids), hide: cfgTexts(areas.hide, 'areas.hide', unknown), merge },
     layout: { keys, favorites: cfgTexts(layout.favorites, 'layout.favorites', unknown).slice(0, CFG_ORDER_CAPS.ids), flow: cfgSoftBool(layout.flow, 'layout.flow', unknown, false) },
     favoritesAuto: cfgSoftBool(raw.favorites_auto, 'favorites_auto', unknown, true),   // false: the Home key row shows exactly the favorites
   };
+}
+
+// the Home view: its blocks in order (default is today's Home) and the main card's parts; the four keys belong to the view, never to a card
+const CFG_HOME_BLOCKS = ['main', 'now', 'weather', 'energy', 'agenda', 'media', 'rooms'];
+const CFG_HOME_PARTS = ['masthead', 'attention', 'lead', 'keys', 'energy'];
+const CFG_HOME_DEFAULT = { blocks: ['main', 'now', 'rooms'], parts: ['masthead', 'attention', 'lead', 'keys'] };
+// a list of strings (of `known` when given, no repeats); a bad item is dropped and listed, a value that is no list gives null and is listed
+function cfgHomeList(v, path, unknown, known) {
+  if (v == null) return null;
+  if (!Array.isArray(v)) { unknown.push(path); return null; }
+  const out = [];
+  v.forEach((x, i) => {
+    const id = typeof x === 'string' ? x.trim() : '';
+    if (id && (!known || known.includes(id)) && !out.includes(id)) out.push(id); else unknown.push(`${path}[${i}]`);
+  });
+  return out;
+}
+function cfgHomeView(home, unknown) {
+  let blocks = cfgHomeList(home.blocks, 'home.blocks', unknown, CFG_HOME_BLOCKS);
+  const set = !!(blocks && blocks.length), parts = cfgHomeList(home.parts, 'home.parts', unknown, CFG_HOME_PARTS);
+  if (!set) blocks = CFG_HOME_DEFAULT.blocks;
+  return { blocks, wide: cfgHomeList(home.wide, 'home.wide', unknown, CFG_HOME_BLOCKS) || [], rooms: cfgHomeList(home.rooms, 'home.rooms', unknown),
+    parts: parts || CFG_HOME_DEFAULT.parts, set };
 }
 
 const CFG_LOOK_KEYS = ['screen', 'language', 'palette', 'font', '_grafit_origin', '_grafit_setup', '_grafit_preview', '_grafit_phase'];   // the last three are stamped by the strategy and the editor preview, never user options
@@ -305,6 +334,9 @@ function normalizeStrategy(raw) {
   raw = cfgTop(raw, [...CFG_LOOK_KEYS, 'views', 'areas', 'favorites', 'include', 'exclude', 'switches', 'cameras', 'room_views', 'home', 'wall',
     'night', 'phases', 'eink', 'demo', 'layout', 'setup', 'favorites_auto'], unknown, t('err.config_path', undefined, uiLang()));
   const views = cfgBlock(raw.views, 'views', ['hide', 'order'], unknown);
+  const home = raw.home == null ? {} : cfgObj(raw.home, 'home', Object.keys(raw.home), []);
+  const homeView = cfgHomeView(home, unknown), { blocks: _b, parts: _p, rooms: _r, wide: _w, ...homeCard } = home;
+  const hide = cfgTexts(views.hide, 'views.hide', unknown);
   const plan = cfgPlanKeys(raw, unknown);
   const wall = cfgBlock(raw.wall, 'wall', ['view', 'dim_after', 'area'], unknown);
   const night = cfgBlock(raw.night, 'night', ['scene', 'checks'], unknown);
@@ -321,13 +353,14 @@ function normalizeStrategy(raw) {
   const eink = cfgBlock(raw.eink, 'eink', ['refresh'], unknown);
   return {
     ...cfgLook(raw, unknown),
-    views: { hide: cfgTexts(views.hide, 'views.hide', unknown), order: cfgTexts(views.order, 'views.order', unknown) },
+    // fold (R1): the folded views are links in the Home card's keys part, so they fold only while that card is on Home with its keys
+    views: { hide, order: cfgTexts(views.order, 'views.order', unknown), fold: !hide.includes('home') && homeView.blocks.includes('main') && homeView.parts.includes('keys') },
     areas: plan.areas, layout: plan.layout, favoritesAuto: plan.favoritesAuto,
     setup: cfgSoft(raw.setup, 'setup', unknown, null, x => Number.isInteger(x) && x >= 1),   // the wizard's version stamp
     favorites: entityItems(raw.favorites, 'favorites', null, unknown),
     include: plan.include, exclude: plan.exclude, switches: plan.switches, cameras: plan.cameras,
     room_views: cfgSoftBool(raw.room_views, 'room_views', unknown, true),
-    home: raw.home == null ? {} : cfgObj(raw.home, 'home', Object.keys(raw.home), []),
+    home: homeCard, homeView,
     wall: { view: cfgSoftBool(wall.view, 'wall.view', unknown, true),
       dim_after: cfgSoftNum(wall.dim_after, 'wall.dim_after', unknown, DEFAULTS.dim_after, 0, 24 * 60),
       area: cfgSoft(wall.area, 'wall.area', unknown, null, x => typeof x === 'string' && x !== '') },

@@ -284,7 +284,10 @@ export function guards({ allow, target, c }) {
     const known = new Set(spec.entities.map(e => e.id))
     const shownIds = new Set((html.match(/\b[a-z_]+\.[a-z0-9_]+\b/g) || []).filter(id => known.has(id)))
     for (const id of shownIds) if (!card._watch.has(id)) cap(11, `shown entity not in the watch set: ${id}`, 1)
+    // an area's temperature or humidity setting may point at a hidden sensor: the room reading shows it on purpose (issue #8)
+    const areaSet = new Set((spec.areas || []).flatMap(a => [a.temperature_entity_id, a.humidity_entity_id]).filter(Boolean))
     for (const e of spec.entities) {
+      if (areaSet.has(e.id)) continue
       const why = e.hidden ? 'hidden' : e.disabled || e.disabled_by ? 'disabled' : (e.labels || []).includes('grafit_hide') ? 'grafit_hide' : null
       if (why && shownIds.has(e.id)) cap(11, `${why} entity in the DOM: ${e.id}`, 1)
     }

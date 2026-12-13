@@ -19,7 +19,7 @@ test('every key a source file asks for exists in STRINGS.de', () => {
   const NS = 'common|state|nav|picker|agenda|home|energy|media|night|wx|err|editor';
   const lit = new RegExp(`['"\`]((?:${NS})\\.[a-z0-9_.$\\{\\}]*)['"\`]`, 'g');
   const missing = [];
-  const configPaths = new Set(['night.scene', 'night.checks']);   // config option names that look like keys
+  const configPaths = new Set(['night.scene', 'night.checks', 'home.blocks', 'home.parts', 'home.wide', 'home.rooms']);   // config option names that look like keys
   for (const f of files.filter(f => !allowed(f))) {
     // every key-shaped literal in the file, not only on lines that call tDe or plural (keys can travel through variables and helpers)
     for (const [, k] of code(f).matchAll(lit)) {

@@ -43,7 +43,7 @@ test('planCfgOf: empty and odd input give the auto config', () => {
   const auto = js(planCfgOf({}));
   assert.deepEqual(auto, { include: { ids: [], areas: [], labels: [] }, exclude: { ids: [], areas: [], labels: [] }, favorites: [], switches: 'auto', cameras: false,
     areas: { order: [], hide: [], merge: [] }, night: { scene: null, checks: 'auto' }, phases: { entity: null, night_entity: null, times: { morning: null, day: null, evening: null, night: null } },
-    wall: { view: true, area: null }, views: { hide: [], order: [] }, layout: { keys: {}, favorites: [], flow: false }, favoritesAuto: true, energyKeys: null });
+    wall: { view: true, area: null }, views: { hide: [], order: [], fold: true }, layout: { keys: {}, favorites: [], flow: false }, favoritesAuto: true, energyKeys: null });
   assert.deepEqual(js(planCfgOf(null)), auto);
   assert.deepEqual(js(planCfgOf('x')), auto);
 });
@@ -71,7 +71,7 @@ test('planCfgOf: a v1 card config (phase times in minutes, media favourites, sce
   assert.deepEqual(c.favorites, []);
   assert.deepEqual(c.night, { scene: 'script.gn', checks: 'auto' });
   assert.equal(c.energyKeys.home, 'sensor.h');
-  assert.deepEqual(c.views, { hide: [], order: [] });
+  assert.deepEqual(c.views, { hide: [], order: [], fold: true }, 'a card views list is the wall tabs, not the plan views');
 });
 
 // ---------- the households ----------
@@ -549,8 +549,9 @@ test('views: table order, R1 folds beyond 7 tabs, hide and order apply, wall is 
   assert.equal(p.views.find(v => v.id === 'weather').type, 'panel');
   assert.equal(p.views.find(v => v.id === 'home').title, 'view.home');
   const q = plan(new HouseWorld('family', { now: NOW }).hass, { views: { hide: ['lights', 'home'], order: ['media', 'rooms'] }, wall: { view: false, area: 'hall' } });
-  // partial views.order, anchored (arrange spec 4.2): weather and agenda follow their table predecessor media
-  assert.deepEqual(q.views.map(v => v.id), ['home', 'media', 'weather', 'agenda', 'rooms', 'climate', 'security']);
+  // partial views.order, anchored (arrange spec 4.2): weather and agenda follow their table predecessor media; a hidden Home (issue #9) is a subview after the tabs
+  assert.deepEqual(q.views.map(v => v.id), ['media', 'weather', 'agenda', 'rooms', 'climate', 'security', 'home']);
+  assert.deepEqual([q.views[6].subview, q.views[6].hidden, q.views[6].folded], [true, true, false]);
   assert.equal(q.home.wallArea, 'hall');
   assert.equal(plan(new HouseWorld('family', { now: NOW }).hass, { wall: { view: true, area: 'nowhere' } }).home.wallArea, null);
 });

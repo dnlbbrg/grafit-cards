@@ -47,8 +47,8 @@ const q = (el, sel) => [...el.shadowRoot.querySelectorAll(sel)];
 const click = el => el.dispatchEvent(new (el.ownerDocument.defaultView.MouseEvent)('click', { bubbles: true, composed: true }));
 const text = el => el.shadowRoot.querySelector('[data-b]').textContent.replace(/\s+/g, ' ');
 // a keyboard move of one row: Alt+Arrow on its handle (the same path as a drag, through the shared reorder primitive)
-const altMove = (el, k, key) => {
-  const row = q(el, `.li[data-k="${k}"]`)[0], hd = row.querySelector('.hd');
+const altMove = (el, k, key, scope = '') => {
+  const row = q(el, `${scope} .li[data-k="${k}"]`)[0], hd = row.querySelector('.hd');
   hd.dispatchEvent(new (el.ownerDocument.defaultView.KeyboardEvent)('keydown', { key, altKey: true, bubbles: true, composed: true, cancelable: true }));
 };
 const formChange = (el, id, value) => {
@@ -137,7 +137,7 @@ test('rooms: hide and move write area ids, merge writes areas.merge', async () =
   click(q(el, '[data-a="merge-undo"]')[0]);
   assert.equal(events.at(-1).areas.merge, undefined);
   const mv = q(el, '.ls[data-list^="rooms:"] .li[data-k]:not(.off)')[0];
-  altMove(el, mv.dataset.k, 'ArrowDown');
+  altMove(el, mv.dataset.k, 'ArrowDown', 'details[data-r="rooms"]');
   assert.ok(events.at(-1).areas.order.includes(mv.dataset.k));
 });
 

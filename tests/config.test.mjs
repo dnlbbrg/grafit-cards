@@ -223,9 +223,9 @@ test('cfgError carries the code and speaks the UI language', () => {
 
 test('normalizeStrategy: empty config gives every default, unknown keys are listed', () => {
   const s = normalizeStrategy({ type: 'custom:grafit' });
-  same(s, { screen: 'auto', language: 'auto', palette: 'auto', font: 'archivo', views: { hide: [], order: [] }, areas: { order: [], hide: [], merge: [] },
+  same(s, { screen: 'auto', language: 'auto', palette: 'auto', font: 'archivo', views: { hide: [], order: [], fold: true }, areas: { order: [], hide: [], merge: [] },
     favorites: [], include: { ids: [], areas: [], labels: [] }, exclude: { ids: [], areas: [], labels: [] }, switches: 'auto', cameras: false,
-    room_views: true, home: {}, layout: { keys: {}, favorites: [], flow: false }, favoritesAuto: true, setup: null, wall: { view: true, dim_after: 10, area: null }, night: { scene: null, checks: 'auto' },
+    room_views: true, home: {}, homeView: { blocks: ['main', 'now', 'rooms'], wide: [], rooms: null, parts: ['masthead', 'attention', 'lead', 'keys'], set: false }, layout: { keys: {}, favorites: [], flow: false }, favoritesAuto: true, setup: null, wall: { view: true, dim_after: 10, area: null }, night: { scene: null, checks: 'auto' },
     phases: { entity: null, times: null, night_entity: null }, eink: { refresh: 15 }, demo: false, unknown: [] });
   same(normalizeStrategy(undefined).unknown, []);
   same(normalizeStrategy({ colour: 1, wall: { x: 1 } }).unknown.sort(), ['colour', 'wall.x']);
@@ -238,7 +238,7 @@ test('normalizeStrategy: every key of the table', () => {
     home: { weather: 'weather.a' }, wall: { view: false, dim_after: 0, area: 'living' }, night: { scene: 'script.night', checks: ['cover.a'] },
     phases: { entity: 'input_select.p', times: { morning: '6:30', night: '22:00:00' }, night_entity: 'input_boolean.n' }, eink: { refresh: 30 }, demo: 'family' });
   same([s.screen, s.language, s.palette, s.font, s.switches, s.cameras, s.room_views, s.demo], ['wall', 'de', 'eink', 'ha', 'outlets', false, false, 'family']);
-  same(s.views, { hide: ['energy'], order: ['home', 'lights'] });
+  same(s.views, { hide: ['energy'], order: ['home', 'lights'], fold: true });
   same(s.areas, { order: ['k'], hide: ['wc'], merge: [{ into: 'hall', from: ['wc', 'cellar'] }] });
   same(s.favorites.map(f => [f.id, f.name]), [['light.a', null], ['switch.b', 'B']]);
   same([s.include, s.exclude], [{ ids: ['light.z'], areas: ['garden'], labels: [] }, { ids: [], areas: [], labels: ['skip'] }]);

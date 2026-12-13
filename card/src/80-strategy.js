@@ -24,7 +24,7 @@ function stratTitle(v, lng) {
 function stratStub(v, lng, options, extras, user) {
   const stub = { path: v.path, title: stratTitle(v, lng), icon: STRAT_ICONS[v.id] || 'mdi:view-dashboard-outline', type: v.type,
     strategy: { type: 'custom:grafit', view: v.id, options, extras } };
-  // beyond R1 (folded into the Home line) and the wall are not header tabs, they stay reachable by path
+  // beyond R1 (folded into the Home line), a hidden Home and the wall are not header tabs, they stay reachable by path
   if (v.subview || v.folded) stub.subview = true;
   if (v.adminOnly && user) stub.visible = [{ user }];
   return stub;

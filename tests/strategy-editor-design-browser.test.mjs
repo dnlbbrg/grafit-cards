@@ -14,7 +14,7 @@ after(async () => { if (B) await B.close(); });
 // the two CSS template literals, read from the source (they hold no interpolation)
 const cssOf = (file, name) => readFileSync(new URL(`../card/src/${file}`, import.meta.url), 'utf8').match(new RegExp(`const ${name} = \`([^\`]*)\``))[1];
 const CSS = { ui: cssOf('82a-editor-ui.js', 'ED_UI_CSS'), ed: cssOf('83-strategy-editor.js', 'STRAT_ED_CSS') };
-const ALL = ['views', 'rooms', 'favs', 'wall', 'look', 'hidden', 'eink'];
+const ALL = ['views', 'home', 'rooms', 'favs', 'wall', 'look', 'hidden', 'eink'];
 const OPEN = `window.__open = async (ids) => { for (const id of ids) { const d = window.__ed.shadowRoot.querySelector('details[data-r="' + id + '"]'); if (d) d.open = true; } await new Promise(r => setTimeout(r, 300)); };`;
 const at = (w, o, fn) => withEditor(B, { w, init: OPEN, ...o }, fn);
 
@@ -108,11 +108,12 @@ test('T6 panels by data-r: closed, equal heights, 8px apart, counts in the summa
     const root = window.__ed.shadowRoot, ps = [...root.querySelectorAll('details.pn')], b = ps.map(p => p.getBoundingClientRect());
     return { ids: ps.map(p => p.dataset.r), open: ps.map(p => p.open), h: b.map(x => Math.round(x.height)), gap: b.slice(1).map((x, i) => Math.round(x.top - b[i].bottom)), ps: Object.fromEntries(ps.map(p => [p.dataset.r, p.querySelector('.ps').textContent])) };
   });
-  assert.deepEqual(r.ids, ['views', 'rooms', 'favs', 'wall', 'look', 'hidden', 'eink']);
+  assert.deepEqual(r.ids, ['views', 'home', 'rooms', 'favs', 'wall', 'look', 'hidden', 'eink']);
   assert.ok(r.open.every(o => !o));
   assert.equal(new Set(r.h).size, 1, JSON.stringify(r.h));
   assert.ok(r.gap.every(x => x === 8), JSON.stringify(r.gap));
   assert.match(r.ps.views, /^\d+ von \d+ sichtbar · /);
+  assert.match(r.ps.home, /^Zuhause-Karte, Jetzt an, Räume: /);
   assert.match(r.ps.favs, /^2 Tasten auf der Startseite$/);
   assert.match(r.ps.wall, /^An · .* · dunkel nach 7 Min\.$/);
   assert.match(r.ps.eink, /^Neu laden alle 30 Min\.$/);

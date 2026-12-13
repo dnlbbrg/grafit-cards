@@ -330,10 +330,10 @@ class GrafitColumns extends GBase {
       R: px('--ha-view-sections-row-gap', 24), minW: px('--ha-view-sections-column-min-width', 320) };
   }
 
-  // index of the glance under the Home card, or -1
+  // index of the glance under the Home card, or -1: only the Jetzt an glance (another topic is a block of its own, e.g. energy or agenda)
   _glance() {
-    const type = i => String(((this._cards[i] || {}).type) || '');
-    return type(0) === 'custom:grafit-card' && type(1) === 'custom:grafit-glance' && this._items.length > 1 ? 1 : -1;
+    const cfg = i => this._cards[i] || {}, type = i => String(cfg(i).type || '');
+    return type(0) === 'custom:grafit-card' && type(1) === 'custom:grafit-glance' && cfg(1).topic === 'now' && this._items.length > 1 ? 1 : -1;
   }
 
   // the cards follow the list order: configured (`flow`), or arranged and not yet saved (a pending order, or a drag that changed it)

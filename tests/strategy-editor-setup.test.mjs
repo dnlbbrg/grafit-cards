@@ -85,13 +85,13 @@ test('panels are closed details whose summary line carries the counts', async ()
   assert.equal(pn(el, 'views').hasAttribute('open'), true);
 });
 
-test('views: the Zuhause row has no control and says always shown, a help line replaces the column headers', async () => {
+test('views: the Zuhause row has an eye and a handle and says it opens first, a help line replaces the column headers', async () => {
   const w = boot();
   const { el } = await editor(w, undefined, { lang: 'de' });
   const home = q(el, 'details.pn[data-r="views"] .li')[0];
-  assert.match(txt(home), /^ZuhauseStartseite · immer da/);
-  assert.equal(home.querySelectorAll('input,button').length, 0);
-  assert.match(txt(q(el, 'details.pn[data-r="views"] .pb > .hp')[0]), /Auge antippen/);
+  assert.match(txt(home), /^ZuhauseStartseite · öffnet zuerst/);
+  assert.ok(home.querySelector('[data-a="view-hide"]') && home.querySelector('.hd'), 'Home has the eye and the handle like every view');
+  assert.match(txt(q(el, 'details.pn[data-r="views"] .pb > .hp')[0]), /oberste Ansicht öffnet sich zuerst.*Auge antippen/);
 });
 
 test('rooms: one merge control, merge writes areas.merge and undo removes it, empty rooms are listed apart without controls', async () => {
@@ -173,8 +173,8 @@ test('every field has a helper line of its own, the night scene shows a name and
     assert.equal(el._forms[id].helper(), '', id);
     assert.ok(f.querySelector('.fh') && txt(f.querySelector('.fh')).length > 10, `${id} helper`);
   }
-  assert.ok(q(el, '.sw .sh').every(p => txt(p).length > 10));
-  assert.match(txt(q(el, '.sw')[1] || q(el, '.sw')[0]), /Show cameras|Wall view/);
+  assert.ok(q(el, 'details.pn:not([data-r="home"]) .sw .sh').every(p => txt(p).length > 10));
+  assert.match(txt(q(el, 'details.pn:not([data-r="home"]) .sw')[1] || q(el, 'details.pn:not([data-r="home"]) .sw')[0]), /Show cameras|Wall view/);
   const plan = planOf(w, el);
   const night = txt(fieldOf(el, 'night').querySelector('.fh'));
   if (plan.home.night.scene) {

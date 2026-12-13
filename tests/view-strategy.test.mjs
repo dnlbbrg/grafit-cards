@@ -7,10 +7,10 @@ import { createRequire } from 'node:module';
 import { loadSrc, stubContext } from './lib/load.mjs';
 
 const HOUSES = ['empty', 'studio', 'flat', 'family', 'estate', 'noareas', 'messy', 'us', 'v1', 'sensors', 'longnames'];
-const { GrafitDashboardStrategy: Dash, GrafitViewStrategy: View, VW_COLUMNS, demoWorld, Shared, missingKeys, normalizeStrategy, planCfgOf } = loadSrc(
+const { GrafitDashboardStrategy: Dash, GrafitViewStrategy: View, VW_COLUMNS, vwHomeFloor, demoWorld, Shared, missingKeys, normalizeStrategy, planCfgOf } = loadSrc(
   ['00-util', '02-config', '07-demo-config', '08-demo', '08-demo-world', ...HOUSES.map(h => `08-house-${h}`), '11-registry', '12-classify', '13-household', '17-reorder',
     '14-shared', '18-base', '80-strategy', '40-key', '15b-battery', '15c-people', '81-view-strategy'],
-  ['GrafitDashboardStrategy', 'GrafitViewStrategy', 'VW_COLUMNS', 'demoWorld', 'Shared', 'missingKeys', 'normalizeStrategy', 'planCfgOf'], stubContext());
+  ['GrafitDashboardStrategy', 'GrafitViewStrategy', 'VW_COLUMNS', 'vwHomeFloor', 'demoWorld', 'Shared', 'missingKeys', 'normalizeStrategy', 'planCfgOf'], stubContext());
 
 const js = v => JSON.parse(JSON.stringify(v));
 const NOW = new Date('2026-11-24T10:00:00Z');
@@ -407,7 +407,7 @@ test('rooms view: a full-width heading row per floor, then one container with th
   assert.deepEqual(js(got), js(want));
 });
 
-test('home: one section with one container: the Home card, the now glance, then the ground floor rooms in floor order, each once', async () => {
+test('home: one section with one container: the Home card, the now glance, then the rooms of the automatic floor (level 0) in floor order, each once', async () => {
   for (const house of ['estate', 'studio', 'family']) {
     const { out, plan } = await build(house);
     const home = out.find(o => o.stub.path === 'home').view;
@@ -421,7 +421,7 @@ test('home: one section with one container: the Home card, the now glance, then 
     const rooms = cards.slice(2);
     assert.ok(rooms.every(c => c.type === 'custom:grafit-room' && c.sentence === false));
     assert.equal(new Set(rooms.map(c => c.area)).size, rooms.length, `${house}: a room appears once`);
-    const floor = plan.floors.filter(f => f.floor_id !== null).sort((a, b) => a.level - b.level)[0];
+    const floor = vwHomeFloor(plan);
     assert.deepEqual(js(rooms.map(c => c.area)), js((floor ? floor.rooms : plan.roomOrder).filter(id => id !== '_unassigned' && plan.rooms[id].name && plan.rooms[id].keys.length)));
   }
 });

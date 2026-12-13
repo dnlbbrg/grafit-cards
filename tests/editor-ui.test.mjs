@@ -56,7 +56,7 @@ test('edRowSub: favourites read "kind · room" and name the HA name in brackets 
 test('edRowSub: rooms, views and hidden devices; a line never equals its title', () => {
   assert.equal(edRowSub('room', { title: 'Küche', n: 1 }, 'de'), '1 Gerät');
   assert.equal(edRowSub('room', { title: 'Küche', n: 12, merged: ['Flur', 'Bad'] }, 'de'), '12 Geräte · mit Flur, Bad');
-  assert.equal(edRowSub('view', { title: 'Zuhause', home: true }, 'de'), 'Startseite · immer da');
+  assert.equal(edRowSub('view', { title: 'Zuhause', home: true }, 'de'), 'Startseite · öffnet zuerst');
   assert.equal(edRowSub('view', { title: 'Lichter', summary: '41 Lichter' }, 'de'), '41 Lichter');
   assert.equal(edRowSub('hidden', { title: 'Pumpe', area: 'Keller' }, 'de'), 'Keller');
   assert.equal(edRowSub('hidden', { title: 'Pumpe' }, 'en'), 'No room');

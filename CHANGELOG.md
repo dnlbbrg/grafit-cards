@@ -4,6 +4,18 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- Home view: choose and order its blocks (Home card, Now, weather forecast, energy, agenda, media, rooms), set which are full width, pick the parts of the Home card and the rooms shown. New Start page panel in the editor ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
+- Landing page: Home can be ordered and hidden like any view, and the first visible view is where the dashboard opens ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
+
+### Fixed
+
+- Home no longer takes the lowest floor (the basement) for its rooms ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
+- The Home card's "Also:" line and the wall tabs now follow hidden and ordered views ([#9](https://github.com/dnlbbrg/grafit-cards/issues/9)).
+
 ## [0.1.5] - 2026-12-11
 
 ### Changed
@@ -78,7 +90,8 @@ First release: a Home Assistant dashboard and cards for wall tablets, phones and
 - Looks: four day phases and a night view, light and dark, German and English.
 - Layouts for phone, tablet and wall tablet, plus a demo home at `?grafit-demo`.
 
-[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/dnlbbrg/grafit-cards/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.5...v0.2.0
 [0.1.5]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/dnlbbrg/grafit-cards/compare/v0.1.2...v0.1.3

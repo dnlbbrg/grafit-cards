@@ -44,7 +44,7 @@ function hhMinutes(v) {
 function planCfgOf(cfg) {
   cfg = hhObj(cfg);
   const areas = hhObj(cfg.areas), night = hhObj(cfg.night), ph = hhObj(cfg.phases), wall = hhObj(cfg.wall);
-  const views = hhObj(cfg.views);            // a card's `views` is a list (wall tabs), not this object
+  const views = hhObj(cfg.planViews || cfg.views);   // a card's `views` is a list (wall tabs), its plan_views (planViews) is this object
   const times = hhObj(ph.times), v1times = hhObj(cfg.phaseTimes);
   const time = k => { const g = Object.keys(HH_PHASE_DE).find(d => HH_PHASE_DE[d] === k); const a = hhMinutes(times[k]); return a != null ? a : hhMinutes(v1times[g]); };
   const checks = hhArr(night.checks).map(hhIdOf).filter(Boolean);
@@ -64,7 +64,7 @@ function planCfgOf(cfg) {
     phases: { entity: hhStr(ph.entity) || hhStr(cfg.phaseEntity), night_entity: hhStr(ph.night_entity) || hhStr(cfg.nightEntity),
       times: { morning: time('morning'), day: time('day'), evening: time('evening'), night: time('night') } },
     wall: { view: wall.view !== false, area: hhStr(wall.area) },
-    views: { hide: hhStrs(views.hide), order: hhStrs(views.order) },
+    views: { hide: hhStrs(views.hide), order: hhStrs(views.order), fold: views.fold !== false },
     layout: { keys: Object.fromEntries(Object.keys(lkeys).filter(a => Array.isArray(lkeys[a])).map(a => [a, hhStrs(lkeys[a])])), favorites: hhStrs(layout.favorites), flow: layout.flow === true },
     favoritesAuto: cfg.favoritesAuto !== false,   // false: the Home key row is exactly `favorites`
     energyKeys: energy != null && typeof energy === 'object' && !Array.isArray(energy) ? JSON.parse(JSON.stringify(energy)) : null,
@@ -578,13 +578,23 @@ function buildPlan(hass, extras, planCfg, now = new Date()) {
     agenda: any('calendar', 'todo'),
     system: system.updates.length > 0 || Object.keys(system.unavailableByIntegration).length > 0 || system.lowBattery.length > 0,
   };
-  const hide = cfg.views.hide.filter(v => v !== 'home');
-  let list = HH_VIEWS.filter(([id]) => exists[id] && !hide.includes(id) && (tier !== 'tiny' || id === 'home'));
-  // Home stays first; `views.order` is read against the table order like every stored order (a new view lands after its predecessor)
-  const rest = list.filter(v => v[0] !== 'home'), vo = orderMerge(cfg.views.order, rest.map(v => v[0]));
-  list = list.filter(v => v[0] === 'home').concat(rest.sort((a, b) => vo.indexOf(a[0]) - vo.indexOf(b[0])));
+  const hide = cfg.views.hide;
+  // Home takes part in the order and can be hidden like every view (issue #9): the first visible view is where the dashboard opens.
+  // A tiny house has only Home and ignores hide and order; hiding every view keeps Home a tab (never an empty header).
+  const tiny = tier === 'tiny';
+  let list = HH_VIEWS.filter(([id]) => exists[id] && (tiny ? id === 'home' : !hide.includes(id)));
+  const homeHidden = !tiny && hide.includes('home') && list.length > 0;
+  if (!list.length) list = HH_VIEWS.filter(([id]) => id === 'home');
+  // `views.order` is read against the table order like every stored order (a new view lands after its predecessor)
+  const vo = tiny ? [] : orderMerge(cfg.views.order, list.map(v => v[0]));
+  list.sort((a, b) => vo.indexOf(a[0]) - vo.indexOf(b[0]));
   const views = list.map(([id, type, , admin]) => ({ id, path: id, title: `view.${id}`, type: type || 'sections', subview: false, adminOnly: !!admin, summary: [], folded: false }));
-  views.forEach((v, i) => { v.folded = i >= HH_TABS; });
+  // R1: at most HH_TABS tabs, the rest are links in the Home card's "Auch:" line, so only while Home is a tab and the plan asks for it;
+  // Home itself never folds, it takes one of the slots wherever it stands
+  if (cfg.views.fold && views.some(v => v.id === 'home')) views.filter(v => v.id !== 'home').forEach((v, i) => { v.folded = i >= HH_TABS - 1; });
+  // hidden Home: no tab, still there by its path (links from the wall and the rooms keep working), after the last tab and before the wall
+  const home = { id: 'home', path: 'home', title: 'view.home', type: 'sections', subview: true, hidden: true, adminOnly: false, summary: [], folded: false };
+  if (homeHidden) views.push(home);
   if (cfg.wall.view && !hide.includes('wall')) views.push({ id: 'wall', path: 'wand', title: 'view.wall', type: 'panel', subview: true, adminOnly: false, summary: [], folded: false });
 
   const devUnassigned = new Set();
