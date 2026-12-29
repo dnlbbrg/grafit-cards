@@ -105,7 +105,7 @@ Zum Umsehen ohne jede Einrichtung hängst du `?grafit-demo` an die Adresse des D
 
 ## Einrichtungsassistent und Anordnen
 
-**Einrichtungsassistent.** Beim ersten Öffnen eines Grafit-Dashboards (und immer, wenn du ihn im Editor neu startest) führt er dich durch vier Schritte, jeder mit Vorschau und dem Knopf **Weiter**:
+**Einrichtungsassistent.** Beim ersten Öffnen eines Grafit-Dashboards (und immer, wenn du ihn im Editor neu startest) führt er dich durch vier Schritte mit Vorschau. Mit **Weiter** gehst du zum nächsten Schritt, im letzten schließt du mit **Fertig** ab:
 
 1. **Räume.** „Welche Räume sollen aufs Dashboard?“ Schalte aus, was nicht dazugehört.
 2. **Tasten.** „Welche Tasten willst du oben sehen?“ Grafit wählt die Szenen und Geräte, die du oft nutzt. Du kannst sie ersetzen. Geräte mit dem Label `Grafit Favorit` kommen von selbst dazu.
@@ -296,7 +296,7 @@ Editor und Anordnen schreiben diese Schlüssel für dich. In der Rohkonfiguratio
 | `home.parts` | Teile der Zuhause-Karte: `masthead`, `attention`, `lead`, `keys`, `energy` | `[masthead, attention, lead, keys]` |
 | `home.rooms` | Räume auf der Startseite nach Bereichs-ID, eine leere Liste zeigt keine | Etage des Wandtablets, sonst Erdgeschoss |
 | `wall.view`, `wall.area`, `wall.dim_after` | Wandansicht erzeugen, Raum des Tablets, Minuten ohne Bewegung bis zum Dimmen (0 heißt nie) | `true`, keiner, `10` |
-| `night.scene`, `night.checks` | Gute-Nacht-Szene und Haus-Check | Szene mit „night“ im Namen, automatisch |
+| `night.scene`, `night.checks` | Gute-Nacht-Szene und Haus-Check | Szene oder Skript mit „Nacht“ oder „night“ im Namen, automatisch |
 | `eink.refresh` | Minuten zwischen zwei E-Ink-Aktualisierungen | `15` |
 | `room_views` | eine Ansicht je Raum | `true` |
 
@@ -346,10 +346,10 @@ Geräte mit diesen Labels in Home Assistant steuern die Automatik. Der Editor ka
 | `grafit_favorite` | Grafit Favorit | Taste oben auf der Startseite |
 | `grafit_scene` | Grafit Szene | Szene |
 | `grafit_morning`, `grafit_day`, `grafit_evening`, `grafit_night` | Grafit Morgen, Grafit Tag, Grafit Abend, Grafit Nacht | Szenen für eine Tageszeit |
-| `grafit_main` | Grafit Hauptlicht | Hauptlicht |
+| `grafit_main` | Grafit Hauptlicht | Gerät steht im Raum weit vorn. Ein Schalter, den Grafit sonst weglässt, erscheint |
 | `grafit_night_check` | Grafit Nachtcheck | Prüfung vor dem Schlafen |
-| `grafit_attention` | Grafit Hinweis | Hinweis |
-| `grafit_wall` | Grafit Wand | Wand |
+| `grafit_attention` | Grafit Hinweis | erscheint bei den Hinweisen, solange der Zustand `on` oder `problem` ist |
+| `grafit_wall` | Grafit Wand | vorgemerkt, bisher ohne Wirkung |
 
 ### Raumtemperatur
 

@@ -26,7 +26,7 @@ The dashboard editor and arrange mode write these for you, and only what differs
 | `wall.view` | `true` | Generate the wall tablet view. |
 | `wall.dim_after` | `10` | Minutes without motion until the wall dims, 0 means never. |
 | `wall.area` | none | Room of the wall tablet. |
-| `night.scene` | found by "night" in the name | Scene or script for the good night button. |
+| `night.scene` | a script or scene with a word such as "night" or "Nacht" in the name | Scene or script for the good night button. |
 | `night.checks` | automatic | Things to check before sleeping. |
 | `phases.entity`, `phases.times`, `phases.night_entity` | none | The same as `phase_entity`, `phase_times` and `night_entity`. |
 | `eink.refresh` | `15` | Minutes between e-ink refreshes. |
@@ -80,7 +80,7 @@ template:
 
 ## Labels
 
-Devices with these labels in Home Assistant steer the automatic setup: `grafit_hide` (leave out), `grafit_favorite` (key at the top of Home), `grafit_scene`, `grafit_morning`, `grafit_day`, `grafit_evening`, `grafit_night` (scenes for a phase), `grafit_main`, `grafit_night_check`, `grafit_attention` and `grafit_wall`.
+Devices with these labels in Home Assistant steer the automatic setup: `grafit_hide` (leave out), `grafit_favorite` (key at the top of Home), `grafit_scene`, `grafit_morning`, `grafit_day`, `grafit_evening`, `grafit_night` (scenes for a phase), `grafit_main` (near the front of its room, and a switch Grafit would leave out appears), `grafit_night_check` (checked before sleeping), `grafit_attention` (listed with the notices while its state is `on` or `problem`) and `grafit_wall` (reserved, no effect yet).
 
 ## Room temperature
 

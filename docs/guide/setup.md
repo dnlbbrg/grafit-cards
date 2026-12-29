@@ -21,7 +21,7 @@ To look around without any setup, add `?grafit-demo` to the dashboard address. T
 
 ## Setup wizard
 
-The first time a Grafit dashboard opens (and whenever you start it again from the editor) it walks through four steps, each with a live preview and a **Next** button:
+The first time a Grafit dashboard opens (and whenever you start it again from the editor) it walks through four steps, each with a live preview. **Next** moves on and **Done** ends the last one:
 
 1. **Your rooms.** Switch off rooms that do not belong on the dashboard.
 2. **Keys at the top of Home.** Grafit picks the scenes and devices you use most; you can replace them. Devices with the label `Grafit favorite` join by themselves.
