@@ -194,7 +194,7 @@ async function browserParts() {
       record(`wall rotation ${name}: layout + style, 4x throttle`, median(ms), 16, 'ms', `of ${ms.map(m => m.toFixed(1)).join(', ')}`);
       record(`wall rotation ${name}: ResizeObserver passes`, Math.max(...roPasses), 1, 'passes');
       // the same frames without a rotation show the layouts the demo ticks cause on their own
-      // 3 is the measured floor: a viewport resize costs 1, a position:fixed host 1 more, one DOM write in the resize pass 1 (W6 round 2)
+      // 3 is the measured floor: a viewport resize costs 1, a position:fixed host 1 more, one DOM write in the resize pass 1
       record(`wall rotation ${name}: layouts`, Math.max(...layouts), 3, 'layouts', `(idle frames: up to ${Math.max(...idleLayouts)})`);
       if (errors.length) { console.log('page errors:', errors.join(' | ')); record(`wall rotation ${name}: page errors`, errors.length, 0, 'errors'); }
       await ctx.close();

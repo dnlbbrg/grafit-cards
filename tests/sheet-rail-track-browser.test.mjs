@@ -18,7 +18,7 @@ before(async () => {
 });
 after(async () => { if (browser) await browser.close(); });
 
-const OPTS = ['Line-in', '1LIVE', 'diggi', 'Daniels Sender', 'Das große Einschlaf-Hörbuch. Fantasiereisen mit Gutenacht-Garantie', 'Radio sieben', 'Radio acht'];
+const OPTS = ['Line-in', '1LIVE', 'Welle', 'Eigener Sender', 'Das große Einschlaf-Hörbuch. Fantasiereisen mit Gutenacht-Garantie', 'Radio sieben', 'Radio acht'];
 const model = value => ({
   id: 'x.y', title: 'Wintergarten', cap: 'An', moreInfo: null, glyph: '<svg viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg>', lead: [],
   rails: [{ id: 'x.y', attr: 'v', kind: 'v', label: 'Helligkeit', min: 0, max: 100, step: 1, value, text: value ? `${value} %` : 'Aus', action: 'noop' }],

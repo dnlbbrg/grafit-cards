@@ -23,7 +23,7 @@ export const slug = s => String(s).replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$
 // ha: Grafit (palette auto: grafit-day, grafit-dark in HA dark mode) and the HA theme variables (palette ha), the garish
 // third-party theme only with ha. wall and tv: the three phase palettes. eink: its own.
 // shortcut: no sequence (rotation), editor, safe-area insets, URL bar or open-sheet emulation on the sheet, a screen
-// size is drawn once; upgrade when Daniel wants those states on the sheet (tests/a11y.mjs covers them).
+// size is drawn once; upgrade when the sheet should show those states (tests/a11y.mjs covers them).
 export function sheetJobs({ house = HOUSES, screen = null } = {}) {
   const seen = new Set(), out = []
   for (const t of targets()) {

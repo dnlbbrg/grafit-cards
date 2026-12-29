@@ -5,6 +5,9 @@
 idx=${GIT_INDEX_FILE:-}
 unset $(git rev-parse --local-env-vars)
 set -e
+# checks of this clone only, if there are any
+hook="$(git rev-parse --git-common-dir)/hooks/pre-commit.local"
+[ ! -x "$hook" ] || "$hook"
 # both front pages change together; hand the script the index of this commit
 if [ -n "$idx" ]; then GIT_INDEX_FILE=$idx node tools/readme-pair.mjs --staged; else node tools/readme-pair.mjs --staged; fi
 python3 tools/build-card.py

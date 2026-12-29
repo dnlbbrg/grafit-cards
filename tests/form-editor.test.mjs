@@ -139,7 +139,7 @@ test('helpers: every field has one except list items and the sibling times, list
   }
 });
 
-test('no helper or label line sits inside a grid: it would take the cell beside its field (Aufstehzeit, house round 2026-12-11)', () => {
+test('no helper or label line sits inside a grid: it would take the cell beside its field (Aufstehzeit)', () => {
   const inGrid = (schema, grid) => schema.flatMap(f => f.schema ? inGrid(f.schema, f.type === 'grid') : grid && f.type === 'constant' ? [f.name] : []);
   for (const lng of ['de', 'en']) for (const type of TYPES) {
     const form = X.editorForm(type, hassOf(lng), type === 'grafit-card' ? FULL : BASES[type]);

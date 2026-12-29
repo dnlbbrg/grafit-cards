@@ -1,5 +1,5 @@
 // A mode button of a sheet keeps its label inside its padding: on a phone the alarm row (Unscharf, Zuhause, Abwesend,
-// Nacht) set four columns of 5.5em and "Abwesend" ran into the right border (house round 2026-12-11). Measured on the
+// Nacht) set four columns of 5.5em and "Abwesend" ran into the right border. Measured on the
 // text itself against the content box of its button, in light and dark, on narrow phones up to the desktop.
 // Run: node --test tests/sheet-word-fit-browser.test.mjs   (needs headless Chromium, builds the card)
 import { test, before, after } from 'node:test';

@@ -51,7 +51,7 @@
 .agenda button.row,.agenda button.first{font:inherit;color:inherit;text-align:left;background:none;cursor:pointer}
 .agenda button.row{width:100%;border:0;border-top:1px solid var(--line-s);border-radius:0;padding:8px 0 9px}
 .rows > .row + .row{margin-top:8px} /* the touch boxes of two rows keep 8 px between them (the padding gave the room) */
-.row small > .src{flex:none} /* audit 0: the calendar chip of an event row keeps its natural width, the meta text after it ellipsizes (base.css lets the chip shrink first) */
+.row small > .src{flex:none} /* the calendar chip of an event row keeps its natural width, the meta text after it ellipsizes (base.css lets the chip shrink first) */
 /* the v1 scenes and switch keys are buttons: they take the font, colour and alignment of the box they replace */
 button.scene,button.key.sw{font:inherit;color:inherit;text-align:left;cursor:pointer}
 button.scene{width:100%;background:none;border:0;border-radius:0}

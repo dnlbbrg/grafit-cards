@@ -1,4 +1,4 @@
-// Audit 4: in HA's card picker every Grafit preview starts at the same top as the Home card's, never centred in the stretched tile.
+// In HA's card picker every Grafit preview starts at the same top as the Home card's, never centred in the stretched tile.
 // Real structure: the built bundle, the three real cards (grafit-card, grafit-key, grafit-media) in a hui-card-picker grid whose rows stretch.
 // HA's own tile is stood in by the same box model: a flex column tile with a title, a .preview that centres its child (tried with the main
 // axis vertical and with a row direction), and a block hui-card-preview around the card. Run: node --test tests/picker-top-browser.test.mjs

@@ -212,7 +212,7 @@ function withLabelLines(schema, labelOf, lined) {
 function withListHelpers(schema, helperOf) {
   return schema.flatMap(f => {
     if (f.schema && f.type === 'grid') {
-      // a line inside a grid would take the next cell (beside the field, above its label: Aufstehzeit, house round 2026-12-11): the lines of a grid follow the grid
+      // a line inside a grid would take the next cell (beside the field, above the label Aufstehzeit): the lines of a grid follow the grid
       const inner = withListHelpers(f.schema, helperOf), lines = inner.filter(x => x.type === 'constant' && /_helper$/.test(x.name));
       return [{ ...f, schema: inner.filter(x => !lines.includes(x)) }, ...lines];
     }

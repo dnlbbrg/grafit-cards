@@ -190,7 +190,7 @@ for (const [mode, th] of Object.entries(THEMES)) {
   });
 }
 
-// ---------- T16: a hidden group names its reason in full (house round 2026-12-11: "1 von einer Art, die Grafit nicht von selbst …" cut on a phone) ----------
+// ---------- T16: a hidden group names its reason in full ("1 von einer Art, die Grafit nicht von selbst …" was cut on a phone) ----------
 for (const w of [976, 342]) {
   test(`T16 ${w} px: every hidden group heading wraps instead of ending in an ellipsis`, async () => {
     const r = await at(w, { config: { type: 'custom:grafit', demo: 'family' } }, `(async () => { await window.__open(['hidden']);
@@ -201,7 +201,7 @@ for (const w of [976, 342]) {
   });
 }
 
-// ---------- T17: a text button standing alone on its line starts at the text column (house round 2026-12-11: "Räume zusammenlegen" 8 px in) ----------
+// ---------- T17: a text button standing alone on its line starts at the text column ("Räume zusammenlegen" sat 8 px in) ----------
 for (const w of [976, 402]) {
   test(`T17 ${w} px: a lone text button lines its label up with the text above it`, async () => {
     const r = await at(w, { config: { type: 'custom:grafit', demo: 'family' } }, `(async () => { await window.__open(${JSON.stringify(ALL)});
