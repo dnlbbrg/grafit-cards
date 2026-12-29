@@ -4,6 +4,11 @@ Every change a user notices is listed here. The format follows [Keep a Changelog
 
 ## [Unreleased]
 
+### Changed
+
+- The README is much shorter; details are now in one guide chapter per topic.
+- New German guide: install, setup, cards, screens and settings on one page.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

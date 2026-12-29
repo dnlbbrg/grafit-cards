@@ -7,7 +7,8 @@
 //
 // Fetches the thumbnail from i.ytimg.com (maxresdefault, else hqdefault), composes it in headless Chromium, encodes
 // WebP in the page, checks the size (under 1 MB) and records each file in out/render-manifest.json with its video id.
-// A new video: add it to VIDEOS, run this, add the card to the Videos section of the README and to docs/images/README.md.
+// A new video: add it to VIDEOS, run this, add the card to the Videos
+// sections of README.md and docs/guide.de.md and a line to docs/images/README.md.
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { readFileSync, writeFileSync } from 'node:fs'

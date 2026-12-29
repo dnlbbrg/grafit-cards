@@ -5,6 +5,8 @@
 idx=${GIT_INDEX_FILE:-}
 unset $(git rev-parse --local-env-vars)
 set -e
+# both front pages change together; hand the script the index of this commit
+if [ -n "$idx" ]; then GIT_INDEX_FILE=$idx node tools/readme-pair.mjs --staged; else node tools/readme-pair.mjs --staged; fi
 python3 tools/build-card.py
 if [ -n "$idx" ]; then GIT_INDEX_FILE=$idx git add dist/grafit-card.js; else git add dist/grafit-card.js; fi
 node --test --test-timeout=180000 tests/*.test.mjs

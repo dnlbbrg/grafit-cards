@@ -1,6 +1,6 @@
 # Support
 
-- **Getting started:** the [README](https://github.com/dnlbbrg/grafit-cards#readme): install, set up, and the [configuration reference](https://github.com/dnlbbrg/grafit-cards#configuration-reference).
+- **Getting started:** the [README](https://github.com/dnlbbrg/grafit-cards#readme) ([Deutsche Anleitung](https://github.com/dnlbbrg/grafit-cards/blob/main/docs/guide.de.md)): install, set up, and the [configuration reference](https://github.com/dnlbbrg/grafit-cards/blob/main/docs/guide/configuration.md#configuration-reference).
 - **Look around without setup:** add `?grafit-demo` to the address of a Grafit dashboard. The demo home is generated in the browser and calls nothing.
 - **Questions:** [Q&A in Discussions](https://github.com/dnlbbrg/grafit-cards/discussions/categories/q-a).
 - **Ideas:** [Ideas in Discussions](https://github.com/dnlbbrg/grafit-cards/discussions/categories/ideas), or a feature request once the proposal is concrete.

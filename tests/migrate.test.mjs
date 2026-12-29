@@ -66,9 +66,9 @@ test('the v1 demo config normalises: auto false, lists wrapped, idempotent', () 
 // Literal copies of the v1 configs used elsewhere; the source of each is the first element.
 const V1_FIXTURES = [
   ['card/src/07-demo-config.js DEMO_CONFIG', DEMO_CONFIG],
-  ['README.md quick start', { type: 'custom:grafit-card', demo: true }],
-  ['README.md minimal', { type: 'custom:grafit-card', weather: 'weather.home', calendars: ['calendar.family'], lights: ['light.floor_lamp'], media_player: 'media_player.living_room' }],
-  ['README.md fuller', {
+  ['guide/setup.md quick start', { type: 'custom:grafit-card', demo: true }],
+  ['guide/configuration.md minimal', { type: 'custom:grafit-card', weather: 'weather.home', calendars: ['calendar.family'], lights: ['light.floor_lamp'], media_player: 'media_player.living_room' }],
+  ['guide/configuration.md fuller', {
     type: 'custom:grafit-card', weather: 'weather.home', temperature_outside: 'sensor.garden_temperature', temperature_inside: 'sensor.living_room_temperature',
     door: 'binary_sensor.front_door',
     calendars: [{ entity: 'calendar.family', name: 'Family', mark: 'accent' }, { entity: 'calendar.waste', name: 'Waste', waste: true }],
@@ -88,8 +88,8 @@ const V1_FIXTURES = [
   ['tests/motion.test.mjs', { cover: { entity: 'cover.demo_terrasse', name: 'Terrasse' }, media_player: 'media_player.demo_kueche', temperature_outside: ['sensor.demo_aussen'], temperature_inside: 'sensor.demo_innen', door: 'binary_sensor.demo_haustuer' }],
   ['tests/host.test.mjs aspect', { aspect: '4:3' }],
   ['tests/host.test.mjs aspect auto', { aspect: 'auto', display: 'fullscreen' }],
-  ['README.md display inline', { display: 'inline', door: 'binary_sensor.front_door', door_name: 'Garden' }],
-  ['README.md phases', { phase_entity: 'sensor.dashboard_phase', night_entity: 'input_boolean.night', phase_times: { morning: '06:00', night: '22:00' }, wake_time: '06:45', alarm: 'sensor.alarm' }],
+  ['guide/configuration.md display inline', { display: 'inline', door: 'binary_sensor.front_door', door_name: 'Garden' }],
+  ['guide/dashboard.md phases', { phase_entity: 'sensor.dashboard_phase', night_entity: 'input_boolean.night', phase_times: { morning: '06:00', night: '22:00' }, wake_time: '06:45', alarm: 'sensor.alarm' }],
   ['tests/wetter.test.mjs CFG', { weather: 'weather.demo_kueste', temperature_outside: ['sensor.demo_aussen'], warnings: { current: 'sensor.demo_warnung_aktuell', advance: 'sensor.demo_warnung_vorab' } }],
   ['tests/jetzt.test.mjs CFG', { weather: 'weather.demo_kueste', temperature_outside: ['sensor.demo_aussen'], temperature_inside: 'sensor.demo_innen', door: 'binary_sensor.demo_haustuer',
     calendars: ['calendar.demo_familie'], media_player: 'media_player.demo_kueche', warnings: { current: 'sensor.demo_warnung_aktuell' } }],

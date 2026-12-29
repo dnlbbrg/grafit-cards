@@ -1,4 +1,4 @@
-// The numbers and claims of the README that the configuration test does not cover: the bundle size, the demo homes, the defaults it names,
+// The numbers and claims of the README and its guide chapters that the configuration test does not cover: the bundle size, the demo homes, the defaults it names,
 // and the gallery (every image exists, is under 1 MB, is listed with its command, and carries an English alt text).
 // Run: node --test tests/readme-claims.test.mjs
 import { test } from 'node:test';
@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { loadSrc, stubContext } from './lib/load.mjs';
+import { GERMAN, english } from './lib/docs.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = p => readFileSync(`${root}${p}`, 'utf8');
-const readme = read('README.md'), listing = read('docs/images/README.md');
+const readme = english(), listing = read('docs/images/README.md');
 const { CFG_DEMO_HOUSES, DEFAULTS } = loadSrc(['00-util', '02-config'], ['CFG_DEMO_HOUSES', 'DEFAULTS'], stubContext());
 
 test('the bundle line gives the size of dist/grafit-card.js and its gzip -9 size within 5 % (1 KB is 1024 bytes)', () => {
@@ -40,11 +41,11 @@ test('the defaults the README names are the defaults of the code', () => {
 });
 
 test('the README says in one sentence that the screenshots show the German interface', () => {
-  assert.match(readme, /All screenshots show the German interface: the demo home is German, and the card speaks German and English/);
+  assert.match(read('README.md'), /All screenshots show the German interface: the demo home is German, and the card speaks German and English/);
 });
 
 test('every image of the README is a file under 1 MB with an alt text, and docs/images lists every image with a command', () => {
-  const tags = [...readme.matchAll(/<img\b[^>]*>/g)].map(m => m[0]).filter(t => !t.includes('shields.io') && !t.includes('my.home-assistant.io'));
+  const tags = [...`${readme}\n${read(GERMAN)}`.matchAll(/<img\b[^>]*>/g)].map(m => m[0]).filter(t => !t.includes('shields.io') && !t.includes('my.home-assistant.io'));
   const files = new Set();
   for (const t of tags) {
     const src = /src="https:\/\/raw\.githubusercontent\.com\/dnlbbrg\/grafit-cards\/main\/(docs\/images\/[^"]+)"/.exec(t);

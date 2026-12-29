@@ -7,7 +7,7 @@ contact_links:
     url: https://github.com/dnlbbrg/grafit-cards/discussions
     about: Ideas, and photos of your Grafit dashboard in Show and tell.
   - name: Read the configuration reference
-    url: https://github.com/dnlbbrg/grafit-cards#configuration-reference
+    url: https://github.com/dnlbbrg/grafit-cards/blob/main/docs/guide/configuration.md#configuration-reference
     about: Every option of the dashboard and the cards.
   - name: Report a security vulnerability
     url: https://github.com/dnlbbrg/grafit-cards/security/advisories/new

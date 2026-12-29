@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { GERMAN, english } from './lib/docs.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = p => readFileSync(join(root, p), 'utf8');
@@ -33,8 +34,8 @@ test('FUNDING.yml names Ko-fi and the channel membership', () => {
   assert.equal(t, 'ko_fi: allesautomatisch\ncustom: ["https://www.youtube.com/@alles-automatisch/join"]\n');
 });
 
-test('every image in the README lives under docs/images/', () => {
-  const text = read('README.md');
+test('every image in the README, the chapters and the German page lives under docs/images/', () => {
+  const text = `${english()}\n${read(GERMAN)}`;
   const raw = 'https://raw.githubusercontent.com/dnlbbrg/grafit-cards/main/';
   const imgs = [...text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g), ...text.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)]
     .map(m => m[1]).filter(u => u.startsWith(raw) || !/^https?:/.test(u)).map(u => u.replace(raw, ''));

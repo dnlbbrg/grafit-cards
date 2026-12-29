@@ -10,5 +10,7 @@ dnlbbrg
 ^\ \ \ \ \ \ - uses: hacs/action@[0-9a-f]{40} # main, 2026-06-08$
 # The README footer names the author and links the author's site.
 ^<p align="center"><sub>Made by Daniel B[o]berg · <a href="https://alles-automatisch\.de">alles-automatisch\.de</a> · <a href="https://alles-automatisch\.de/impressum">Imprint</a></sub></p>$
+# The same footer on the German front page (docs/guide.de.md).
+^<p align="center"><sub>Von Daniel B[o]berg · <a href="https://alles-automatisch\.de">alles-automatisch\.de</a> · <a href="https://alles-automatisch\.de/impressum">Impressum</a></sub></p>$
 # tools/shot.mjs logs in to the demo Home Assistant of the e-ink check with a token from the environment (no token in the file).
 ^\ +localStorage\.setItem\('hass[T]okens', JSON\.stringify\(\{ access_[t]oken: t, 

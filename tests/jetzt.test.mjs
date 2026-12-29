@@ -155,7 +155,9 @@ test('a multi-day entry reads as a span', () => {
   const e = { start: day(0), end: day(3), allDay: true, title: 'Herbstferien', sub: '', src: 'haus', srcName: 'Haus', desc: '', loc: '' };
   const c = card({ events: [e] });
   c.evOpen(`haus|${api.evId(e)}`);
-  assert.match(c.last.rows[0].fig, /\u00A0bis /, 'a span; the day number keeps its month on one line');
+  // a span within one month binds the day to "bis", across two months to its month: the date of the run decides which
+  assert.match(c.last.rows[0].fig, /[ \u00A0]bis /, 'a span');
+  assert.doesNotMatch(c.last.rows[0].fig, /\d\. /, 'no line break after a day number');
   assert.equal(c.last.rows.length, 1, 'a span has no time row');
 });
 
